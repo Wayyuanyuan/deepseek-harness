@@ -1,0 +1,3 @@
+- insert:
+    - id: custom-search-tool
+      name: dsh-custom-search-plugin
