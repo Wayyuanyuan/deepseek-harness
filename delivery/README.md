@@ -12,7 +12,7 @@ This project implements A custom search, B1 image preprocessing, B2 context comp
 | Final code revision | [`f385d9367aa3719793c4eea67f4dceeac9ae4d86`](https://github.com/Wayyuanyuan/deepseek-harness/commit/f385d9367aa3719793c4eea67f4dceeac9ae4d86) |
 | GitHub delivery branch | [my-dsh-dev](https://github.com/Wayyuanyuan/deepseek-harness/tree/my-dsh-dev) |
 | Task A FAQ, complete answer, and event log | [Task A FAQ](任务A问答.md) |
-| B1, B2, and B3 experiments | [Word experiment report](实验报告.docx) |
+| B1, B2, and B3 experiments | [Word experiment report](实验报告-日志文本版.docx) |
 | Plugin lifecycle and AI coding record | [Workflow](Workflow.md) |
 
 The code revision pins the plugins and experiment scripts. A later commit archives the delivery documents. The official root README files, `packages/`, and `apps/` match the upstream baseline. The pnpm workspace manifest and lockfile register two local bundles.

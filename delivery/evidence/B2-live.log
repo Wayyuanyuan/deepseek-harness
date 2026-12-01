@@ -1,0 +1,13 @@
+[run] 2026-12-01T15:09:12.693Z code=f385d9367aa3719793c4eea67f4dceeac9ae4d86 profile=sdk
+[run] context compression disabled case=lb-04
+[verification] first answer finish=completed answer="Paragraph 1"
+[verification] initial fixture reads=2 session=session-a3a0db096f714480b92e2d91cf51b5b4
+[verification] follow-up finish=completed answer="Paragraph 1"
+[verification] custom compression strategy events=0
+[run] context compression enabled case=lb-04
+[context-compression] {"sessionId":"session-bbfadf5db8fb40f6b7b19e8c92302c54","turn":1,"step":2,"strategy":"deduplicate","replacements":1}
+[context-compression] {"sessionId":"session-bbfadf5db8fb40f6b7b19e8c92302c54","turn":1,"step":2,"strategy":"truncate-tool-results","replacements":1}
+[verification] first answer finish=completed answer="Paragraph 1"
+[verification] initial fixture reads=2 session=session-bbfadf5db8fb40f6b7b19e8c92302c54
+[context-compression] {"sessionId":"session-bbfadf5db8fb40f6b7b19e8c92302c54","turn":2,"step":1,"strategy":"summarize-history","replacements":1}
+[verification] follow-up finish=completed answer="Paragraph 1"

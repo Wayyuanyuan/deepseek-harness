@@ -65,6 +65,25 @@
 
 两组各有 15/15 条请求路径通过核验。插件组的主模型用量下降，加入视觉模型调用后，总用量和端到端延迟上升。在另一次会话验证中，图片描述写入原会话，重启恢复和分叉都复用这条描述，纯文字追问只调用主模型。 [逐题数据](evidence/b1-comparison.json) · [会话复用记录](evidence/b1-session-reuse.json)
 
+### B1 补录原始日志
+
+以下是 SDK 实际运行捕获的逐行输出。同一个公开图片在关闭和开启两种模式各运行一次。此补录用于核验请求路径。60 图正式对照仍使用原 Web 评测。
+
+```text
+[run] 2026-12-01T15:09:05.994Z code=f385d9367aa3719793c4eea67f4dceeac9ae4d86 profile=sdk
+[run] image preprocessing disabled case=chartqa-01
+[image-preprocess] {"event":"request","stage":"main","sessionId":"session-3863dc1d9d1c4b3fbe52f87547863726","provider":"dsh-main","model":"dsh-main","images":1,"captions":0}
+[image-preprocess] {"event":"settled","stage":"main","sessionId":"session-3863dc1d9d1c4b3fbe52f87547863726","provider":"dsh-main","model":"dsh-main","images":1,"captions":0,"elapsedMs":951,"finish":"stop","usage":{"inputTokens":199,"outputTokens":29,"totalTokens":1348,"cacheReadTokens":1120}}
+[verification] disabled finish=completed answer="The x-axis represents the academic years, ranging from 2004/05 to 2019/20."
+[run] image preprocessing enabled case=chartqa-01
+[image-preprocess] {"event":"request","stage":"vision","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-vision","model":"dsh-vision","images":1,"captions":0}
+[image-preprocess] {"event":"settled","stage":"vision","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-vision","model":"dsh-vision","images":1,"captions":0,"elapsedMs":1046,"finish":"stop","usage":{"inputTokens":483,"outputTokens":29,"totalTokens":560,"cacheReadTokens":48}}
+[image-preprocess] {"event":"admission","sessionId":"session-ee817c910876434d84bd45fc2d80935e","turn":1,"step":1,"converted":1,"remainingImages":0}
+[image-preprocess] {"event":"request","stage":"main","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-main","model":"dsh-main","images":0,"captions":1}
+[image-preprocess] {"event":"settled","stage":"main","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-main","model":"dsh-main","images":0,"captions":1,"elapsedMs":926,"finish":"stop","usage":{"inputTokens":328,"outputTokens":29,"totalTokens":965,"cacheReadTokens":608}}
+[verification] enabled finish=completed answer="The x-axis represents the academic years, ranging from 2004/05 to 2019/20."
+```
+
 ## B2 上下文压缩
 
 ### LongBench 公开对照
@@ -146,6 +165,26 @@
 | `effective-timeout` | 中段的 93 秒覆盖值，原结果开头的 30 秒默认值仍在 | `93` | `30 seconds` |
 
 <a id="b3-supplementary-results"></a>
+### B2 补录原始日志
+
+以下是 LongBench 的 `lb-04` 在关闭和三项开启时的实跑输出。每组初次读取同一材料两次。两组的首轮和追问均完成。
+
+```text
+[run] 2026-12-01T15:09:12.693Z code=f385d9367aa3719793c4eea67f4dceeac9ae4d86 profile=sdk
+[run] context compression disabled case=lb-04
+[verification] first answer finish=completed answer="Paragraph 1"
+[verification] initial fixture reads=2 session=session-a3a0db096f714480b92e2d91cf51b5b4
+[verification] follow-up finish=completed answer="Paragraph 1"
+[verification] custom compression strategy events=0
+[run] context compression enabled case=lb-04
+[context-compression] {"sessionId":"session-bbfadf5db8fb40f6b7b19e8c92302c54","turn":1,"step":2,"strategy":"deduplicate","replacements":1}
+[context-compression] {"sessionId":"session-bbfadf5db8fb40f6b7b19e8c92302c54","turn":1,"step":2,"strategy":"truncate-tool-results","replacements":1}
+[verification] first answer finish=completed answer="Paragraph 1"
+[verification] initial fixture reads=2 session=session-bbfadf5db8fb40f6b7b19e8c92302c54
+[context-compression] {"sessionId":"session-bbfadf5db8fb40f6b7b19e8c92302c54","turn":2,"step":1,"strategy":"summarize-history","replacements":1}
+[verification] follow-up finish=completed answer="Paragraph 1"
+```
+
 ## B3 并行深度研究补充验证
 
 **B3 功能已实现。** 6 项固定响应 Web 测试通过，覆盖子 Agent 并行与输入隔离、来源 ID 校验、引用生成和 Writer 单次重试。2026-12-01 的实跑也生成了包含三个章节和八条参考链接的 Markdown 报告。 [B3 测评说明](../deep-research-plugin/README.zh.md#b3-evaluation)
@@ -162,3 +201,43 @@ Planner 生成复制、一致性、恢复三个标题。三名子 Agent 并行�
 并行组有两名子 Agent 成功抓取。一致性 Agent 尝试抓取不在其搜索结果中的 etcd v3.6 页面，来源校验拒绝该请求，该节依据搜索摘要生成。人工复核还发现恢复小节引用 etcd v3.8 文档时把恢复工具写成了 `etcdctl`，该文档使用 `etcdutl snapshot restore`。 [会话证据](evidence/b3-flash-source-ids.json) · [etcd 恢复文档](https://etcd.io/docs/v3.8/op-guide/recovery/#restoring-from-snapshot)
 
 本轮并行组耗时更长，已计量 token 更少。两组的抓取覆盖不同，并行组有一次调用缺少用量，因此这些数字只代表本轮观测。修复前的对照中，复制摘要为 2,769 字符，被标记为覆盖缺口。 [修复前的对照记录](evidence/b3-comparison-summary.json)
+
+### B3 Flash 完整研究事件流
+
+以下为当次评测捕获的全部 `[deep-research]` 研究事件与两组运行状态。
+
+```text
+DeepSeek Flash B3 | archived benchmark terminal events
+Query: Compare etcd and Consul. Use exactly these three section headings verbatim: Replication, Consistency, Recovery. Each heading must be just that one word. For each section, verify one distinction using etcd.io/docs or developer.hashicorp.com/consul/docs. Return short Markdown with numbered citations and reference links.
+Result single: completed; 55521 ms; path=true; 6 references
+Result parallel: completed; 93469 ms; path=false; 8 references
+
+[deep-research] {"event":"child-start","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"planner","childId":"c8a7651f-7ed8-4779-9ed3-d04e0b8cdd81"}
+[deep-research] {"event":"child-end","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"planner","childId":"c8a7651f-7ed8-4779-9ed3-d04e0b8cdd81","stopReason":"completed","elapsedMs":12238,"calls":1,"meteredCalls":1,"inputTokens":596,"outputTokens":1505}
+[deep-research] {"event":"plan","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","sections":["Replication","Consistency","Recovery"]}
+[deep-research] {"event":"child-start","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"research","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication"}
+[deep-research] {"event":"child-start","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"research","childId":"f3c2ea83-4c7b-49e6-a245-a0df0af4c821","section":"Consistency"}
+[deep-research] {"event":"child-start","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"research","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery"}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"f3c2ea83-4c7b-49e6-a245-a0df0af4c821","section":"Consistency","tool":"custom_search_tool","succeeded":true,"sourceCount":3}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"f3c2ea83-4c7b-49e6-a245-a0df0af4c821","section":"Consistency","tool":"custom_search_tool","succeeded":true,"sourceCount":3}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","tool":"custom_search_tool","succeeded":true,"sourceCount":3}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","tool":"custom_search_tool","succeeded":true,"sourceCount":3}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","tool":"custom_search_tool","succeeded":true,"sourceCount":3}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","tool":"custom_search_tool","succeeded":true,"sourceCount":3}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"f3c2ea83-4c7b-49e6-a245-a0df0af4c821","section":"Consistency","tool":"web_fetch","errorCode":"DEEP_RESEARCH_TOOL_DENIED"}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"f3c2ea83-4c7b-49e6-a245-a0df0af4c821","section":"Consistency","tool":"custom_search_tool","succeeded":false,"sourceCount":0}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","tool":"web_fetch","status":200}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","tool":"custom_search_tool","succeeded":false,"sourceCount":0}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","tool":"web_fetch","status":200}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","tool":"web_fetch","errorCode":"DEEP_RESEARCH_TOOL_DENIED"}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","tool":"web_fetch","errorCode":"RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","tool":"web_fetch","status":200}
+[deep-research] {"event":"search","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","tool":"custom_search_tool","succeeded":false,"sourceCount":0}
+[deep-research] {"event":"read","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","tool":"web_fetch","errorCode":"RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"}
+[deep-research] {"event":"child-end","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"research","childId":"f3c2ea83-4c7b-49e6-a245-a0df0af4c821","section":"Consistency","stopReason":"completed","elapsedMs":19988,"calls":3,"meteredCalls":3,"inputTokens":4767,"outputTokens":2394}
+[deep-research] {"event":"child-end","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"research","childId":"76a87a09-b6bf-4f92-92ba-721196aaf158","section":"Replication","stopReason":"completed","elapsedMs":21294,"calls":4,"meteredCalls":4,"inputTokens":7474,"outputTokens":1908}
+[deep-research] {"event":"child-end","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"research","childId":"a70168e7-4e20-46e5-acd8-a7dade5fd5cb","section":"Recovery","stopReason":"completed","elapsedMs":21423,"calls":4,"meteredCalls":4,"inputTokens":8643,"outputTokens":1608}
+[deep-research] {"event":"child-start","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"writer","childId":"eace859c-024f-47d6-8bbb-8f07a4960473"}
+[deep-research] {"event":"child-end","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","phase":"writer","childId":"eace859c-024f-47d6-8bbb-8f07a4960473","stopReason":"completed","elapsedMs":41457,"calls":1,"meteredCalls":1,"inputTokens":2480,"outputTokens":6821}
+[deep-research] {"event":"report","sessionId":"session-1b3a6f3b-2cd7-4118-99da-2ea0269ce900","runId":"6bfb2bb7-cd87-4c84-9141-a348c3a03cd3","sections":3,"sources":8,"elapsedMs":75122,"failedSections":0}
+```

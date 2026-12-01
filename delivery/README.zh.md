@@ -12,7 +12,7 @@
 | 最终代码版本 | [`f385d9367aa3719793c4eea67f4dceeac9ae4d86`](https://github.com/Wayyuanyuan/deepseek-harness/commit/f385d9367aa3719793c4eea67f4dceeac9ae4d86) |
 | GitHub 交付分支 | [my-dsh-dev](https://github.com/Wayyuanyuan/deepseek-harness/tree/my-dsh-dev) |
 | A 的标准答疑、完整原答和事件日志 | [任务 A 问答](任务A问答.md) |
-| B1、B2、B3 完整实验 | [Word 实验报告](实验报告.docx) |
+| B1、B2、B3 完整实验 | [Word 实验报告](实验报告-日志文本版.docx) |
 | 插件生命周期与 AI 协作 | [Workflow](Workflow.md) |
 
 代码版本锁定插件和试验脚本。文档由后续提交归档，通过上述固定代码提交复跑。官方根 README、`packages/` 和 `apps/` 与上游基线一致。项目在 workspace 清单与锁文件中登记两个本地 bundle。

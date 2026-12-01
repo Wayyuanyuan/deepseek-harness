@@ -1,0 +1,12 @@
+[run] 2026-12-01T15:09:05.994Z code=f385d9367aa3719793c4eea67f4dceeac9ae4d86 profile=sdk
+[run] image preprocessing disabled case=chartqa-01
+[image-preprocess] {"event":"request","stage":"main","sessionId":"session-3863dc1d9d1c4b3fbe52f87547863726","provider":"dsh-main","model":"dsh-main","images":1,"captions":0}
+[image-preprocess] {"event":"settled","stage":"main","sessionId":"session-3863dc1d9d1c4b3fbe52f87547863726","provider":"dsh-main","model":"dsh-main","images":1,"captions":0,"elapsedMs":951,"finish":"stop","usage":{"inputTokens":199,"outputTokens":29,"totalTokens":1348,"cacheReadTokens":1120}}
+[verification] disabled finish=completed answer="The x-axis represents the academic years, ranging from 2004/05 to 2019/20."
+[run] image preprocessing enabled case=chartqa-01
+[image-preprocess] {"event":"request","stage":"vision","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-vision","model":"dsh-vision","images":1,"captions":0}
+[image-preprocess] {"event":"settled","stage":"vision","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-vision","model":"dsh-vision","images":1,"captions":0,"elapsedMs":1046,"finish":"stop","usage":{"inputTokens":483,"outputTokens":29,"totalTokens":560,"cacheReadTokens":48}}
+[image-preprocess] {"event":"admission","sessionId":"session-ee817c910876434d84bd45fc2d80935e","turn":1,"step":1,"converted":1,"remainingImages":0}
+[image-preprocess] {"event":"request","stage":"main","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-main","model":"dsh-main","images":0,"captions":1}
+[image-preprocess] {"event":"settled","stage":"main","sessionId":"session-ee817c910876434d84bd45fc2d80935e","provider":"dsh-main","model":"dsh-main","images":0,"captions":1,"elapsedMs":926,"finish":"stop","usage":{"inputTokens":328,"outputTokens":29,"totalTokens":965,"cacheReadTokens":608}}
+[verification] enabled finish=completed answer="The x-axis represents the academic years, ranging from 2004/05 to 2019/20."

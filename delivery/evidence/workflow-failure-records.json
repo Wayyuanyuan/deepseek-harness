@@ -1,0 +1,95 @@
+{
+  "b2": {
+    "initialToolCounts": {
+      "sessionId": "session-2d3b5e824ee8473eb8150019df9e18ac",
+      "requestSeq": 8,
+      "requestSubstring": "exactly twice in the same tool-call batch",
+      "observedCalls": [
+        {
+          "seq": 17,
+          "turn": 1,
+          "step": 1,
+          "tool": "read_compression_fixture",
+          "args": {
+            "id": "lb-04"
+          }
+        }
+      ],
+      "turnFinish": "completed"
+    },
+    "outputBudget": {
+      "report": "report-matrix-controlled-20261201-215724-105.json",
+      "group": "baseline",
+      "failures": [
+        {
+          "id": "lb-04",
+          "sessionId": "session-110aac237c8247238ccc3396ca40ab51",
+          "status": "max-tokens",
+          "answer": "Paragraph",
+          "recordedInput": 39614,
+          "recordedOutput": 1
+        },
+        {
+          "id": "lb-09",
+          "sessionId": "session-cb9bfb58ce4943e4b6d9f7da4e876ba6",
+          "status": "max-tokens",
+          "answer": "Paragraph",
+          "recordedInput": 37110,
+          "recordedOutput": 1
+        },
+        {
+          "id": "lb-11",
+          "sessionId": "session-a34d65c5a3a04ef98cac7c519b8c7cbb",
+          "status": "max-tokens",
+          "answer": "Paragraph",
+          "recordedInput": 43383,
+          "recordedOutput": 1
+        }
+      ]
+    },
+    "followupRefetch": {
+      "sessionId": "session-7847bc60aca74fe1bcbed6835520d926",
+      "summaryEventSeq": 27,
+      "observedCalls": [
+        {
+          "seq": 16,
+          "turn": 1,
+          "step": 1,
+          "tool": "read_compression_fixture",
+          "args": {
+            "id": "lb-03"
+          }
+        },
+        {
+          "seq": 35,
+          "turn": 2,
+          "step": 1,
+          "tool": "read_compression_fixture",
+          "args": {
+            "id": "lb-03"
+          }
+        }
+      ]
+    }
+  },
+  "b3": [
+    {
+      "run": "b3-acceptance-20261130-235455",
+      "route": "dsh-main/dsh-main",
+      "plannerStop": "completed",
+      "researchWorkers": 0,
+      "toolResult": [
+        "Error: Planner must return 3 to 5 distinct short headings."
+      ]
+    },
+    {
+      "run": "b3-acceptance-20261130-235702",
+      "route": "dsh-main/dsh-main",
+      "plannerStop": "error",
+      "researchWorkers": 0,
+      "toolResult": [
+        "Error: Deep research planner did not complete (error)."
+      ]
+    }
+  ]
+}
