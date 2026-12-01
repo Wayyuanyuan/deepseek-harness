@@ -1,0 +1,7 @@
+- insert:
+    - id: image-preprocess
+      name: ./index.js
+      config:
+        provider: qwen-token-plan-individual
+        model: qwen3.7-plus
+        metricsFile: !!js process.env.DSH_IMAGE_METRICS_FILE

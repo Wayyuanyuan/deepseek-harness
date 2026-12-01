@@ -40,6 +40,38 @@ pnpm dsh web
 
 `pnpm run build` prepares the repository artifacts. `pnpm dsh web` uses those built artifacts without rebuilding.
 
+### Local Web plugin tree
+
+This simplified tree shows entry IDs from the Web startup configuration exported on a Windows checkout. Preset branches show the entries configured for those presets. Cordis evaluates conditional entries at runtime. See the [local export record](record_file.md).
+
+```text
+web
+├── llm
+├── session
+├── agent
+├── session-persistence-jsonl
+├── pwsh-sandbox
+├── workspace-controller
+├── web-startup
+├── webserver
+├── web-runtime
+├── ui-renderer
+├── ui-chat
+├── preset-standard
+│   ├── tool-pwsh
+│   ├── planning
+│   │   └── plan-mode
+│   └── compaction
+│       └── compaction-basic
+├── preset-ptc
+│   └── tool-executor-ptc
+├── preset-minimal
+│   └── persistent-shell
+│       └── terminal-pwsh
+└── preset-cordis
+    └── tool-cordis
+```
+
 ## Community and support
 
 - Submit feedback or bug reports through [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions).

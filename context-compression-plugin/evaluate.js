@@ -1,0 +1,194 @@
+/** Measures the shipped pruner on matched tool-output tasks through the SDK. */
+import { writeFile } from 'node:fs/promises'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { DeepSeekHarness } from '../packages/sdk/client/lib/index.js'
+import { cases } from './cases.js'
+import { duplicatePrefix, strategyNames } from './strategies.js'
+
+const output = process.argv[2]
+const { DSH_EVAL_MAIN_PROVIDER: provider, DSH_EVAL_MAIN_MODEL: model } = process.env
+if (!output || !provider || !model) {
+  throw new Error('Set DSH_EVAL_MAIN_PROVIDER and DSH_EVAL_MAIN_MODEL and pass a new report path.')
+}
+
+function patch(name) {
+  return fileURLToPath(new URL(name, import.meta.url))
+}
+
+function harnessFor(strategies) {
+  return new DeepSeekHarness({
+    profile: process.env.DSH_EVAL_SDK_PROFILE ?? 'sdk',
+    dshHome: process.env.DSH_HOME ?? join(homedir(), '.dsh'),
+    dshBin: patch('../apps/cli/lib/bin.js'),
+    patches: [patch('./benchmark.patch.yml'), patch('./cordis.patch.yml')],
+    env: {
+      ...process.env, DSH_CONTEXT_COMPRESSION: String(strategies.length > 0),
+      DSH_CONTEXT_STRATEGIES: strategies.join(','), DSH_CONTEXT_SUMMARY_THRESHOLD: '700',
+    },
+    provider, model, initializeTimeoutMs: 30_000, requestTimeoutMs: 180_000,
+  })
+}
+
+function usage(events) {
+  return events.filter(event => ['assistant/message', 'assistant/attempt', 'compaction/summary'].includes(event.type)).map(({ data }) => {
+    const counts = data.usage ?? data.stream?.findLast(record => record.type === 'chunk' && record.chunk.type === 'usage')?.chunk.usage
+    if (!counts) return null
+    return {
+      uncachedInput: counts.inputTokens,
+      totalInput: counts.inputTokens + (counts.cacheReadTokens ?? 0) + (counts.cacheWriteTokens ?? 0),
+      cacheRead: counts.cacheReadTokens ?? null,
+      cacheWrite: counts.cacheWriteTokens ?? null,
+      output: counts.outputTokens,
+    }
+  })
+}
+
+function aggregate(requests) {
+  const reported = requests.filter(Boolean)
+  const withCacheRead = reported.filter(row => row.cacheRead !== null)
+  const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0)
+  const read = withCacheRead.length ? sum(withCacheRead, 'cacheRead') : null
+  const measuredInput = sum(withCacheRead, 'totalInput')
+  return {
+    requests: requests.length, usageReported: reported.length, cacheReadReported: withCacheRead.length,
+    totalInput: reported.length ? sum(reported, 'totalInput') : null,
+    uncachedInput: reported.length ? sum(reported, 'uncachedInput') : null,
+    cacheRead: read, cacheReadFraction: read !== null && measuredInput > 0 ? read / measuredInput : null,
+  }
+}
+
+function isCorrect(answer, expected) {
+  const normalize = text => text.normalize('NFKC').trim().toLowerCase()
+  return normalize(answer) === normalize(expected)
+}
+
+function toolText(event) {
+  return event?.data.message.content.filter(block => block.type === 'text').map(block => block.text).join('\n') ?? ''
+}
+
+async function runCase(variant, test) {
+  const session = variant.harness.session()
+  const evidence = `Authoritative ${test.field}: ${test.answer}`
+  const callInstruction = test.calls === 1 ? 'exactly once' : 'exactly twice (two separate calls, even if the output is identical)'
+  const first = await session.run(
+    `Call read_compression_fixture ${callInstruction} with id "${test.id}". What is the ${test.field}? Reply with the exact value only, or UNKNOWN if it is absent. Use the authoritative entry.`,
+  )
+  const calls = first.events.filter(event => event.type === 'tool/call' && event.data.name === 'read_compression_fixture')
+  const ids = new Set(calls.map(event => event.data.callId))
+  const results = first.events.filter(event => event.type === 'tool/result' && ids.has(event.data.message.toolCallId))
+  const original = results.find(event => event.surfaceOp === 'append')
+  const replacement = results.find(event => event.surfaceOp?.op === 'replace' && event.sourceEventSeqs?.includes(original?.seq))
+  const settled = replacement ?? original
+  const evidenceBefore = toolText(original).includes(evidence)
+  const evidenceAfter = toolText(settled).includes(evidence)
+  const active = new Set(variant.strategies)
+  const truncated = results.filter(event => event.surfaceOp?.op === 'replace' && toolText(event).includes('[... tool result middle pruned ...]')).length
+  const deduplicated = results.filter(event => event.surfaceOp?.op === 'replace' && toolText(event).startsWith(duplicatePrefix)).length
+  const pathVerified = evidenceBefore && calls.length === test.calls
+    && truncated >= Number(active.has('truncate-tool-results'))
+    && (truncated === 0 || active.has('truncate-tool-results'))
+    && deduplicated <= test.calls - 1
+    && (deduplicated === 0 || active.has('deduplicate'))
+    && (active.has('truncate-tool-results') || !active.has('deduplicate') || deduplicated === test.calls - 1)
+    && evidenceAfter === (!active.has('truncate-tool-results') || test.placement !== 'middle')
+  const warm = first.finishReason === 'completed' ? await session.run(
+    `From the tool output already in this conversation, what is the ${test.field}? Reply with the exact value only, or UNKNOWN if it is absent. Do not call tools again.`,
+  ) : null
+  const summaries = warm?.events.filter(event => event.type === 'compaction/summary') ?? []
+  const summaryStarts = warm?.events.filter(event => event.type === 'compaction/start') ?? []
+  const summaryElapsedMs = summaries.reduce((total, summary) => {
+    const start = summaryStarts.find(event => event.data.compactionId === summary.data.compactionId)
+    return total + (start ? summary.time - start.time : 0)
+  }, 0)
+  const originalExcerpt = evidenceBefore ? evidence : null
+  const projectedExcerpt = evidenceAfter ? evidence : toolText(settled).match(/\[\.\.\. tool result middle pruned \.\.\.\]/u)?.[0] ?? null
+  return {
+    id: test.id, placement: test.placement, expected: test.answer, sessionId: session.id,
+    status: first.finishReason, answer: first.finalResponse, pathVerified,
+    correct: pathVerified && first.finishReason === 'completed' && isCorrect(first.finalResponse, test.answer),
+    evidenceBefore, evidenceAfter, originalExcerpt, projectedExcerpt,
+    originalChars: toolText(original).length, projectedChars: toolText(settled).length,
+    firstTurn: usage(first.events),
+    postTool: settled ? usage(first.events.filter(event => event.seq > settled.seq)) : [],
+    warmFollowup: warm ? usage(warm.events) : [],
+    warmAnswer: warm?.finalResponse,
+    warmCorrect: warm?.finishReason === 'completed' && isCorrect(warm.finalResponse, test.answer),
+    warmPathVerified: warm?.finishReason === 'completed' && !warm.events.some(event => event.type === 'tool/call')
+      && (active.has('summarize-history') || summaries.length === 0),
+    triggers: { deduplicate: deduplicated, 'truncate-tool-results': truncated, 'summarize-history': summaries.length },
+    summaryUsage: usage(summaries), summaryElapsedMs,
+  }
+}
+
+const matrix = [
+  ['baseline', []], ...strategyNames.map(name => [name, [name]]),
+  ['all', strategyNames],
+  ...strategyNames.map(name => [`without-${name}`, strategyNames.filter(strategy => strategy !== name)]),
+]
+const variants = matrix.map(([name, strategies]) => ({ name, strategies, harness: harnessFor(strategies), rows: [] }))
+try {
+  for (const { harness } of variants) await harness.start()
+  for (const [index, test] of cases.entries()) {
+    const offset = index % variants.length
+    for (const variant of [...variants.slice(offset), ...variants.slice(0, offset)]) {
+      try {
+        variant.rows.push(await runCase(variant, test))
+      } catch (error) {
+        variant.rows.push({ id: test.id, placement: test.placement, status: 'error', error: error.name })
+      }
+      console.error(`Completed ${test.id}, variant=${variant.name}`)
+    }
+  }
+} finally {
+  const shutdown = await Promise.allSettled(variants.map(({ harness }) => harness.close()))
+  for (const result of shutdown) if (result.status === 'rejected') throw result.reason
+}
+
+const summaries = variants.map(({ name, strategies, rows }) => ({
+  name, strategies, cases: rows.length, successRate: rows.filter(row => row.correct).length / rows.length,
+  warmSuccessRate: rows.filter(row => row.warmCorrect).length / rows.length,
+  failures: rows.filter(row => row.status !== 'completed').length,
+  verifiedPaths: rows.filter(row => row.pathVerified).length,
+  firstTurn: aggregate(rows.flatMap(row => row.firstTurn ?? [])),
+  postTool: aggregate(rows.flatMap(row => row.pathVerified ? row.postTool : [])),
+  warmFollowup: aggregate(rows.flatMap(row => row.warmPathVerified ? row.warmFollowup : [])),
+  total: aggregate(rows.flatMap(row => [...(row.firstTurn ?? []), ...(row.warmFollowup ?? [])])),
+  summaryUsage: aggregate(rows.flatMap(row => row.summaryUsage ?? [])),
+  summaryElapsedMs: rows.reduce((total, row) => total + (row.summaryElapsedMs ?? 0), 0),
+  triggers: Object.fromEntries(strategyNames.map(strategy => [strategy, rows.reduce((total, row) => total + (row.triggers?.[strategy] ?? 0), 0)])),
+  rows,
+}))
+const byName = new Map(summaries.map(summary => [summary.name, summary]))
+const baseline = byName.get('baseline')
+const compressed = byName.get('truncate-tool-results')
+const informationLoss = cases.filter(test => test.placement === 'middle').map(test => {
+  const before = baseline.rows.find(row => row.id === test.id)
+  const after = compressed.rows.find(row => row.id === test.id)
+  return {
+    id: test.id, expected: test.answer, originalEvidence: before.originalExcerpt,
+    compressedEvidence: after.projectedExcerpt, baselineAnswer: before.answer, compressedAnswer: after.answer,
+    verified: before.pathVerified === true && after.pathVerified === true && after.evidenceAfter === false,
+  }
+})
+function delta(on, off) {
+  const metric = (key, coverage) => on.total[key] === null || off.total[key] === null
+    || on.total[coverage] !== on.total.requests || off.total[coverage] !== off.total.requests
+    ? null : on.total[key] - off.total[key]
+  return {
+    on: on.name, off: off.name, totalInput: metric('totalInput', 'usageReported'),
+    cacheRead: metric('cacheRead', 'cacheReadReported'),
+    cacheReadFraction: metric('cacheReadFraction', 'cacheReadReported'),
+    successRate: on.successRate - off.successRate, warmSuccessRate: on.warmSuccessRate - off.warmSuccessRate,
+  }
+}
+const contributions = Object.fromEntries(strategyNames.map(name => [name, {
+  standalone: delta(byName.get(name), baseline),
+  marginal: delta(byName.get('all'), byName.get(`without-${name}`)),
+}]))
+await writeFile(output, JSON.stringify({ provider, model, variants: summaries, contributions, informationLoss }, null, 2) + '\n', { flag: 'wx' })
+console.log(`Wrote ${output}`)
+if (summaries.some(summary => summary.failures || summary.verifiedPaths !== cases.length)
+  || summaries.some(summary => summary.rows.some(row => !row.warmPathVerified))
+  || strategyNames.some(name => byName.get(name).triggers[name] === 0)) process.exitCode = 1

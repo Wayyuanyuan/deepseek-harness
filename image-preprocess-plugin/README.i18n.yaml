@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write image-preprocess-plugin/README.md
+/image-preprocessing-plugin:
+  en: 9c9ddc0923b83b07
+  zh: 08ea5d084b981eb1
+/image-preprocessing-plugin/run-in-web:
+  en: c19321e1f8a04f39
+  zh: 2cf0cf0d41852adb
+/image-preprocessing-plugin/compare-native-and-plugin-runs:
+  en: ad7190440bb539a5
+  zh: 09f3751ccf32d5f9

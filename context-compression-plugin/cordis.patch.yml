@@ -1,0 +1,7 @@
+- insert:
+    - id: context-compression
+      name: ./index.js
+      config:
+        enabled: !!js "JSON.parse(process.env.DSH_CONTEXT_COMPRESSION ?? 'false')"
+        strategyList: !!js "(process.env.DSH_CONTEXT_STRATEGIES ?? 'truncate-tool-results').split(',').map(value => value.trim()).filter(Boolean)"
+        summaryThresholdTokens: !!js "Number(process.env.DSH_CONTEXT_SUMMARY_THRESHOLD ?? 12000)"

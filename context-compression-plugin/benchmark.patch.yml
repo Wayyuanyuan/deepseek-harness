@@ -1,0 +1,7 @@
+- id: compaction-basic
+  config:
+    auto: false
+    maxTokens: 512
+- insert:
+    - id: compression-fixture
+      name: ./fixture-tool.js

@@ -44,6 +44,38 @@ pnpm dsh web
 
 `pnpm run build` 会准备仓库产物。`pnpm dsh web` 会直接使用这些已构建产物，不会重新构建。
 
+### 本机 Web 插件树
+
+这棵简图采用 Windows 本机导出的 Web 启动配置条目 ID。预设分支列出各自配置的条目。Cordis 在运行时判断条件条目是否挂载。详见[本机导出记录](record_file.md)。
+
+```text
+web
+├── llm
+├── session
+├── agent
+├── session-persistence-jsonl
+├── pwsh-sandbox
+├── workspace-controller
+├── web-startup
+├── webserver
+├── web-runtime
+├── ui-renderer
+├── ui-chat
+├── preset-standard
+│   ├── tool-pwsh
+│   ├── planning
+│   │   └── plan-mode
+│   └── compaction
+│       └── compaction-basic
+├── preset-ptc
+│   └── tool-executor-ptc
+├── preset-minimal
+│   └── persistent-shell
+│       └── terminal-pwsh
+└── preset-cordis
+    └── tool-cordis
+```
+
 ## 社区与支持
 
 - 通过 [GitHub Discussions](https://github.com/deepseek-ai/deepseek-harness/discussions) 提交反馈或 bug 报告。

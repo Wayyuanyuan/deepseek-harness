@@ -1,0 +1,13 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write context-compression-plugin/README.md
+/composable-context-compression:
+  en: 31eb0cc0f493d25c
+  zh: c8a443c0d339d0c4
+/composable-context-compression/turn-compression-on-or-off:
+  en: 35be348fdd7721c0
+  zh: 370e6022d85079e5
+/composable-context-compression/run-the-a-b-evaluation:
+  en: 247d84dab9c98758
+  zh: 2970d4c4d53a4e5c
