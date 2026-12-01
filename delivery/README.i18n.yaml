@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write delivery/README.md
+/dsh-plugin-project-delivery:
+  en: 9c0b66f38d5fa7a7
+  zh: 07020ca0c00fd473
+/dsh-plugin-project-delivery/versions-and-deliverables:
+  en: 08b0c7779709d6e6
+  zh: 3a8077b0e8184ef5
+/dsh-plugin-project-delivery/system-architecture:
+  en: 98514915ad508886
+  zh: 308a0665c7e67af9
+/dsh-plugin-project-delivery/start-from-source:
+  en: 9c1d36932d10859a
+  zh: 0014e6537d14afd7
+/dsh-plugin-project-delivery/start-from-source/local-web-plugin-tree:
+  en: 93f11996870d0db8
+  zh: 40c2775c91e6e3e9
+/dsh-plugin-project-delivery/start-from-source/a-custom-search:
+  en: 73e0252e1b2d4fb0
+  zh: c823ab82af800629
+/dsh-plugin-project-delivery/start-from-source/b1-image-preprocessing:
+  en: ebf3a41c1e2330f4
+  zh: 1a19db8a54f6365c
+/dsh-plugin-project-delivery/start-from-source/b2-context-compression:
+  en: 41c697512aedba14
+  zh: 5d43f884b53a9fb7
+/dsh-plugin-project-delivery/start-from-source/b3-parallel-deep-research:
+  en: 93e54684696b7657
+  zh: af385c79abe430c6

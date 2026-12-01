@@ -1,0 +1,194 @@
+[
+  {
+    "run": "b3-acceptance-20261130-235455",
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "provider": "dsh-main",
+    "question": "Compare etcd and Consul in exactly three sections: replication, consistency guarantees, and failure recovery. Use the official documentation at etcd.io/docs and developer.hashicorp.com/consul/docs. Cover one concrete distinction per section. Return a short Markdown report with numbered citations and full reference links.",
+    "variants": [
+      {
+        "name": "single",
+        "elapsedMs": 36611,
+        "usage": {
+          "calls": 6,
+          "meteredCalls": 6,
+          "inputTokens": 136872,
+          "outputTokens": 904,
+          "totalTokens": 137776
+        },
+        "checks": null,
+        "finish": {
+          "kind": "completed"
+        },
+        "pathVerified": true,
+        "citations": [
+          {
+            "url": "https://etcd.io/docs/v3.8/learning/why/",
+            "reachability": "reachable",
+            "status": 200
+          },
+          {
+            "url": "https://developer.hashicorp.com/consul/docs/glossary",
+            "reachability": "reachable",
+            "status": 200
+          },
+          {
+            "url": "https://developer.hashicorp.com/consul/docs/agent",
+            "reachability": "fetch-failed",
+            "status": null
+          },
+          {
+            "url": "https://developer.hashicorp.com/consul/docs/operations/health-checks",
+            "reachability": "fetch-failed",
+            "status": 404
+          },
+          {
+            "url": "https://etcd.io/docs/v3.8/learning/api_guarantees/",
+            "reachability": "reachable",
+            "status": 200
+          }
+        ]
+      },
+      {
+        "name": "parallel",
+        "elapsedMs": 11339,
+        "usage": {
+          "calls": 3,
+          "meteredCalls": 3,
+          "inputTokens": 12081,
+          "outputTokens": 350,
+          "totalTokens": 12431
+        },
+        "checks": {
+          "headings": [],
+          "workers": 0,
+          "searchedWorkers": 0,
+          "readingWorkers": 0,
+          "distinctWorkers": false,
+          "overlapped": false,
+          "allResearched": false,
+          "writerAfterResearch": false,
+          "complete": false
+        },
+        "finish": {
+          "kind": "completed"
+        },
+        "pathVerified": false,
+        "citations": [],
+        "answer": "<tool_call>\n{\"name\": \"deep_research\", \"arguments\": {\"question\": \"Compare etcd and Consul in exactly three sections: replication, consistency guarantees, and failure recovery. Use the official documentation at etcd.io/docs and developer.hashicorp.com/consul/docs. Cover one concrete distinction per section. Return a short Markdown report with numbered citations and full reference links.\", \"max_results\": 3}}\n</tool_call>"
+      }
+    ],
+    "parallelEvents": [
+      {
+        "event": "child-start",
+        "sessionId": "session-11fbc682-1611-4ee8-8211-44469e3c9244",
+        "runId": "2162448b-07df-44b6-a17a-38eeffd7b8b1",
+        "phase": "planner",
+        "childId": "bd6c246d-a416-47b0-814b-d7bdf40310f4"
+      },
+      {
+        "event": "child-end",
+        "sessionId": "session-11fbc682-1611-4ee8-8211-44469e3c9244",
+        "runId": "2162448b-07df-44b6-a17a-38eeffd7b8b1",
+        "phase": "planner",
+        "childId": "bd6c246d-a416-47b0-814b-d7bdf40310f4",
+        "stopReason": "completed",
+        "elapsedMs": 4768,
+        "calls": 1,
+        "meteredCalls": 1,
+        "inputTokens": 459,
+        "outputTokens": 184
+      }
+    ]
+  },
+  {
+    "run": "b3-acceptance-20261130-235702",
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "provider": "dsh-main",
+    "question": "Compare etcd and Consul. Use exactly these three section headings verbatim: Replication, Consistency, Recovery. Each heading must be just that one word. For each section, verify one distinction using etcd.io/docs or developer.hashicorp.com/consul/docs. Return short Markdown with numbered citations and reference links.",
+    "variants": [
+      {
+        "name": "single",
+        "elapsedMs": 33380,
+        "usage": {
+          "calls": 6,
+          "meteredCalls": 6,
+          "inputTokens": 138833,
+          "outputTokens": 791,
+          "totalTokens": 139624
+        },
+        "checks": null,
+        "finish": {
+          "kind": "completed"
+        },
+        "pathVerified": true,
+        "citations": [
+          {
+            "url": "https://etcd.io/docs/v3.8/learning/why/",
+            "reachability": "reachable",
+            "status": 200
+          },
+          {
+            "url": "https://etcd.io/docs/v3.8/op-guide/recovery/",
+            "reachability": "reachable",
+            "status": 200
+          },
+          {
+            "url": "https://developer.hashicorp.com/consul/docs/operations/recovery",
+            "reachability": "fetch-failed",
+            "status": null
+          }
+        ]
+      },
+      {
+        "name": "parallel",
+        "elapsedMs": 4868,
+        "usage": {
+          "calls": 3,
+          "meteredCalls": 3,
+          "inputTokens": 12084,
+          "outputTokens": 132,
+          "totalTokens": 12216
+        },
+        "checks": {
+          "headings": [],
+          "workers": 0,
+          "searchedWorkers": 0,
+          "readingWorkers": 0,
+          "distinctWorkers": false,
+          "overlapped": false,
+          "allResearched": false,
+          "writerAfterResearch": false,
+          "complete": false
+        },
+        "finish": {
+          "kind": "completed"
+        },
+        "pathVerified": false,
+        "citations": [],
+        "answer": "[exit code: 1]"
+      }
+    ],
+    "parallelEvents": [
+      {
+        "event": "child-start",
+        "sessionId": "session-e1241d8f-1e00-43b1-832c-ecba1135792e",
+        "runId": "9ca9c2e6-be21-4ef0-8f7a-145bc57d1a6f",
+        "phase": "planner",
+        "childId": "b53787c3-4a4c-46f0-8e96-96d600272cf4"
+      },
+      {
+        "event": "child-end",
+        "sessionId": "session-e1241d8f-1e00-43b1-832c-ecba1135792e",
+        "runId": "9ca9c2e6-be21-4ef0-8f7a-145bc57d1a6f",
+        "phase": "planner",
+        "childId": "b53787c3-4a4c-46f0-8e96-96d600272cf4",
+        "stopReason": "error",
+        "elapsedMs": 1253,
+        "calls": 1,
+        "meteredCalls": 1,
+        "inputTokens": 456,
+        "outputTokens": 47
+      }
+    ]
+  }
+]
