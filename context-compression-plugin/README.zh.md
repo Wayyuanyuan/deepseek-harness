@@ -37,3 +37,25 @@ node context-compression-plugin/evaluate.js ./compression-report.json
 两个中段证据用例会记录实际答案，并核验权威证据是否消失。一题丢失唯一的错误码，另一题丢失超时覆盖值，却保留了可能误导模型的默认值。即使模型猜对，只要权威行缺失，仍计为证据丢失。
 
 必要路径验证失败、通过核验的信息损失少于两例，或全关与全开组的输入和缓存读取计量不全时，脚本保留报告并返回非零退出码。在仓库根目录运行 `node --test --test-name-pattern '^B2:' assignment/tests/acceptance.test.js`，用固定模型响应验证每种策略在重启和恢复后的行为。
+
+## 在 LongBench 上评测
+
+从公开的 LongBench `data.zip` 解压 `data/passage_retrieval_en.jsonl`，让评测器读取该 JSONL，按全关、仅截断和全开三组运行 12 道公开测试题。目标段落在开头、中段和末尾的各取四题，保留原始段落、摘要和标准段落编号。 [LongBench 数据集](https://huggingface.co/datasets/zai-org/LongBench)
+
+```powershell
+$env:DSH_EVAL_LONGBENCH_JSONL = (Resolve-Path ./data/passage_retrieval_en.jsonl).Path
+$env:DSH_EVAL_MAIN_PROVIDER = 'your-provider-id'
+$env:DSH_EVAL_MAIN_MODEL = 'your-model-id'
+node context-compression-plugin/evaluate.js ./longbench-compression-report.json
+node --test --test-name-pattern '^B2:' assignment/tests/acceptance.test.js
+$env:DSH_EVAL_LONGBENCH_MATRIX = 'full'
+node context-compression-plugin/evaluate.js ./longbench-compression-matrix.json
+Remove-Item Env:DSH_EVAL_LONGBENCH_MATRIX
+Remove-Item Env:DSH_EVAL_LONGBENCH_JSONL
+```
+
+三组用同一个工具各读取一次材料，再在同一会话内追问，追问无需重新读取。公开评测关闭默认工具结果外置，确保全关组使用完整原文。全开组可在追问前生成历史摘要。恢复测试用一条公开中段题，去重测试重复读取两次，并逐策略比较重启前后的实际模型输入。
+
+完整矩阵在同一个空白工作目录中运行全关、三项分别单开、三种两两组合和全开。开头、中段、末尾各取已选题中原文最短的一道，由评测插件在同一批次发出两条相同的工具调用。其余九题各读一次。读取工具是本轮唯一开放的工具，仅在初次读取时可用。输入和缓存总量覆盖真实模型的作答、摘要和追问。报告按组记录每题计划和实际读取次数、策略触发。
+
+报告记录分割、数据哈希、样本 ID、字符范围、回答和证据保留情况。准确率和 token 对应这套接入 SDK 的公开子集，包含工具调用请求和追问，启用摘要的组也计入摘要用量。

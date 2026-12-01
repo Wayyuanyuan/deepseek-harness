@@ -33,7 +33,24 @@ node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/cases/cases
 
 The script starts an isolated Web profile, opens a fresh minimal-mode session per image, uploads the image, and sends the question. It runs the whole manifest with image preprocessing off, saves the switch on in General Settings, and repeats. Add `--limit 1` to try one case per group or `--show-browser` to watch.
 
-Both groups disable the `read_image` tool in the benchmark profile. Reopening the uploaded file through this tool can put a second image into the same request, which a single-image endpoint rejects.
+Both groups disable `read_image`, shell tools, and the working-directory tool in the benchmark profile. Reopening the upload can add a second image to the same request, which a single-image endpoint rejects. The benchmark measures answers produced from the image or its description.
+
+The 30-image challenge set has ten cases each at basic, intermediate, and advanced difficulty. It covers labeled cards and charts, arithmetic across invoice rows and paired bars, conditional table aggregation, and timetable joins. Run it through the same two Web variants.
+
+```powershell
+node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/challenge-cases/cases.json ./b1-challenge-report
+```
+
+For cases with a difficulty label, `variants[].byDifficulty` reports accuracy, request-path coverage, p50/p90, and model usage per tier. Use the supplied PNGs for evaluation or regenerate them in a new directory with `python image-preprocess-plugin/generate-challenge-cases.py <new-directory>` and Pillow.
+
+The public benchmark samples 20 distinct images each from ChartQA, TextVQA validation, and the LMMs-Lab AI2D test split. It keeps one annotated question per image and interleaves the sources in a single manifest. Use a Python environment with `pyarrow`, `requests`, and Pillow. The cache retains the downloaded annotation and dataset files. Use new directories for the prepared cases and each run.
+
+```powershell
+python image-preprocess-plugin/prepare-public-cases.py ./.dsh-report/b1-public-cases --cache ./.dsh-report/b1-public-cache
+node image-preprocess-plugin/evaluate-web.js ./.dsh-report/b1-public-cases/cases.json ./.dsh-report/b1-public-report
+```
+
+Each case records its source image and question or row identifier, split, download URL, and image hash. The evaluator uses the same image and accepted answer list in both groups.
 
 `report.json` contains answers, exact-match accuracy, request-path checks, p50/p90 from the send click to the recorded turn end, and model usage. `results.jsonl` records each completed or failed case as the run progresses. `request-metrics.jsonl` and `harness-home/sessions/` contain the request and session evidence. Latency includes the SSH forwards. The desktop profile can stay open while the benchmark runs.
 
@@ -47,6 +64,6 @@ $env:DSH_EVAL_MAIN_MODEL = 'your-main-model-id'
 node image-preprocess-plugin/evaluate.js image-preprocess-plugin/cases/cases.json ./image-report.json
 ```
 
-The included manifest contains 15 synthetic images covering OCR, chart labels, and color recognition. The optional [generator](generate-cases.py) uses Python with Pillow. To use your own 10–20 images, supply the same manifest fields `id`, `image` (relative raster path), `question`, and `answers` (accepted short answers). Each variant uses a fresh session per case and alternates which variant runs first.
+The original manifest contains 15 synthetic images covering OCR, chart labels, and color recognition. The optional [generator](generate-cases.py) uses Python with Pillow. Custom manifests support 10–60 images with `id`, `image` (relative raster path), `question`, and `answers` (accepted short answers). Set the optional `difficulty` field to `basic`, `intermediate`, or `advanced`. The SDK script opens a fresh session for each case and variant, and alternates which variant runs first.
 
 The report includes exact-match accuracy after whitespace and case normalization, failures, path verification, successful-run end-to-end p50 and p90, and usage split into main, vision, and combined counts. Token fields sum only calls with provider-reported usage. Both evaluators preserve the report and exit nonzero if a case fails, its observed path differs, or token usage is incomplete. Use a new report path for each run.

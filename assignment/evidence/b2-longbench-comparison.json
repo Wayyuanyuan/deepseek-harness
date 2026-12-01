@@ -1,0 +1,2814 @@
+{
+  "date": "2026-12-01",
+  "provider": "dsh-main",
+  "model": "dsh-main",
+  "dataset": {
+    "name": "LongBench",
+    "task": "passage_retrieval_en",
+    "split": "test",
+    "seed": "20261201",
+    "sha256": "0f34d2955bfc9bd21ccaa3f4c5aa4e41263aaf83d3fb6002ff7118c134f1eabd",
+    "url": "https://huggingface.co/datasets/zai-org/LongBench",
+    "considered": 200,
+    "perPosition": 4,
+    "retainedHead": 4096,
+    "retainedTail": 1024
+  },
+  "variants": [
+    {
+      "name": "baseline",
+      "strategies": [],
+      "cases": 12,
+      "successRate": 1,
+      "warmSuccessRate": 1,
+      "failures": 0,
+      "verifiedPaths": 12,
+      "firstTurn": {
+        "requests": 24,
+        "usageReported": 24,
+        "cacheReadReported": 24,
+        "totalInput": 531171,
+        "uncachedInput": 181651,
+        "cacheRead": 349520,
+        "cacheReadFraction": 0.6580178511251555
+      },
+      "postTool": {
+        "requests": 12,
+        "usageReported": 12,
+        "cacheReadReported": 12,
+        "totalInput": 342832,
+        "uncachedInput": 154304,
+        "cacheRead": 188528,
+        "cacheReadFraction": 0.5499136603350913
+      },
+      "warmFollowup": {
+        "requests": 12,
+        "usageReported": 12,
+        "cacheReadReported": 12,
+        "totalInput": 345491,
+        "uncachedInput": 2707,
+        "cacheRead": 342784,
+        "cacheReadFraction": 0.9921647741909341
+      },
+      "total": {
+        "requests": 36,
+        "usageReported": 36,
+        "cacheReadReported": 36,
+        "totalInput": 876662,
+        "uncachedInput": 184358,
+        "cacheRead": 692304,
+        "cacheReadFraction": 0.7897045839787741
+      },
+      "summaryUsage": {
+        "requests": 0,
+        "usageReported": 0,
+        "cacheReadReported": 0,
+        "totalInput": null,
+        "uncachedInput": null,
+        "cacheRead": null,
+        "cacheReadFraction": null
+      },
+      "summaryElapsedMs": 0,
+      "triggers": {
+        "deduplicate": 0,
+        "truncate-tool-results": 0,
+        "summarize-history": 0
+      },
+      "rows": [
+        {
+          "id": "lb-01",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-44c5538950414b7aa55ddb01cd7e0316",
+          "sourceId": "a34f0a41b895c4bfe3be6d95e8a318b744f9d220260f1ca9",
+          "location": {
+            "start": 0,
+            "end": 1406
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 55722,
+          "projectedChars": 55722,
+          "firstTurn": [
+            {
+              "uncachedInput": 6768,
+              "totalInput": 15744,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 12553,
+              "totalInput": 28313,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 12553,
+              "totalInput": 28313,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 279,
+              "totalInput": 28583,
+              "cacheRead": 28304,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-02",
+          "placement": "middle",
+          "expected": "Paragraph 24",
+          "sessionId": "session-b1c5bed02f924dbd82dcd5c358466763",
+          "sourceId": "9e9ad1e4584e23efaf805b95ae854ad3e1276e5ed535ae59",
+          "location": {
+            "start": 51167,
+            "end": 53133
+          },
+          "status": "completed",
+          "answer": "Paragraph 24",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 24",
+          "projectedExcerpt": "Paragraph 24",
+          "originalChars": 66228,
+          "projectedChars": 66228,
+          "firstTurn": [
+            {
+              "uncachedInput": 53,
+              "totalInput": 15781,
+              "cacheRead": 15728,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 15313,
+              "totalInput": 31105,
+              "cacheRead": 15792,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 15313,
+              "totalInput": 31105,
+              "cacheRead": 15792,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 309,
+              "totalInput": 31413,
+              "cacheRead": 31104,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 24",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-03",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-120d99b67457470681d768c8c42268ac",
+          "sourceId": "3d9b5a60fdf88dbb5f88a2663243c81d34d3c1acff0bc044",
+          "location": {
+            "start": 58422,
+            "end": 59388
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 59388,
+          "projectedChars": 59388,
+          "firstTurn": [
+            {
+              "uncachedInput": 50,
+              "totalInput": 15746,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 14264,
+              "totalInput": 30024,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 14264,
+              "totalInput": 30024,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 281,
+              "totalInput": 30297,
+              "cacheRead": 30016,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-04",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-fdbfae9052c043b1915b4754b0290403",
+          "sourceId": "41cd55851459af4c3ca72a2c4949451777794cc162e3f4d8",
+          "location": {
+            "start": 0,
+            "end": 2703
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 53819,
+          "projectedChars": 53819,
+          "firstTurn": [
+            {
+              "uncachedInput": 6761,
+              "totalInput": 15737,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 11922,
+              "totalInput": 27682,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 11922,
+              "totalInput": 27682,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 265,
+              "totalInput": 27945,
+              "cacheRead": 27680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-05",
+          "placement": "middle",
+          "expected": "Paragraph 25",
+          "sessionId": "session-48b00804821c4a7e8af5f8c61b9d9a0c",
+          "sourceId": "a5c21b47bec87e94282d87382759be55d8e8cdc068d23e1c",
+          "location": {
+            "start": 43772,
+            "end": 46608
+          },
+          "status": "completed",
+          "answer": "Paragraph 25",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 25",
+          "projectedExcerpt": "Paragraph 25",
+          "originalChars": 54409,
+          "projectedChars": 54409,
+          "firstTurn": [
+            {
+              "uncachedInput": 52,
+              "totalInput": 15732,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 12560,
+              "totalInput": 28304,
+              "cacheRead": 15744,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 12560,
+              "totalInput": 28304,
+              "cacheRead": 15744,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 259,
+              "totalInput": 28563,
+              "cacheRead": 28304,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 25",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-06",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-743cd0e142c644de9369f6cb659c102b",
+          "sourceId": "fe6ddc36d614820497e4a2681c0b27d7fb6a26100033dc77",
+          "location": {
+            "start": 52908,
+            "end": 53730
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 53730,
+          "projectedChars": 53730,
+          "firstTurn": [
+            {
+              "uncachedInput": 57,
+              "totalInput": 15673,
+              "cacheRead": 15616,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 11908,
+              "totalInput": 27604,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 11908,
+              "totalInput": 27604,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 204,
+              "totalInput": 27804,
+              "cacheRead": 27600,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-07",
+          "placement": "head",
+          "expected": "Paragraph 2",
+          "sessionId": "session-9db0d471ee20490c93fd94ba3de4f0b5",
+          "sourceId": "2024cb6239c0be12fae84bbbbcca6bb976a704c0bddb305b",
+          "location": {
+            "start": 1602,
+            "end": 3845
+          },
+          "status": "completed",
+          "answer": "Paragraph 2",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 2",
+          "projectedExcerpt": "Paragraph 2",
+          "originalChars": 58631,
+          "projectedChars": 58631,
+          "firstTurn": [
+            {
+              "uncachedInput": 6686,
+              "totalInput": 15662,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 13284,
+              "totalInput": 28964,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 13284,
+              "totalInput": 28964,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 192,
+              "totalInput": 29152,
+              "cacheRead": 28960,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 2",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-08",
+          "placement": "middle",
+          "expected": "Paragraph 23",
+          "sessionId": "session-7db06cfaad0a42289768f05adfa93782",
+          "sourceId": "f95518cc0b5f13c2976112f5bdf7b59b3a76a5a043e27b61",
+          "location": {
+            "start": 42817,
+            "end": 44237
+          },
+          "status": "completed",
+          "answer": "Paragraph 23",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 23",
+          "projectedExcerpt": "Paragraph 23",
+          "originalChars": 57500,
+          "projectedChars": 57500,
+          "firstTurn": [
+            {
+              "uncachedInput": 57,
+              "totalInput": 15689,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 13348,
+              "totalInput": 29060,
+              "cacheRead": 15712,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 13348,
+              "totalInput": 29060,
+              "cacheRead": 15712,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 220,
+              "totalInput": 29276,
+              "cacheRead": 29056,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 23",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-09",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-b2841071ab5941d2baa4691516fcd2a5",
+          "sourceId": "25f458b734959c49a6b17fcf3ebe8c17d783b4308eaeaf58",
+          "location": {
+            "start": 45800,
+            "end": 46458
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 46458,
+          "projectedChars": 46458,
+          "firstTurn": [
+            {
+              "uncachedInput": 55,
+              "totalInput": 15639,
+              "cacheRead": 15584,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 10733,
+              "totalInput": 26381,
+              "cacheRead": 15648,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 10733,
+              "totalInput": 26381,
+              "cacheRead": 15648,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 163,
+              "totalInput": 26547,
+              "cacheRead": 26384,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-10",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-547ba9e8e3bc471db1e32f31c5e4f938",
+          "sourceId": "5f95e26ccd46458401164d5798ff1bcf0f8f64caaf6c0543",
+          "location": {
+            "start": 0,
+            "end": 1812
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 56040,
+          "projectedChars": 56040,
+          "firstTurn": [
+            {
+              "uncachedInput": 6693,
+              "totalInput": 15669,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 13292,
+              "totalInput": 28972,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 13292,
+              "totalInput": 28972,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 207,
+              "totalInput": 29167,
+              "cacheRead": 28960,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-11",
+          "placement": "middle",
+          "expected": "Paragraph 20",
+          "sessionId": "session-4a44c159504a422c8c553727f13f178b",
+          "sourceId": "d0ad36dd2dbea671ed11059257cea20955866a71c004c877",
+          "location": {
+            "start": 30672,
+            "end": 33122
+          },
+          "status": "completed",
+          "answer": "Paragraph 20",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 20",
+          "projectedExcerpt": "Paragraph 20",
+          "originalChars": 53903,
+          "projectedChars": 53903,
+          "firstTurn": [
+            {
+              "uncachedInput": 54,
+              "totalInput": 15654,
+              "cacheRead": 15600,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 13861,
+              "totalInput": 29525,
+              "cacheRead": 15664,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 13861,
+              "totalInput": 29525,
+              "cacheRead": 15664,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 186,
+              "totalInput": 29706,
+              "cacheRead": 29520,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 20",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-12",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-18d8e78ba9ab4b3da50ab7dc222228a7",
+          "sourceId": "e33407224df027493595062818ce0116176b0b7d6f812f4c",
+          "location": {
+            "start": 47761,
+            "end": 48515
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 48515,
+          "projectedChars": 48515,
+          "firstTurn": [
+            {
+              "uncachedInput": 61,
+              "totalInput": 15613,
+              "cacheRead": 15552,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 11266,
+              "totalInput": 26898,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 11266,
+              "totalInput": 26898,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 142,
+              "totalInput": 27038,
+              "cacheRead": 26896,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 0,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        }
+      ]
+    },
+    {
+      "name": "truncate-tool-results",
+      "strategies": [
+        "truncate-tool-results"
+      ],
+      "cases": 12,
+      "successRate": 0.6666666666666666,
+      "warmSuccessRate": 0.6666666666666666,
+      "failures": 0,
+      "verifiedPaths": 12,
+      "firstTurn": {
+        "requests": 24,
+        "usageReported": 24,
+        "cacheReadReported": 24,
+        "totalInput": 392583,
+        "uncachedInput": 43111,
+        "cacheRead": 349472,
+        "cacheReadFraction": 0.8901862790798379
+      },
+      "postTool": {
+        "requests": 12,
+        "usageReported": 12,
+        "cacheReadReported": 12,
+        "totalInput": 204244,
+        "uncachedInput": 15716,
+        "cacheRead": 188528,
+        "cacheReadFraction": 0.9230528191770627
+      },
+      "warmFollowup": {
+        "requests": 12,
+        "usageReported": 12,
+        "cacheReadReported": 12,
+        "totalInput": 206891,
+        "uncachedInput": 2747,
+        "cacheRead": 204144,
+        "cacheReadFraction": 0.9867224770531342
+      },
+      "total": {
+        "requests": 36,
+        "usageReported": 36,
+        "cacheReadReported": 36,
+        "totalInput": 599474,
+        "uncachedInput": 45858,
+        "cacheRead": 553616,
+        "cacheReadFraction": 0.9235029375752744
+      },
+      "summaryUsage": {
+        "requests": 0,
+        "usageReported": 0,
+        "cacheReadReported": 0,
+        "totalInput": null,
+        "uncachedInput": null,
+        "cacheRead": null,
+        "cacheReadFraction": null
+      },
+      "summaryElapsedMs": 0,
+      "triggers": {
+        "deduplicate": 0,
+        "truncate-tool-results": 12,
+        "summarize-history": 0
+      },
+      "rows": [
+        {
+          "id": "lb-01",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-030faba40ffa4f2e95fffc57f11eca7b",
+          "sourceId": "a34f0a41b895c4bfe3be6d95e8a318b744f9d220260f1ca9",
+          "location": {
+            "start": 0,
+            "end": 1406
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 55722,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 48,
+              "totalInput": 15744,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1136,
+              "totalInput": 16896,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1136,
+              "totalInput": 16896,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 270,
+              "totalInput": 17166,
+              "cacheRead": 16896,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-02",
+          "placement": "middle",
+          "expected": "Paragraph 24",
+          "sessionId": "session-12eab0c557644e1eb1f93b92a8a9f806",
+          "sourceId": "9e9ad1e4584e23efaf805b95ae854ad3e1276e5ed535ae59",
+          "location": {
+            "start": 51167,
+            "end": 53133
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 24",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 66228,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6805,
+              "totalInput": 15781,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1197,
+              "totalInput": 16989,
+              "cacheRead": 15792,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1197,
+              "totalInput": 16989,
+              "cacheRead": 15792,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 318,
+              "totalInput": 17294,
+              "cacheRead": 16976,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-03",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-aafe35a1c7514c38a0bcd685dbe20235",
+          "sourceId": "3d9b5a60fdf88dbb5f88a2663243c81d34d3c1acff0bc044",
+          "location": {
+            "start": 58422,
+            "end": 59388
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 59388,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 50,
+              "totalInput": 15746,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1338,
+              "totalInput": 17098,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1338,
+              "totalInput": 17098,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 283,
+              "totalInput": 17371,
+              "cacheRead": 17088,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-04",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-4952f3dae6be474486f0e29dd15e7751",
+          "sourceId": "41cd55851459af4c3ca72a2c4949451777794cc162e3f4d8",
+          "location": {
+            "start": 0,
+            "end": 2703
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 53819,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 57,
+              "totalInput": 15737,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1191,
+              "totalInput": 16951,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1191,
+              "totalInput": 16951,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 270,
+              "totalInput": 17214,
+              "cacheRead": 16944,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-05",
+          "placement": "middle",
+          "expected": "Paragraph 25",
+          "sessionId": "session-049cb41840c04b32a1ba087533e77294",
+          "sourceId": "a5c21b47bec87e94282d87382759be55d8e8cdc068d23e1c",
+          "location": {
+            "start": 43772,
+            "end": 46608
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 25",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 54409,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6756,
+              "totalInput": 15732,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1178,
+              "totalInput": 16922,
+              "cacheRead": 15744,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1178,
+              "totalInput": 16922,
+              "cacheRead": 15744,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 266,
+              "totalInput": 17178,
+              "cacheRead": 16912,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-06",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-bc2bc29f73254fbeb7a1e1ac72fcebf2",
+          "sourceId": "fe6ddc36d614820497e4a2681c0b27d7fb6a26100033dc77",
+          "location": {
+            "start": 52908,
+            "end": 53730
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 53730,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 57,
+              "totalInput": 15673,
+              "cacheRead": 15616,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1193,
+              "totalInput": 16889,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1193,
+              "totalInput": 16889,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 209,
+              "totalInput": 17089,
+              "cacheRead": 16880,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-07",
+          "placement": "head",
+          "expected": "Paragraph 2",
+          "sessionId": "session-556305fb091843ba8d35c94b873f7250",
+          "sourceId": "2024cb6239c0be12fae84bbbbcca6bb976a704c0bddb305b",
+          "location": {
+            "start": 1602,
+            "end": 3845
+          },
+          "status": "completed",
+          "answer": "Paragraph 2",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 2",
+          "projectedExcerpt": "Paragraph 2",
+          "originalChars": 58631,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 62,
+              "totalInput": 15662,
+              "cacheRead": 15600,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1222,
+              "totalInput": 16902,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1222,
+              "totalInput": 16902,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 194,
+              "totalInput": 17090,
+              "cacheRead": 16896,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 2",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-08",
+          "placement": "middle",
+          "expected": "Paragraph 23",
+          "sessionId": "session-84cd920f520b4d15a9b85b6921ff8360",
+          "sourceId": "f95518cc0b5f13c2976112f5bdf7b59b3a76a5a043e27b61",
+          "location": {
+            "start": 42817,
+            "end": 44237
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 23",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 57500,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6713,
+              "totalInput": 15689,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1304,
+              "totalInput": 17016,
+              "cacheRead": 15712,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1304,
+              "totalInput": 17016,
+              "cacheRead": 15712,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 221,
+              "totalInput": 17229,
+              "cacheRead": 17008,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-09",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-beb678241ace4f1083ee2ee35378ede1",
+          "sourceId": "25f458b734959c49a6b17fcf3ebe8c17d783b4308eaeaf58",
+          "location": {
+            "start": 45800,
+            "end": 46458
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 46458,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 55,
+              "totalInput": 15639,
+              "cacheRead": 15584,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1145,
+              "totalInput": 16793,
+              "cacheRead": 15648,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1145,
+              "totalInput": 16793,
+              "cacheRead": 15648,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 175,
+              "totalInput": 16959,
+              "cacheRead": 16784,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-10",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-fc3b40cea8db4936afc6d69db19788d4",
+          "sourceId": "5f95e26ccd46458401164d5798ff1bcf0f8f64caaf6c0543",
+          "location": {
+            "start": 0,
+            "end": 1812
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 56040,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 53,
+              "totalInput": 15669,
+              "cacheRead": 15616,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1142,
+              "totalInput": 16822,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1142,
+              "totalInput": 16822,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 201,
+              "totalInput": 17017,
+              "cacheRead": 16816,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-11",
+          "placement": "middle",
+          "expected": "Paragraph 20",
+          "sessionId": "session-9a9c11d957af40c5bee459f6e1f01b27",
+          "sourceId": "d0ad36dd2dbea671ed11059257cea20955866a71c004c877",
+          "location": {
+            "start": 30672,
+            "end": 33122
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 20",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 53903,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6678,
+              "totalInput": 15654,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 2315,
+              "totalInput": 17979,
+              "cacheRead": 15664,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 2315,
+              "totalInput": 17979,
+              "cacheRead": 15664,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 189,
+              "totalInput": 18157,
+              "cacheRead": 17968,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        },
+        {
+          "id": "lb-12",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-e72632424268470d89f55fe7e2f8e9ee",
+          "sourceId": "e33407224df027493595062818ce0116176b0b7d6f812f4c",
+          "location": {
+            "start": 47761,
+            "end": 48515
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 48515,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 61,
+              "totalInput": 15613,
+              "cacheRead": 15552,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1355,
+              "totalInput": 16987,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1355,
+              "totalInput": 16987,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 151,
+              "totalInput": 17127,
+              "cacheRead": 16976,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 0
+          },
+          "summaryUsage": [],
+          "summaryElapsedMs": 0
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "strategies": [
+        "deduplicate",
+        "truncate-tool-results",
+        "summarize-history"
+      ],
+      "cases": 12,
+      "successRate": 0.6666666666666666,
+      "warmSuccessRate": 0.5833333333333334,
+      "failures": 0,
+      "verifiedPaths": 12,
+      "firstTurn": {
+        "requests": 24,
+        "usageReported": 24,
+        "cacheReadReported": 24,
+        "totalInput": 392583,
+        "uncachedInput": 42935,
+        "cacheRead": 349648,
+        "cacheReadFraction": 0.8906345919206894
+      },
+      "postTool": {
+        "requests": 12,
+        "usageReported": 12,
+        "cacheReadReported": 12,
+        "totalInput": 204244,
+        "uncachedInput": 15716,
+        "cacheRead": 188528,
+        "cacheReadFraction": 0.9230528191770627
+      },
+      "warmFollowup": {
+        "requests": 24,
+        "usageReported": 24,
+        "cacheReadReported": 24,
+        "totalInput": 325333,
+        "uncachedInput": 12805,
+        "cacheRead": 312528,
+        "cacheReadFraction": 0.9606403285249268
+      },
+      "total": {
+        "requests": 48,
+        "usageReported": 48,
+        "cacheReadReported": 48,
+        "totalInput": 717916,
+        "uncachedInput": 55740,
+        "cacheRead": 662176,
+        "cacheReadFraction": 0.9223586046278395
+      },
+      "summaryUsage": {
+        "requests": 12,
+        "usageReported": 12,
+        "cacheReadReported": 12,
+        "totalInput": 208836,
+        "uncachedInput": 4692,
+        "cacheRead": 204144,
+        "cacheReadFraction": 0.9775326093202321
+      },
+      "summaryElapsedMs": 79785,
+      "triggers": {
+        "deduplicate": 0,
+        "truncate-tool-results": 12,
+        "summarize-history": 12
+      },
+      "rows": [
+        {
+          "id": "lb-01",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-bb8157d13ef048f5903747eb0cf69ef5",
+          "sourceId": "a34f0a41b895c4bfe3be6d95e8a318b744f9d220260f1ca9",
+          "location": {
+            "start": 0,
+            "end": 1406
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 55722,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 64,
+              "totalInput": 15744,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1136,
+              "totalInput": 16896,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1136,
+              "totalInput": 16896,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 383,
+              "totalInput": 17279,
+              "cacheRead": 16896,
+              "cacheWrite": null,
+              "output": 193
+            },
+            {
+              "uncachedInput": 640,
+              "totalInput": 9664,
+              "cacheRead": 9024,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 383,
+              "totalInput": 17279,
+              "cacheRead": 16896,
+              "cacheWrite": null,
+              "output": 193
+            }
+          ],
+          "summaryElapsedMs": 4605
+        },
+        {
+          "id": "lb-02",
+          "placement": "middle",
+          "expected": "Paragraph 24",
+          "sessionId": "session-652625dcf8d64e3c840f4e322af7aceb",
+          "sourceId": "9e9ad1e4584e23efaf805b95ae854ad3e1276e5ed535ae59",
+          "location": {
+            "start": 51167,
+            "end": 53133
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 24",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 66228,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 53,
+              "totalInput": 15781,
+              "cacheRead": 15728,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1197,
+              "totalInput": 16989,
+              "cacheRead": 15792,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1197,
+              "totalInput": 16989,
+              "cacheRead": 15792,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 394,
+              "totalInput": 17370,
+              "cacheRead": 16976,
+              "cacheWrite": null,
+              "output": 200
+            },
+            {
+              "uncachedInput": 685,
+              "totalInput": 9709,
+              "cacheRead": 9024,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 394,
+              "totalInput": 17370,
+              "cacheRead": 16976,
+              "cacheWrite": null,
+              "output": 200
+            }
+          ],
+          "summaryElapsedMs": 4944
+        },
+        {
+          "id": "lb-03",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-77dcdab4947d4fe29d513262c7799d35",
+          "sourceId": "3d9b5a60fdf88dbb5f88a2663243c81d34d3c1acff0bc044",
+          "location": {
+            "start": 58422,
+            "end": 59388
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 59388,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6770,
+              "totalInput": 15746,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1338,
+              "totalInput": 17098,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1338,
+              "totalInput": 17098,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 394,
+              "totalInput": 17482,
+              "cacheRead": 17088,
+              "cacheWrite": null,
+              "output": 198
+            },
+            {
+              "uncachedInput": 647,
+              "totalInput": 9671,
+              "cacheRead": 9024,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 394,
+              "totalInput": 17482,
+              "cacheRead": 17088,
+              "cacheWrite": null,
+              "output": 198
+            }
+          ],
+          "summaryElapsedMs": 4408
+        },
+        {
+          "id": "lb-04",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-99d237ecb6854ce7ae65f2c1f8a41bbb",
+          "sourceId": "41cd55851459af4c3ca72a2c4949451777794cc162e3f4d8",
+          "location": {
+            "start": 0,
+            "end": 2703
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 53819,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 57,
+              "totalInput": 15737,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1191,
+              "totalInput": 16951,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1191,
+              "totalInput": 16951,
+              "cacheRead": 15760,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 390,
+              "totalInput": 17334,
+              "cacheRead": 16944,
+              "cacheWrite": null,
+              "output": 164
+            },
+            {
+              "uncachedInput": 588,
+              "totalInput": 9628,
+              "cacheRead": 9040,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 390,
+              "totalInput": 17334,
+              "cacheRead": 16944,
+              "cacheWrite": null,
+              "output": 164
+            }
+          ],
+          "summaryElapsedMs": 4636
+        },
+        {
+          "id": "lb-05",
+          "placement": "middle",
+          "expected": "Paragraph 25",
+          "sessionId": "session-17e3881ed1a5422892b1d98e2433cd86",
+          "sourceId": "a5c21b47bec87e94282d87382759be55d8e8cdc068d23e1c",
+          "location": {
+            "start": 43772,
+            "end": 46608
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 25",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 54409,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 52,
+              "totalInput": 15732,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1178,
+              "totalInput": 16922,
+              "cacheRead": 15744,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1178,
+              "totalInput": 16922,
+              "cacheRead": 15744,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 391,
+              "totalInput": 17303,
+              "cacheRead": 16912,
+              "cacheWrite": null,
+              "output": 233
+            },
+            {
+              "uncachedInput": 668,
+              "totalInput": 9692,
+              "cacheRead": 9024,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 391,
+              "totalInput": 17303,
+              "cacheRead": 16912,
+              "cacheWrite": null,
+              "output": 233
+            }
+          ],
+          "summaryElapsedMs": 5785
+        },
+        {
+          "id": "lb-06",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-355c97682c0b4199b93cd1e12af91f4c",
+          "sourceId": "fe6ddc36d614820497e4a2681c0b27d7fb6a26100033dc77",
+          "location": {
+            "start": 52908,
+            "end": 53730
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 53730,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6697,
+              "totalInput": 15673,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1193,
+              "totalInput": 16889,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1193,
+              "totalInput": 16889,
+              "cacheRead": 15696,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 393,
+              "totalInput": 17273,
+              "cacheRead": 16880,
+              "cacheWrite": null,
+              "output": 320
+            },
+            {
+              "uncachedInput": 680,
+              "totalInput": 9720,
+              "cacheRead": 9040,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 393,
+              "totalInput": 17273,
+              "cacheRead": 16880,
+              "cacheWrite": null,
+              "output": 320
+            }
+          ],
+          "summaryElapsedMs": 7064
+        },
+        {
+          "id": "lb-07",
+          "placement": "head",
+          "expected": "Paragraph 2",
+          "sessionId": "session-da72ccdbbddb4c14bde7f19a9b46498f",
+          "sourceId": "2024cb6239c0be12fae84bbbbcca6bb976a704c0bddb305b",
+          "location": {
+            "start": 1602,
+            "end": 3845
+          },
+          "status": "completed",
+          "answer": "Paragraph 2",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 2",
+          "projectedExcerpt": "Paragraph 2",
+          "originalChars": 58631,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 62,
+              "totalInput": 15662,
+              "cacheRead": 15600,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1222,
+              "totalInput": 16902,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1222,
+              "totalInput": 16902,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 389,
+              "totalInput": 17285,
+              "cacheRead": 16896,
+              "cacheWrite": null,
+              "output": 212
+            },
+            {
+              "uncachedInput": 562,
+              "totalInput": 9602,
+              "cacheRead": 9040,
+              "cacheWrite": null,
+              "output": 15
+            }
+          ],
+          "warmAnswer": "The labeled passage that matches the provided summary is \"Paragraph 7\".",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 389,
+              "totalInput": 17285,
+              "cacheRead": 16896,
+              "cacheWrite": null,
+              "output": 212
+            }
+          ],
+          "summaryElapsedMs": 5295
+        },
+        {
+          "id": "lb-08",
+          "placement": "middle",
+          "expected": "Paragraph 23",
+          "sessionId": "session-b11bc889170240bca22899d10774c82e",
+          "sourceId": "f95518cc0b5f13c2976112f5bdf7b59b3a76a5a043e27b61",
+          "location": {
+            "start": 42817,
+            "end": 44237
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 23",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 57500,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 57,
+              "totalInput": 15689,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1304,
+              "totalInput": 17016,
+              "cacheRead": 15712,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1304,
+              "totalInput": 17016,
+              "cacheRead": 15712,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 389,
+              "totalInput": 17397,
+              "cacheRead": 17008,
+              "cacheWrite": null,
+              "output": 434
+            },
+            {
+              "uncachedInput": 827,
+              "totalInput": 9851,
+              "cacheRead": 9024,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 389,
+              "totalInput": 17397,
+              "cacheRead": 17008,
+              "cacheWrite": null,
+              "output": 434
+            }
+          ],
+          "summaryElapsedMs": 9440
+        },
+        {
+          "id": "lb-09",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-4d3a3d8fff664142a9bf6a0305e39d39",
+          "sourceId": "25f458b734959c49a6b17fcf3ebe8c17d783b4308eaeaf58",
+          "location": {
+            "start": 45800,
+            "end": 46458
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 46458,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6663,
+              "totalInput": 15639,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1145,
+              "totalInput": 16793,
+              "cacheRead": 15648,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1145,
+              "totalInput": 16793,
+              "cacheRead": 15648,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 393,
+              "totalInput": 17177,
+              "cacheRead": 16784,
+              "cacheWrite": null,
+              "output": 365
+            },
+            {
+              "uncachedInput": 691,
+              "totalInput": 9731,
+              "cacheRead": 9040,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 393,
+              "totalInput": 17177,
+              "cacheRead": 16784,
+              "cacheWrite": null,
+              "output": 365
+            }
+          ],
+          "summaryElapsedMs": 8328
+        },
+        {
+          "id": "lb-10",
+          "placement": "head",
+          "expected": "Paragraph 1",
+          "sessionId": "session-23eb4031c37b43a6b6bd95c6e65530b8",
+          "sourceId": "5f95e26ccd46458401164d5798ff1bcf0f8f64caaf6c0543",
+          "location": {
+            "start": 0,
+            "end": 1812
+          },
+          "status": "completed",
+          "answer": "Paragraph 1",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 1",
+          "projectedExcerpt": "Paragraph 1",
+          "originalChars": 56040,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 53,
+              "totalInput": 15669,
+              "cacheRead": 15616,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1142,
+              "totalInput": 16822,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1142,
+              "totalInput": 16822,
+              "cacheRead": 15680,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 389,
+              "totalInput": 17205,
+              "cacheRead": 16816,
+              "cacheWrite": null,
+              "output": 397
+            },
+            {
+              "uncachedInput": 753,
+              "totalInput": 9793,
+              "cacheRead": 9040,
+              "cacheWrite": null,
+              "output": 4
+            }
+          ],
+          "warmAnswer": "Paragraph 1",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 389,
+              "totalInput": 17205,
+              "cacheRead": 16816,
+              "cacheWrite": null,
+              "output": 397
+            }
+          ],
+          "summaryElapsedMs": 9204
+        },
+        {
+          "id": "lb-11",
+          "placement": "middle",
+          "expected": "Paragraph 20",
+          "sessionId": "session-b80b250d2bc346d0bf46bf95e92af820",
+          "sourceId": "d0ad36dd2dbea671ed11059257cea20955866a71c004c877",
+          "location": {
+            "start": 30672,
+            "end": 33122
+          },
+          "status": "completed",
+          "answer": "UNKNOWN",
+          "pathVerified": true,
+          "correct": false,
+          "evidenceBefore": true,
+          "evidenceAfter": false,
+          "originalExcerpt": "Paragraph 20",
+          "projectedExcerpt": "[... tool result middle pruned ...]",
+          "originalChars": 53903,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 54,
+              "totalInput": 15654,
+              "cacheRead": 15600,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 2315,
+              "totalInput": 17979,
+              "cacheRead": 15664,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 2315,
+              "totalInput": 17979,
+              "cacheRead": 15664,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 392,
+              "totalInput": 18360,
+              "cacheRead": 17968,
+              "cacheWrite": null,
+              "output": 350
+            },
+            {
+              "uncachedInput": 692,
+              "totalInput": 9732,
+              "cacheRead": 9040,
+              "cacheWrite": null,
+              "output": 2
+            }
+          ],
+          "warmAnswer": "UNKNOWN",
+          "warmCorrect": false,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 392,
+              "totalInput": 18360,
+              "cacheRead": 17968,
+              "cacheWrite": null,
+              "output": 350
+            }
+          ],
+          "summaryElapsedMs": 7913
+        },
+        {
+          "id": "lb-12",
+          "placement": "tail",
+          "expected": "Paragraph 30",
+          "sessionId": "session-3e94836970da4041ab11fb7b9eca21de",
+          "sourceId": "e33407224df027493595062818ce0116176b0b7d6f812f4c",
+          "location": {
+            "start": 47761,
+            "end": 48515
+          },
+          "status": "completed",
+          "answer": "Paragraph 30",
+          "pathVerified": true,
+          "correct": true,
+          "evidenceBefore": true,
+          "evidenceAfter": true,
+          "originalExcerpt": "Paragraph 30",
+          "projectedExcerpt": "Paragraph 30",
+          "originalChars": 48515,
+          "projectedChars": 5159,
+          "firstTurn": [
+            {
+              "uncachedInput": 6637,
+              "totalInput": 15613,
+              "cacheRead": 8976,
+              "cacheWrite": null,
+              "output": 25
+            },
+            {
+              "uncachedInput": 1355,
+              "totalInput": 16987,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "postTool": [
+            {
+              "uncachedInput": 1355,
+              "totalInput": 16987,
+              "cacheRead": 15632,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmFollowup": [
+            {
+              "uncachedInput": 395,
+              "totalInput": 17371,
+              "cacheRead": 16976,
+              "cacheWrite": null,
+              "output": 364
+            },
+            {
+              "uncachedInput": 680,
+              "totalInput": 9704,
+              "cacheRead": 9024,
+              "cacheWrite": null,
+              "output": 5
+            }
+          ],
+          "warmAnswer": "Paragraph 30",
+          "warmCorrect": true,
+          "warmPathVerified": true,
+          "triggers": {
+            "deduplicate": 0,
+            "truncate-tool-results": 1,
+            "summarize-history": 1
+          },
+          "summaryUsage": [
+            {
+              "uncachedInput": 395,
+              "totalInput": 17371,
+              "cacheRead": 16976,
+              "cacheWrite": null,
+              "output": 364
+            }
+          ],
+          "summaryElapsedMs": 8163
+        }
+      ]
+    }
+  ],
+  "contributions": {
+    "truncateOnly": {
+      "on": "truncate-tool-results",
+      "off": "baseline",
+      "totalInput": -277188,
+      "cacheRead": -138688,
+      "cacheReadFraction": 0.13379835359650027,
+      "successRate": -0.33333333333333337,
+      "warmSuccessRate": -0.33333333333333337
+    },
+    "allEnabled": {
+      "on": "all",
+      "off": "baseline",
+      "totalInput": -158746,
+      "cacheRead": -30128,
+      "cacheReadFraction": 0.1326540206490654,
+      "successRate": -0.33333333333333337,
+      "warmSuccessRate": -0.41666666666666663
+    }
+  },
+  "informationLoss": [
+    {
+      "id": "lb-02",
+      "expected": "Paragraph 24",
+      "originalEvidence": "Paragraph 24",
+      "compressedEvidence": "[... tool result middle pruned ...]",
+      "baselineAnswer": "Paragraph 24",
+      "compressedAnswer": "UNKNOWN",
+      "verified": true
+    },
+    {
+      "id": "lb-05",
+      "expected": "Paragraph 25",
+      "originalEvidence": "Paragraph 25",
+      "compressedEvidence": "[... tool result middle pruned ...]",
+      "baselineAnswer": "Paragraph 25",
+      "compressedAnswer": "UNKNOWN",
+      "verified": true
+    },
+    {
+      "id": "lb-08",
+      "expected": "Paragraph 23",
+      "originalEvidence": "Paragraph 23",
+      "compressedEvidence": "[... tool result middle pruned ...]",
+      "baselineAnswer": "Paragraph 23",
+      "compressedAnswer": "UNKNOWN",
+      "verified": true
+    },
+    {
+      "id": "lb-11",
+      "expected": "Paragraph 20",
+      "originalEvidence": "Paragraph 20",
+      "compressedEvidence": "[... tool result middle pruned ...]",
+      "baselineAnswer": "Paragraph 20",
+      "compressedAnswer": "UNKNOWN",
+      "verified": true
+    }
+  ],
+  "summaryLoss": {
+    "id": "lb-07",
+    "sourceId": "2024cb6239c0be12fae84bbbbcca6bb976a704c0bddb305b",
+    "expected": "Paragraph 2",
+    "beforeSummaryAnswer": "Paragraph 2",
+    "afterSummaryAnswer": "The labeled passage that matches the provided summary is \"Paragraph 7\".",
+    "retainedAfterTruncation": true,
+    "targetLabelInSummary": false,
+    "replacedToolResultSeq": 21,
+    "summarySeq": 31
+  },
+  "restartVerification": {
+    "id": "lb-02",
+    "fixedProvider": true,
+    "strategies": [
+      "deduplicate",
+      "truncate-tool-results",
+      "summarize-history"
+    ],
+    "compared": [
+      "system",
+      "tools",
+      "ordered message contents"
+    ]
+  }
+}

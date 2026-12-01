@@ -5,18 +5,6 @@
 /deepseek-harness:
   en: f68c4f080ce55ff2
   zh: 88a76d7f7f0b260e
-/deepseek-harness/plugin-assignment-submission:
-  en: 10d54af0aa26eb98
-  zh: 9932b0a029b22477
-/deepseek-harness/a-search-turn-record:
-  en: 23567985c0ffc112
-  zh: ea846094ad515987
-/deepseek-harness/a-search-turn-record/user-question:
-  en: 4f89e8cf00b4a097
-  zh: d33873d5d3205a61
-/deepseek-harness/a-search-turn-record/recorded-answer:
-  en: b89154faf2bb1192
-  zh: db6d47c2f17abfd3
 /deepseek-harness/developer-preview:
   en: 4ef4d8a71ac143f0
   zh: 1bfc3149ba8e5543
@@ -27,14 +15,8 @@
   en: e22005cd42e6cbad
   zh: 0f536f4208df1d60
 /deepseek-harness/run/run-from-source:
-  en: a897f0c792c854eb
-  zh: fd2ec836dbdee8ec
-/deepseek-harness/run/local-web-plugin-tree:
-  en: 48a981b8abd5645c
-  zh: 296167e4f0272cef
-/deepseek-harness/run/plugin-extension-points:
-  en: 9bcea1e1de295aad
-  zh: 968a024f9ed8019b
+  en: 819e3f7c144d0d64
+  zh: de815f040975dba7
 /deepseek-harness/community-and-support:
   en: 20acf6451fdc869b
   zh: d06246dd019ecef7

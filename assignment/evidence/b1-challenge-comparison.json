@@ -1,0 +1,2897 @@
+{
+  "date": "2026-12-01",
+  "main": {
+    "provider": "dsh-main",
+    "model": "dsh-main",
+    "baseURL": "http://127.0.0.1:8000/v1"
+  },
+  "vision": {
+    "provider": "dsh-vision",
+    "model": "dsh-vision",
+    "baseURL": "http://127.0.0.1:8001/v1"
+  },
+  "contextWindow": 16384,
+  "maxTokens": 2048,
+  "preset": "minimal",
+  "readImage": false,
+  "manifest": "image-preprocess-plugin/challenge-cases/cases.json",
+  "plannedCases": 30,
+  "failure": null,
+  "variants": [
+    {
+      "name": "native",
+      "cases": 30,
+      "failures": 0,
+      "accuracy": 0.36666666666666664,
+      "verifiedPaths": 30,
+      "p50Ms": 625,
+      "p90Ms": 787,
+      "mainUsage": {
+        "calls": 30,
+        "reported": 30,
+        "inputTokens": 17447,
+        "outputTokens": 125,
+        "cacheReadTokens": 464,
+        "cacheWriteTokens": 0,
+        "totalTokens": 18036
+      },
+      "visionUsage": {
+        "calls": 0,
+        "reported": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 0
+      },
+      "combinedUsage": {
+        "calls": 30,
+        "reported": 30,
+        "inputTokens": 17447,
+        "outputTokens": 125,
+        "cacheReadTokens": 464,
+        "cacheWriteTokens": 0,
+        "totalTokens": 18036
+      },
+      "byDifficulty": {
+        "basic": {
+          "cases": 10,
+          "failures": 0,
+          "accuracy": 1,
+          "verifiedPaths": 10,
+          "p50Ms": 657,
+          "p90Ms": 833,
+          "mainUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5723,
+            "outputTokens": 45,
+            "cacheReadTokens": 144,
+            "cacheWriteTokens": 0,
+            "totalTokens": 5912
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5723,
+            "outputTokens": 45,
+            "cacheReadTokens": 144,
+            "cacheWriteTokens": 0,
+            "totalTokens": 5912
+          }
+        },
+        "intermediate": {
+          "cases": 10,
+          "failures": 0,
+          "accuracy": 0,
+          "verifiedPaths": 10,
+          "p50Ms": 622,
+          "p90Ms": 649,
+          "mainUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5821,
+            "outputTokens": 35,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 6016
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5821,
+            "outputTokens": 35,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 6016
+          }
+        },
+        "advanced": {
+          "cases": 10,
+          "failures": 0,
+          "accuracy": 0.1,
+          "verifiedPaths": 10,
+          "p50Ms": 625,
+          "p90Ms": 697,
+          "mainUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5903,
+            "outputTokens": 45,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 6108
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5903,
+            "outputTokens": 45,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 6108
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "basic-01",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-01.png",
+          "question": "What is the route ref for the Birch card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-3808"
+          ],
+          "sessionId": "session-f5e3844d-6950-4e12-8320-ac1665c888be",
+          "finish": "completed",
+          "answer": "RX-3808",
+          "elapsedMs": 833,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 588,
+            "outputTokens": 7,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 595
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 588,
+            "outputTokens": 7,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 595
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-02",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-02.png",
+          "question": "Which station has the most items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "BL"
+          ],
+          "sessionId": "session-9fb07bf5-a5f0-4114-8ec1-345d90458c3a",
+          "finish": "completed",
+          "answer": "BL",
+          "elapsedMs": 787,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 571,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 589
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 571,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 589
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-01",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-01.png",
+          "question": "Multiply quantity by unit price for Clamp and Hub only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "252"
+          ],
+          "sessionId": "session-772258a2-4be9-4522-8ef7-764e112910c4",
+          "finish": "completed",
+          "answer": "153",
+          "elapsedMs": 649,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 585,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 585,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-02",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-02.png",
+          "question": "For Tue and Thu combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "22"
+          ],
+          "sessionId": "session-f60d37e0-10a7-4396-8e80-1c0a4cbfc6da",
+          "finish": "completed",
+          "answer": "11",
+          "elapsedMs": 790,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 584,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 603
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 584,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 603
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-01",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-01.png",
+          "question": "Only for open P2 tickets in East or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "54"
+          ],
+          "sessionId": "session-0d13885c-c208-4d67-935e-131f4f5c9457",
+          "finish": "completed",
+          "answer": "13",
+          "elapsedMs": 625,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 589,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 608
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 589,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 608
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-02",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-02.png",
+          "question": "Depart Pine at or after 08:13 and allow at least 8 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:02"
+          ],
+          "sessionId": "session-ea9b0869-09e4-42ac-babf-6eb5f0c95160",
+          "finish": "completed",
+          "answer": "09:18",
+          "elapsedMs": 593,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 593,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 615
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 593,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 615
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-03",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-03.png",
+          "question": "What is the route ref for the Cedar card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-3192"
+          ],
+          "sessionId": "session-5ae38c8d-81a6-46fc-9bd1-95a618e4eef4",
+          "finish": "completed",
+          "answer": "RX-3192",
+          "elapsedMs": 657,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 574,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 597
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 574,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 597
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-04",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-04.png",
+          "question": "Which station has the fewest items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "EV"
+          ],
+          "sessionId": "session-2e8f5d0b-e337-473d-8760-16b5d0cbf973",
+          "finish": "completed",
+          "answer": "EV",
+          "elapsedMs": 523,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 575,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 593
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 575,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 593
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-03",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-03.png",
+          "question": "Multiply quantity by unit price for Tray and Pad only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "325"
+          ],
+          "sessionId": "session-4cccec70-ab52-46df-9738-6f550fefe537",
+          "finish": "completed",
+          "answer": "160",
+          "elapsedMs": 627,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 585,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 585,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-04",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-04.png",
+          "question": "For Mon and Wed combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "1"
+          ],
+          "sessionId": "session-bff9a291-37d0-4bde-9f08-0cca88198736",
+          "finish": "completed",
+          "answer": "12",
+          "elapsedMs": 543,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 578,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 597
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 578,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 597
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-03",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-03.png",
+          "question": "Only for open P2 tickets in East or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "30"
+          ],
+          "sessionId": "session-4bc0b6f4-969d-4f64-bbe2-4a006d2fe155",
+          "finish": "completed",
+          "answer": "11",
+          "elapsedMs": 647,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 588,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 607
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 588,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 607
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-04",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-04.png",
+          "question": "Depart Pine at or after 08:15 and allow at least 8 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:00"
+          ],
+          "sessionId": "session-dffb65d6-9d19-4bbd-8e03-b724dbf8816b",
+          "finish": "completed",
+          "answer": "09:16",
+          "elapsedMs": 648,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 590,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 612
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 590,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 612
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-05",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-05.png",
+          "question": "What is the route ref for the Grove card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-9949"
+          ],
+          "sessionId": "session-7a01a873-57af-4d23-be84-32736cb0b89e",
+          "finish": "completed",
+          "answer": "RX-9949",
+          "elapsedMs": 670,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 576,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 599
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 576,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 599
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-06",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-06.png",
+          "question": "Which station has the most items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "GL"
+          ],
+          "sessionId": "session-40a1bbde-a9af-4e92-89c5-d1f6d200c501",
+          "finish": "completed",
+          "answer": "GL",
+          "elapsedMs": 545,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 568,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 586
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 568,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 586
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-05",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-05.png",
+          "question": "Multiply quantity by unit price for Hub and Roll only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "239"
+          ],
+          "sessionId": "session-04f1a5b1-5799-42de-99f5-47bc166cfc92",
+          "finish": "completed",
+          "answer": "146",
+          "elapsedMs": 622,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 588,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 608
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 588,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 608
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-06",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-06.png",
+          "question": "For Mon and Wed combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "9"
+          ],
+          "sessionId": "session-b6ffb8e8-7745-4e5a-b97c-5e720e290450",
+          "finish": "completed",
+          "answer": "14",
+          "elapsedMs": 530,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 578,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 597
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 578,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 597
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-05",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-05.png",
+          "question": "Only for open P2 tickets in South or West, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "72"
+          ],
+          "sessionId": "session-8bfe3d03-4a72-4724-b0a5-f2c52dfa8e9f",
+          "finish": "completed",
+          "answer": "12",
+          "elapsedMs": 680,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 586,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 586,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-06",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-06.png",
+          "question": "Depart Pine at or after 08:29 and allow at least 11 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:25"
+          ],
+          "sessionId": "session-904500d9-0caa-4fb9-987b-ffdd00e0edfb",
+          "finish": "completed",
+          "answer": "09:25",
+          "elapsedMs": 611,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 597,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 619
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 597,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 619
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-07",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-07.png",
+          "question": "What is the route ref for the Cedar card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-5128"
+          ],
+          "sessionId": "session-b71306c6-e2b9-4d63-a6b8-6da96eaa6658",
+          "finish": "completed",
+          "answer": "RX-5128",
+          "elapsedMs": 873,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 566,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 589
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 566,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 589
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-08",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-08.png",
+          "question": "Which station has the fewest items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "EV"
+          ],
+          "sessionId": "session-c388f5a6-e7b2-41da-829d-b007e32d5d58",
+          "finish": "completed",
+          "answer": "EV",
+          "elapsedMs": 515,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 567,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 585
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 567,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 585
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-07",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-07.png",
+          "question": "Multiply quantity by unit price for Cable and Filter only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "156"
+          ],
+          "sessionId": "session-dc7a552d-1431-429f-8f28-28a1213706bb",
+          "finish": "completed",
+          "answer": "102",
+          "elapsedMs": 575,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 584,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 604
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 584,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 604
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-08",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-08.png",
+          "question": "For Mon and Thu combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "5"
+          ],
+          "sessionId": "session-ef749c19-eae4-4ddf-96ba-6a3178bf2429",
+          "finish": "completed",
+          "answer": "13",
+          "elapsedMs": 538,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 570,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 589
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 570,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 589
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-07",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-07.png",
+          "question": "Only for open P2 tickets in West or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "47"
+          ],
+          "sessionId": "session-121cbc98-77a9-460f-af6e-c96509840670",
+          "finish": "completed",
+          "answer": "13",
+          "elapsedMs": 479,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 586,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 586,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 605
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-08",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-08.png",
+          "question": "Depart Pine at or after 08:19 and allow at least 12 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:17"
+          ],
+          "sessionId": "session-93b21aa0-f461-43b8-8e0c-f24dce0c288a",
+          "finish": "completed",
+          "answer": "09:21",
+          "elapsedMs": 697,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 600,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 622
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 600,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 622
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-09",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-09.png",
+          "question": "What is the route ref for the Dune card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-7654"
+          ],
+          "sessionId": "session-ecf6c28c-0471-42ea-ad30-b26b405efd60",
+          "finish": "completed",
+          "answer": "RX-7654",
+          "elapsedMs": 660,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 570,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 593
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 570,
+            "outputTokens": 7,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 593
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "basic-10",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-10.png",
+          "question": "Which station has the most items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "BL"
+          ],
+          "sessionId": "session-ea077227-497d-4e35-84c0-cfe922375498",
+          "finish": "completed",
+          "answer": "BL",
+          "elapsedMs": 596,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 568,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 586
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 568,
+            "outputTokens": 2,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 586
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-09",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-09.png",
+          "question": "Multiply quantity by unit price for Filter and Hub only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "259"
+          ],
+          "sessionId": "session-66901940-62b3-40de-8a7e-039efcfce147",
+          "finish": "completed",
+          "answer": "237",
+          "elapsedMs": 625,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 589,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 609
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 589,
+            "outputTokens": 4,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 609
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "intermediate-10",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-10.png",
+          "question": "For Mon and Thu combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "5"
+          ],
+          "sessionId": "session-7b7fa3d8-7031-4853-9c5d-01084cee8294",
+          "finish": "completed",
+          "answer": "17",
+          "elapsedMs": 622,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 580,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 599
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 580,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 599
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-09",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-09.png",
+          "question": "Only for open P2 tickets in East or West, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "41"
+          ],
+          "sessionId": "session-481c0102-ec2c-4061-8dd5-c45cc501169a",
+          "finish": "completed",
+          "answer": "12",
+          "elapsedMs": 749,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 592,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 611
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 592,
+            "outputTokens": 3,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 611
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "advanced-10",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-10.png",
+          "question": "Depart Pine at or after 08:16 and allow at least 7 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:05"
+          ],
+          "sessionId": "session-c2e295c5-f5f9-4753-b44b-74583ded1067",
+          "finish": "completed",
+          "answer": "09:22",
+          "elapsedMs": 570,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 582,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 604
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 582,
+            "outputTokens": 6,
+            "cacheReadTokens": 16,
+            "cacheWriteTokens": 0,
+            "totalTokens": 604
+          },
+          "visionElapsedMs": null
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "cases": 30,
+      "failures": 0,
+      "accuracy": 0.3333333333333333,
+      "verifiedPaths": 30,
+      "p50Ms": 860,
+      "p90Ms": 1064,
+      "mainUsage": {
+        "calls": 30,
+        "reported": 30,
+        "inputTokens": 4178,
+        "outputTokens": 130,
+        "cacheReadTokens": 1232,
+        "cacheWriteTokens": 0,
+        "totalTokens": 5540
+      },
+      "visionUsage": {
+        "calls": 30,
+        "reported": 30,
+        "inputTokens": 15187,
+        "outputTokens": 130,
+        "cacheReadTokens": 1584,
+        "cacheWriteTokens": 0,
+        "totalTokens": 16901
+      },
+      "combinedUsage": {
+        "calls": 60,
+        "reported": 60,
+        "inputTokens": 19365,
+        "outputTokens": 260,
+        "cacheReadTokens": 2816,
+        "cacheWriteTokens": 0,
+        "totalTokens": 22441
+      },
+      "byDifficulty": {
+        "basic": {
+          "cases": 10,
+          "failures": 0,
+          "accuracy": 1,
+          "verifiedPaths": 10,
+          "p50Ms": 900,
+          "p90Ms": 1078,
+          "mainUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 1139,
+            "outputTokens": 45,
+            "cacheReadTokens": 544,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1728
+          },
+          "visionUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 4943,
+            "outputTokens": 45,
+            "cacheReadTokens": 544,
+            "cacheWriteTokens": 0,
+            "totalTokens": 5532
+          },
+          "combinedUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 6082,
+            "outputTokens": 90,
+            "cacheReadTokens": 1088,
+            "cacheWriteTokens": 0,
+            "totalTokens": 7260
+          }
+        },
+        "intermediate": {
+          "cases": 10,
+          "failures": 0,
+          "accuracy": 0,
+          "verifiedPaths": 10,
+          "p50Ms": 716,
+          "p90Ms": 1064,
+          "mainUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 1449,
+            "outputTokens": 35,
+            "cacheReadTokens": 336,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1820
+          },
+          "visionUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5073,
+            "outputTokens": 35,
+            "cacheReadTokens": 528,
+            "cacheWriteTokens": 0,
+            "totalTokens": 5636
+          },
+          "combinedUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 6522,
+            "outputTokens": 70,
+            "cacheReadTokens": 864,
+            "cacheWriteTokens": 0,
+            "totalTokens": 7456
+          }
+        },
+        "advanced": {
+          "cases": 10,
+          "failures": 0,
+          "accuracy": 0,
+          "verifiedPaths": 10,
+          "p50Ms": 887,
+          "p90Ms": 975,
+          "mainUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 1590,
+            "outputTokens": 50,
+            "cacheReadTokens": 352,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1992
+          },
+          "visionUsage": {
+            "calls": 10,
+            "reported": 10,
+            "inputTokens": 5171,
+            "outputTokens": 50,
+            "cacheReadTokens": 512,
+            "cacheWriteTokens": 0,
+            "totalTokens": 5733
+          },
+          "combinedUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 6761,
+            "outputTokens": 100,
+            "cacheReadTokens": 864,
+            "cacheWriteTokens": 0,
+            "totalTokens": 7725
+          }
+        }
+      },
+      "rows": [
+        {
+          "id": "basic-01",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-01.png",
+          "question": "What is the route ref for the Birch card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-3808"
+          ],
+          "sessionId": "session-5bb0a7fd-9237-41e0-89e9-23422fbf208e",
+          "finish": "completed",
+          "answer": "RX-3808",
+          "elapsedMs": 1098,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 170,
+            "outputTokens": 7,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 177
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 502,
+            "outputTokens": 7,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 557
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 672,
+            "outputTokens": 14,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 734
+          },
+          "visionElapsedMs": 472
+        },
+        {
+          "id": "basic-02",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-02.png",
+          "question": "Which station has the most items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "BL"
+          ],
+          "sessionId": "session-39258f50-8f59-42c4-b083-16918a16c0dc",
+          "finish": "completed",
+          "answer": "BL",
+          "elapsedMs": 900,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 134,
+            "outputTokens": 2,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 168
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 501,
+            "outputTokens": 2,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 551
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 635,
+            "outputTokens": 4,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 719
+          },
+          "visionElapsedMs": 342
+        },
+        {
+          "id": "intermediate-01",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-01.png",
+          "question": "Multiply quantity by unit price for Clamp and Hub only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "252"
+          ],
+          "sessionId": "session-5aabcdfb-9d27-42eb-b6cd-c25c28a12f55",
+          "finish": "completed",
+          "answer": "157",
+          "elapsedMs": 687,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 150,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 186
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 515,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 567
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 665,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 753
+          },
+          "visionElapsedMs": 275
+        },
+        {
+          "id": "intermediate-02",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-02.png",
+          "question": "For Tue and Thu combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "22"
+          ],
+          "sessionId": "session-5735b0b3-8b4c-42f3-adf6-b7139fa8a897",
+          "finish": "completed",
+          "answer": "12",
+          "elapsedMs": 584,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 143,
+            "outputTokens": 3,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 178
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 514,
+            "outputTokens": 3,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 565
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 657,
+            "outputTokens": 6,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 743
+          },
+          "visionElapsedMs": 246
+        },
+        {
+          "id": "advanced-01",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-01.png",
+          "question": "Only for open P2 tickets in East or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "54"
+          ],
+          "sessionId": "session-9c50ba0a-d37a-43b8-96f5-57d6449f27d5",
+          "finish": "completed",
+          "answer": "110",
+          "elapsedMs": 887,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 158,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 194
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 519,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 571
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 677,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 765
+          },
+          "visionElapsedMs": 284
+        },
+        {
+          "id": "advanced-02",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-02.png",
+          "question": "Depart Pine at or after 08:13 and allow at least 8 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:02"
+          ],
+          "sessionId": "session-52b40d2d-9707-494a-b19f-7f92035c3ef2",
+          "finish": "completed",
+          "answer": "08:29",
+          "elapsedMs": 900,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 166,
+            "outputTokens": 6,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 204
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 523,
+            "outputTokens": 6,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 577
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 689,
+            "outputTokens": 12,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 781
+          },
+          "visionElapsedMs": 324
+        },
+        {
+          "id": "basic-03",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-03.png",
+          "question": "What is the route ref for the Cedar card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-3192"
+          ],
+          "sessionId": "session-f3992ec9-627a-4111-b0a9-dcc6a91ae888",
+          "finish": "completed",
+          "answer": "RX-3192",
+          "elapsedMs": 1078,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 138,
+            "outputTokens": 7,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 177
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 504,
+            "outputTokens": 7,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 559
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 642,
+            "outputTokens": 14,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 736
+          },
+          "visionElapsedMs": 401
+        },
+        {
+          "id": "basic-04",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-04.png",
+          "question": "Which station has the fewest items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "EV"
+          ],
+          "sessionId": "session-78613903-ecb3-44eb-abc2-570d35f49c01",
+          "finish": "completed",
+          "answer": "EV",
+          "elapsedMs": 1058,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 135,
+            "outputTokens": 2,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 169
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 505,
+            "outputTokens": 2,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 555
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 640,
+            "outputTokens": 4,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 724
+          },
+          "visionElapsedMs": 228
+        },
+        {
+          "id": "intermediate-03",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-03.png",
+          "question": "Multiply quantity by unit price for Tray and Pad only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "325"
+          ],
+          "sessionId": "session-04b98d7d-b5df-4fb6-b396-bfa83028c3e2",
+          "finish": "completed",
+          "answer": "167",
+          "elapsedMs": 1276,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 150,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 186
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 515,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 567
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 665,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 753
+          },
+          "visionElapsedMs": 297
+        },
+        {
+          "id": "intermediate-04",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-04.png",
+          "question": "For Mon and Wed combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "1"
+          ],
+          "sessionId": "session-8b797729-a649-42e5-9f4c-9befe2e36ead",
+          "finish": "completed",
+          "answer": "17",
+          "elapsedMs": 562,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 143,
+            "outputTokens": 3,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 178
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 508,
+            "outputTokens": 3,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 559
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 651,
+            "outputTokens": 6,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 737
+          },
+          "visionElapsedMs": 239
+        },
+        {
+          "id": "advanced-03",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-03.png",
+          "question": "Only for open P2 tickets in East or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "30"
+          ],
+          "sessionId": "session-3c4f057f-4a8b-4fbd-988f-087c26f49f97",
+          "finish": "completed",
+          "answer": "102",
+          "elapsedMs": 640,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 158,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 194
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 486,
+            "outputTokens": 4,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 570
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 644,
+            "outputTokens": 8,
+            "cacheReadTokens": 112,
+            "cacheWriteTokens": 0,
+            "totalTokens": 764
+          },
+          "visionElapsedMs": 288
+        },
+        {
+          "id": "advanced-04",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-04.png",
+          "question": "Depart Pine at or after 08:15 and allow at least 8 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:00"
+          ],
+          "sessionId": "session-15413446-5593-453e-809d-60a256f7f1ca",
+          "finish": "completed",
+          "answer": "09:01",
+          "elapsedMs": 950,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 166,
+            "outputTokens": 6,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 204
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 520,
+            "outputTokens": 6,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 574
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 686,
+            "outputTokens": 12,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 778
+          },
+          "visionElapsedMs": 329
+        },
+        {
+          "id": "basic-05",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-05.png",
+          "question": "What is the route ref for the Grove card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-9949"
+          ],
+          "sessionId": "session-c2e1d95b-375f-4580-85b9-0a25731eab35",
+          "finish": "completed",
+          "answer": "RX-9949",
+          "elapsedMs": 981,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 138,
+            "outputTokens": 7,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 177
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 506,
+            "outputTokens": 7,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 561
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 644,
+            "outputTokens": 14,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 738
+          },
+          "visionElapsedMs": 355
+        },
+        {
+          "id": "basic-06",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-06.png",
+          "question": "Which station has the most items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "GL"
+          ],
+          "sessionId": "session-4caea9ca-40e2-43dc-a330-c3fbd400ce9b",
+          "finish": "completed",
+          "answer": "GL",
+          "elapsedMs": 570,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 134,
+            "outputTokens": 2,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 168
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 482,
+            "outputTokens": 2,
+            "cacheReadTokens": 64,
+            "cacheWriteTokens": 0,
+            "totalTokens": 548
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 616,
+            "outputTokens": 4,
+            "cacheReadTokens": 96,
+            "cacheWriteTokens": 0,
+            "totalTokens": 716
+          },
+          "visionElapsedMs": 232
+        },
+        {
+          "id": "intermediate-05",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-05.png",
+          "question": "Multiply quantity by unit price for Hub and Roll only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "239"
+          ],
+          "sessionId": "session-4a1421e1-7abd-4863-bdc4-07b1fbff8065",
+          "finish": "completed",
+          "answer": "139",
+          "elapsedMs": 716,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 150,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 186
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 518,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 570
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 668,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 756
+          },
+          "visionElapsedMs": 302
+        },
+        {
+          "id": "intermediate-06",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-06.png",
+          "question": "For Mon and Wed combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "9"
+          ],
+          "sessionId": "session-88ef1d0f-3d11-45ac-86fe-192428aaf710",
+          "finish": "completed",
+          "answer": "13",
+          "elapsedMs": 1013,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 143,
+            "outputTokens": 3,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 178
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 476,
+            "outputTokens": 3,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 559
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 619,
+            "outputTokens": 6,
+            "cacheReadTokens": 112,
+            "cacheWriteTokens": 0,
+            "totalTokens": 737
+          },
+          "visionElapsedMs": 295
+        },
+        {
+          "id": "advanced-05",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-05.png",
+          "question": "Only for open P2 tickets in South or West, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "72"
+          ],
+          "sessionId": "session-f3d27bb1-dbf8-4083-90cd-01d8a988215b",
+          "finish": "completed",
+          "answer": "120",
+          "elapsedMs": 757,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 158,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 194
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 516,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 568
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 674,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 762
+          },
+          "visionElapsedMs": 304
+        },
+        {
+          "id": "advanced-06",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-06.png",
+          "question": "Depart Pine at or after 08:29 and allow at least 11 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:25"
+          ],
+          "sessionId": "session-a532fdfc-fdff-4c1a-9079-a1678925c183",
+          "finish": "completed",
+          "answer": "08:40",
+          "elapsedMs": 1013,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 167,
+            "outputTokens": 6,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 205
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 527,
+            "outputTokens": 6,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 581
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 694,
+            "outputTokens": 12,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 786
+          },
+          "visionElapsedMs": 354
+        },
+        {
+          "id": "basic-07",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-07.png",
+          "question": "What is the route ref for the Cedar card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-5128"
+          ],
+          "sessionId": "session-762b6f83-512f-40cf-a644-e24963cc6590",
+          "finish": "completed",
+          "answer": "RX-5128",
+          "elapsedMs": 860,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 138,
+            "outputTokens": 7,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 177
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 480,
+            "outputTokens": 7,
+            "cacheReadTokens": 64,
+            "cacheWriteTokens": 0,
+            "totalTokens": 551
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 618,
+            "outputTokens": 14,
+            "cacheReadTokens": 96,
+            "cacheWriteTokens": 0,
+            "totalTokens": 728
+          },
+          "visionElapsedMs": 359
+        },
+        {
+          "id": "basic-08",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-08.png",
+          "question": "Which station has the fewest items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "EV"
+          ],
+          "sessionId": "session-76d1b698-e969-40d0-9321-f8f1bddff275",
+          "finish": "completed",
+          "answer": "EV",
+          "elapsedMs": 667,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 7,
+            "outputTokens": 2,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 169
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 481,
+            "outputTokens": 2,
+            "cacheReadTokens": 64,
+            "cacheWriteTokens": 0,
+            "totalTokens": 547
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 488,
+            "outputTokens": 4,
+            "cacheReadTokens": 224,
+            "cacheWriteTokens": 0,
+            "totalTokens": 716
+          },
+          "visionElapsedMs": 238
+        },
+        {
+          "id": "intermediate-07",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-07.png",
+          "question": "Multiply quantity by unit price for Cable and Filter only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "156"
+          ],
+          "sessionId": "session-96c525d5-3b4b-42da-8d01-79dd09fd67b3",
+          "finish": "completed",
+          "answer": "123",
+          "elapsedMs": 776,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 150,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 186
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 514,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 566
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 664,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 752
+          },
+          "visionElapsedMs": 308
+        },
+        {
+          "id": "intermediate-08",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-08.png",
+          "question": "For Mon and Thu combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "5"
+          ],
+          "sessionId": "session-96c1ffcc-90a1-492c-ab06-c91d36dd014b",
+          "finish": "completed",
+          "answer": "13",
+          "elapsedMs": 573,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 127,
+            "outputTokens": 3,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 178
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 500,
+            "outputTokens": 3,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 551
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 627,
+            "outputTokens": 6,
+            "cacheReadTokens": 96,
+            "cacheWriteTokens": 0,
+            "totalTokens": 729
+          },
+          "visionElapsedMs": 239
+        },
+        {
+          "id": "advanced-07",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-07.png",
+          "question": "Only for open P2 tickets in West or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "47"
+          ],
+          "sessionId": "session-ca20260f-6365-456b-aeec-da554e60789f",
+          "finish": "completed",
+          "answer": "105",
+          "elapsedMs": 718,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 158,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 194
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 516,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 568
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 674,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 762
+          },
+          "visionElapsedMs": 281
+        },
+        {
+          "id": "advanced-08",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-08.png",
+          "question": "Depart Pine at or after 08:19 and allow at least 12 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:17"
+          ],
+          "sessionId": "session-e456ab7b-95b1-494e-9f1c-efa5cb2d4a2d",
+          "finish": "completed",
+          "answer": "08:45",
+          "elapsedMs": 945,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 167,
+            "outputTokens": 6,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 205
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 530,
+            "outputTokens": 6,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 584
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 697,
+            "outputTokens": 12,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 789
+          },
+          "visionElapsedMs": 353
+        },
+        {
+          "id": "basic-09",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-09.png",
+          "question": "What is the route ref for the Dune card?\nReply with the shortest exact answer only.",
+          "answers": [
+            "RX-7654"
+          ],
+          "sessionId": "session-1831e899-eb5f-4377-90fe-2deb990ff2e1",
+          "finish": "completed",
+          "answer": "RX-7654",
+          "elapsedMs": 986,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 139,
+            "outputTokens": 7,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 178
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 500,
+            "outputTokens": 7,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 555
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 639,
+            "outputTokens": 14,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 733
+          },
+          "visionElapsedMs": 332
+        },
+        {
+          "id": "basic-10",
+          "difficulty": "basic",
+          "image": "image-preprocess-plugin/challenge-cases/basic-10.png",
+          "question": "Which station has the most items in its queue?\nReply with the shortest exact answer only.",
+          "answers": [
+            "BL"
+          ],
+          "sessionId": "session-992c5b53-c4c8-47a8-98c2-1cc9b05b00a2",
+          "finish": "completed",
+          "answer": "BL",
+          "elapsedMs": 622,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 6,
+            "outputTokens": 2,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 168
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 482,
+            "outputTokens": 2,
+            "cacheReadTokens": 64,
+            "cacheWriteTokens": 0,
+            "totalTokens": 548
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 488,
+            "outputTokens": 4,
+            "cacheReadTokens": 224,
+            "cacheWriteTokens": 0,
+            "totalTokens": 716
+          },
+          "visionElapsedMs": 204
+        },
+        {
+          "id": "intermediate-09",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-09.png",
+          "question": "Multiply quantity by unit price for Filter and Hub only, then subtract the order credit once. What is the net amount?\nReply with the shortest exact answer only.",
+          "answers": [
+            "259"
+          ],
+          "sessionId": "session-c2295c29-76d0-4884-8e4e-5b9f90f257f5",
+          "finish": "completed",
+          "answer": "147",
+          "elapsedMs": 1064,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 150,
+            "outputTokens": 4,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 186
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 519,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 571
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 669,
+            "outputTokens": 8,
+            "cacheReadTokens": 80,
+            "cacheWriteTokens": 0,
+            "totalTokens": 757
+          },
+          "visionElapsedMs": 275
+        },
+        {
+          "id": "intermediate-10",
+          "difficulty": "intermediate",
+          "image": "image-preprocess-plugin/challenge-cases/intermediate-10.png",
+          "question": "For Mon and Thu combined, how many units apart are the actual total and the target total?\nReply with the shortest exact answer only.",
+          "answers": [
+            "5"
+          ],
+          "sessionId": "session-3715c67c-f77a-4f18-9fbf-b29972b24c10",
+          "finish": "completed",
+          "answer": "12",
+          "elapsedMs": 857,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 143,
+            "outputTokens": 3,
+            "cacheReadTokens": 32,
+            "cacheWriteTokens": 0,
+            "totalTokens": 178
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 494,
+            "outputTokens": 3,
+            "cacheReadTokens": 64,
+            "cacheWriteTokens": 0,
+            "totalTokens": 561
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 637,
+            "outputTokens": 6,
+            "cacheReadTokens": 96,
+            "cacheWriteTokens": 0,
+            "totalTokens": 739
+          },
+          "visionElapsedMs": 233
+        },
+        {
+          "id": "advanced-09",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-09.png",
+          "question": "Only for open P2 tickets in East or West, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?\nReply with the shortest exact answer only.",
+          "answers": [
+            "41"
+          ],
+          "sessionId": "session-5af60f8f-f6b9-4d4f-a46d-9aa1e8bcf60d",
+          "finish": "completed",
+          "answer": "120",
+          "elapsedMs": 641,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 142,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 194
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 522,
+            "outputTokens": 4,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 574
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 664,
+            "outputTokens": 8,
+            "cacheReadTokens": 96,
+            "cacheWriteTokens": 0,
+            "totalTokens": 768
+          },
+          "visionElapsedMs": 267
+        },
+        {
+          "id": "advanced-10",
+          "difficulty": "advanced",
+          "image": "image-preprocess-plugin/challenge-cases/advanced-10.png",
+          "question": "Depart Pine at or after 08:16 and allow at least 7 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.\nReply with the shortest exact answer only.",
+          "answers": [
+            "09:05"
+          ],
+          "sessionId": "session-b0557d33-2c2b-4249-9905-e2f85ecf69e5",
+          "finish": "completed",
+          "answer": "08:31",
+          "elapsedMs": 975,
+          "pathVerified": true,
+          "correct": false,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 150,
+            "outputTokens": 6,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 204
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 512,
+            "outputTokens": 6,
+            "cacheReadTokens": 48,
+            "cacheWriteTokens": 0,
+            "totalTokens": 566
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 662,
+            "outputTokens": 12,
+            "cacheReadTokens": 96,
+            "cacheWriteTokens": 0,
+            "totalTokens": 770
+          },
+          "visionElapsedMs": 308
+        }
+      ]
+    }
+  ],
+  "benchmarkOrder": [
+    "native",
+    "plugin"
+  ],
+  "toolCalls": 0
+}

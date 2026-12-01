@@ -33,7 +33,24 @@ node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/cases/cases
 
 脚本启动独立的 Web profile，为每张图新建极简模式会话、上传图片并发送问题。它先关闭图片预处理跑完一组，再在通用设置打开开关并保存，然后重复同一批题。加 `--limit 1` 可先跑每组一题，加 `--show-browser` 可观看操作过程。
 
-两组均在评测 profile 中关闭 `read_image` 工具。通过该工具再次读取上传文件可能在同一请求里加入第二张图片，单图模型端点会拒绝该请求。
+两组均在评测 profile 中关闭 `read_image`、Shell 和工作目录工具。再次读取上传文件可能在同一请求里加入第二张图片，单图模型端点会拒绝该请求。评测只衡量根据图片或图片描述生成的回答。
+
+30 图挑战集包含基础、中等和困难各 10 题，覆盖标签与图表读取、发票和双系列柱状图计算、带条件的表格汇总及换乘时刻推算。用同一 Web 脚本运行原生与插件两组。
+
+```powershell
+node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/challenge-cases/cases.json ./b1-challenge-report
+```
+
+有难度标签的用例在 `variants[].byDifficulty` 中按档记录准确率、路径核验数、p50/p90 和模型用量。评测直接读取随仓库提供的 PNG。安装 Pillow 后，可运行 `python image-preprocess-plugin/generate-challenge-cases.py <新目录>` 重新生成题库。
+
+公开数据集对照从 ChartQA、TextVQA 验证集和 LMMs-Lab 打包的 AI2D 测试集各抽 20 张不同的图。每张图保留一道标注问题，三个来源交错排列在同一清单中。Python 环境需安装 `pyarrow`、`requests` 和 Pillow。缓存目录保留下载的标注和数据文件。每次准备题库和实跑使用新的输出目录。
+
+```powershell
+python image-preprocess-plugin/prepare-public-cases.py ./.dsh-report/b1-public-cases --cache ./.dsh-report/b1-public-cache
+node image-preprocess-plugin/evaluate-web.js ./.dsh-report/b1-public-cases/cases.json ./.dsh-report/b1-public-report
+```
+
+清单逐题记录来源图片、问题或行号、数据分割、下载地址和图片哈希。两组读取同一张图和同一份可接受答案。
 
 `report.json` 包含答案、精确匹配准确率、请求路径、从点击发送到记录轮次结束的 p50/p90 延迟，以及模型用量。`results.jsonl` 随运行逐题写入完成或失败的结果。`request-metrics.jsonl` 和 `harness-home/sessions/` 保留请求与会话证据。延迟包含 SSH 转发时间。评测期间可以继续使用自己的桌面 profile。
 
@@ -47,6 +64,6 @@ $env:DSH_EVAL_MAIN_MODEL = 'your-main-model-id'
 node image-preprocess-plugin/evaluate.js image-preprocess-plugin/cases/cases.json ./image-report.json
 ```
 
-随仓库提供的清单包含 15 张合成图，覆盖文字识别、图表标签和颜色识别。可选的[样本生成器](generate-cases.py)需要 Python 和 Pillow。若使用自备的 10–20 张图片，清单沿用 `id`、`image`（相对图片路径）、`question` 和 `answers`（可接受的简短答案）字段。每题每组使用新会话，交替运行顺序。
+原始清单包含 15 张合成图，覆盖文字识别、图表标签和颜色识别。可选的[样本生成器](generate-cases.py)需要 Python 和 Pillow。自备清单支持 10–60 张图片，填写 `id`、`image`（相对图片路径）、`question` 和 `answers`（可接受的简短答案）。可选字段 `difficulty` 使用 `basic`、`intermediate` 或 `advanced`。SDK 脚本每题每组使用新会话，交替运行顺序。
 
 报告包含归一化空白和大小写后的精确匹配准确率、失败数、路径验证、成功轮次的端到端 p50 和 p90，以及主模型、视觉模型和合计用量。Token 字段仅汇总提供方返回过用量的调用。用例失败、实际路径不同或 token 计量不全时，两套脚本均保留报告并返回非零退出码。每次运行使用新的报告路径。

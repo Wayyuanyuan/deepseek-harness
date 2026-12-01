@@ -1,0 +1,2095 @@
+{
+  "date": "2026-12-01",
+  "seed": 20261201,
+  "casesPerDataset": 20,
+  "main": {
+    "provider": "dsh-main",
+    "model": "dsh-main",
+    "baseURL": "http://127.0.0.1:8000/v1"
+  },
+  "vision": {
+    "provider": "dsh-vision",
+    "model": "dsh-vision",
+    "baseURL": "http://127.0.0.1:8001/v1"
+  },
+  "contextWindow": 16384,
+  "order": [
+    "native",
+    "plugin"
+  ],
+  "verifiedSessions": 120,
+  "variants": [
+    {
+      "name": "native",
+      "overall": {
+        "cases": 60,
+        "correct": 40,
+        "failures": 0,
+        "verified": 60,
+        "p50Ms": 610,
+        "p90Ms": 869,
+        "mainUsage": {
+          "calls": 60,
+          "reported": 60,
+          "inputTokens": 34905,
+          "outputTokens": 214,
+          "cacheReadTokens": 960,
+          "cacheWriteTokens": 0,
+          "totalTokens": 36079
+        },
+        "visionUsage": {
+          "calls": 0,
+          "reported": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 0
+        },
+        "combinedUsage": {
+          "calls": 60,
+          "reported": 60,
+          "inputTokens": 34905,
+          "outputTokens": 214,
+          "cacheReadTokens": 960,
+          "cacheWriteTokens": 0,
+          "totalTokens": 36079
+        }
+      },
+      "byDataset": {
+        "chartqa": {
+          "cases": 20,
+          "correct": 8,
+          "failures": 0,
+          "verified": 20,
+          "p50Ms": 688,
+          "p90Ms": 869,
+          "mainUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 11514,
+            "outputTokens": 103,
+            "cacheReadTokens": 320,
+            "cacheWriteTokens": 0,
+            "totalTokens": 11937
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 11514,
+            "outputTokens": 103,
+            "cacheReadTokens": 320,
+            "cacheWriteTokens": 0,
+            "totalTokens": 11937
+          },
+          "relaxedCorrect": 8,
+          "byAnnotation": {
+            "human": {
+              "cases": 10,
+              "correct": 4,
+              "relaxedCorrect": 4
+            },
+            "augmented": {
+              "cases": 10,
+              "correct": 4,
+              "relaxedCorrect": 4
+            }
+          }
+        },
+        "textvqa": {
+          "cases": 20,
+          "correct": 18,
+          "failures": 0,
+          "verified": 20,
+          "p50Ms": 596,
+          "p90Ms": 712,
+          "mainUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 11697,
+            "outputTokens": 71,
+            "cacheReadTokens": 320,
+            "cacheWriteTokens": 0,
+            "totalTokens": 12088
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 11697,
+            "outputTokens": 71,
+            "cacheReadTokens": 320,
+            "cacheWriteTokens": 0,
+            "totalTokens": 12088
+          }
+        },
+        "ai2d": {
+          "cases": 20,
+          "correct": 14,
+          "failures": 0,
+          "verified": 20,
+          "p50Ms": 579,
+          "p90Ms": 906,
+          "mainUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 11694,
+            "outputTokens": 40,
+            "cacheReadTokens": 320,
+            "cacheWriteTokens": 0,
+            "totalTokens": 12054
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 11694,
+            "outputTokens": 40,
+            "cacheReadTokens": 320,
+            "cacheWriteTokens": 0,
+            "totalTokens": 12054
+          }
+        }
+      }
+    },
+    {
+      "name": "plugin",
+      "overall": {
+        "cases": 60,
+        "correct": 36,
+        "failures": 0,
+        "verified": 60,
+        "p50Ms": 729,
+        "p90Ms": 960,
+        "mainUsage": {
+          "calls": 60,
+          "reported": 60,
+          "inputTokens": 8930,
+          "outputTokens": 218,
+          "cacheReadTokens": 1920,
+          "cacheWriteTokens": 0,
+          "totalTokens": 11068
+        },
+        "visionUsage": {
+          "calls": 60,
+          "reported": 60,
+          "inputTokens": 30705,
+          "outputTokens": 280,
+          "cacheReadTokens": 2880,
+          "cacheWriteTokens": 0,
+          "totalTokens": 33865
+        },
+        "combinedUsage": {
+          "calls": 120,
+          "reported": 120,
+          "inputTokens": 39635,
+          "outputTokens": 498,
+          "cacheReadTokens": 4800,
+          "cacheWriteTokens": 0,
+          "totalTokens": 44933
+        }
+      },
+      "byDataset": {
+        "chartqa": {
+          "cases": 20,
+          "correct": 9,
+          "failures": 0,
+          "verified": 20,
+          "p50Ms": 777,
+          "p90Ms": 1023,
+          "mainUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 2887,
+            "outputTokens": 96,
+            "cacheReadTokens": 640,
+            "cacheWriteTokens": 0,
+            "totalTokens": 3623
+          },
+          "visionUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 10114,
+            "outputTokens": 158,
+            "cacheReadTokens": 960,
+            "cacheWriteTokens": 0,
+            "totalTokens": 11232
+          },
+          "combinedUsage": {
+            "calls": 40,
+            "reported": 40,
+            "inputTokens": 13001,
+            "outputTokens": 254,
+            "cacheReadTokens": 1600,
+            "cacheWriteTokens": 0,
+            "totalTokens": 14855
+          },
+          "relaxedCorrect": 10,
+          "byAnnotation": {
+            "human": {
+              "cases": 10,
+              "correct": 2,
+              "relaxedCorrect": 3
+            },
+            "augmented": {
+              "cases": 10,
+              "correct": 7,
+              "relaxedCorrect": 7
+            }
+          }
+        },
+        "textvqa": {
+          "cases": 20,
+          "correct": 15,
+          "failures": 0,
+          "verified": 20,
+          "p50Ms": 736,
+          "p90Ms": 960,
+          "mainUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 2686,
+            "outputTokens": 82,
+            "cacheReadTokens": 640,
+            "cacheWriteTokens": 0,
+            "totalTokens": 3408
+          },
+          "visionUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 10297,
+            "outputTokens": 82,
+            "cacheReadTokens": 960,
+            "cacheWriteTokens": 0,
+            "totalTokens": 11339
+          },
+          "combinedUsage": {
+            "calls": 40,
+            "reported": 40,
+            "inputTokens": 12983,
+            "outputTokens": 164,
+            "cacheReadTokens": 1600,
+            "cacheWriteTokens": 0,
+            "totalTokens": 14747
+          }
+        },
+        "ai2d": {
+          "cases": 20,
+          "correct": 12,
+          "failures": 0,
+          "verified": 20,
+          "p50Ms": 599,
+          "p90Ms": 948,
+          "mainUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 3357,
+            "outputTokens": 40,
+            "cacheReadTokens": 640,
+            "cacheWriteTokens": 0,
+            "totalTokens": 4037
+          },
+          "visionUsage": {
+            "calls": 20,
+            "reported": 20,
+            "inputTokens": 10294,
+            "outputTokens": 40,
+            "cacheReadTokens": 960,
+            "cacheWriteTokens": 0,
+            "totalTokens": 11294
+          },
+          "combinedUsage": {
+            "calls": 40,
+            "reported": 40,
+            "inputTokens": 13651,
+            "outputTokens": 80,
+            "cacheReadTokens": 1600,
+            "cacheWriteTokens": 0,
+            "totalTokens": 15331
+          }
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "chartqa-01",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1044,
+        "imageId": "multi_col_60949.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "64b0532b83991de4d18b820307b38795c557a97b09c151e42b2655e885121874"
+      },
+      "answers": [
+        "Year"
+      ],
+      "results": {
+        "native": {
+          "answer": "Academic years",
+          "correct": false,
+          "elapsedMs": 688,
+          "totalTokens": 619
+        },
+        "plugin": {
+          "answer": "Years",
+          "correct": false,
+          "elapsedMs": 810,
+          "totalTokens": 745
+        }
+      }
+    },
+    {
+      "id": "textvqa-01",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 37485,
+        "imageId": "875cfc6a45699a0b",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/875cfc6a45699a0b.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "76bbd9b2cb2c0b9d9d3530e3fdd162e0be026b673333415ae661ce025f1fff73"
+      },
+      "answers": [
+        "kris"
+      ],
+      "results": {
+        "native": {
+          "answer": "james",
+          "correct": false,
+          "elapsedMs": 712,
+          "totalTokens": 624
+        },
+        "plugin": {
+          "answer": "harry",
+          "correct": false,
+          "elapsedMs": 647,
+          "totalTokens": 760
+        }
+      }
+    },
+    {
+      "id": "ai2d-01",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 1448,
+        "imageId": "3550.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "ee5f2841a35030f2bca0a72e13855176760c2924b0ac79d0b35559246539184f"
+      },
+      "answers": [
+        "B"
+      ],
+      "results": {
+        "native": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 621,
+          "totalTokens": 649
+        },
+        "plugin": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 571,
+          "totalTokens": 822
+        }
+      }
+    },
+    {
+      "id": "chartqa-02",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 679,
+        "imageId": "two_col_101140.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "d43ee3fbcc09aa8a751898226b85ff6f20cf5dc770fbfb518c5151acd2b180c0"
+      },
+      "answers": [
+        "44.6"
+      ],
+      "results": {
+        "native": {
+          "answer": "44.6",
+          "correct": true,
+          "elapsedMs": 596,
+          "totalTokens": 601
+        },
+        "plugin": {
+          "answer": "44.6",
+          "correct": true,
+          "elapsedMs": 907,
+          "totalTokens": 737
+        }
+      }
+    },
+    {
+      "id": "textvqa-02",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36945,
+        "imageId": "0611069bfe97ef91",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/0611069bfe97ef91.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "f14fa44f2b719eee4b370030004095aafac48f8e4294ce0e59118bc97d62125a"
+      },
+      "answers": [
+        "centru town centre",
+        "town center",
+        "centru town centre ",
+        "town centre",
+        "semne catre vitor-signs to the future"
+      ],
+      "results": {
+        "native": {
+          "answer": "Centru Town Centre",
+          "correct": true,
+          "elapsedMs": 571,
+          "totalTokens": 617
+        },
+        "plugin": {
+          "answer": "Centru Town Centre",
+          "correct": true,
+          "elapsedMs": 733,
+          "totalTokens": 754
+        }
+      }
+    },
+    {
+      "id": "ai2d-02",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 1059,
+        "imageId": "1268.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "ad09b9730ad79b83e26157be40d32403f37f24a20f6e82020caa6299d83a883b"
+      },
+      "answers": [
+        "C"
+      ],
+      "results": {
+        "native": {
+          "answer": "A",
+          "correct": false,
+          "elapsedMs": 508,
+          "totalTokens": 539
+        },
+        "plugin": {
+          "answer": "A",
+          "correct": false,
+          "elapsedMs": 710,
+          "totalTokens": 700
+        }
+      }
+    },
+    {
+      "id": "chartqa-03",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1109,
+        "imageId": "two_col_104148.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "786ecd470dbf158f7b2ce9485c244b44c7af00b7a3b547995aaa63181b229931"
+      },
+      "answers": [
+        "7"
+      ],
+      "results": {
+        "native": {
+          "answer": "7%",
+          "correct": false,
+          "elapsedMs": 470,
+          "totalTokens": 606
+        },
+        "plugin": {
+          "answer": "7.0",
+          "correct": false,
+          "elapsedMs": 2280,
+          "totalTokens": 840
+        }
+      }
+    },
+    {
+      "id": "textvqa-03",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36292,
+        "imageId": "2f4815177dc543be",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/2f4815177dc543be.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "f48c564ef2210ce2094c8f0bddfd939357478fd94851ada01b05116a84c1aef6"
+      },
+      "answers": [
+        "3",
+        "mirada"
+      ],
+      "results": {
+        "native": {
+          "answer": "3",
+          "correct": true,
+          "elapsedMs": 542,
+          "totalTokens": 592
+        },
+        "plugin": {
+          "answer": "3",
+          "correct": true,
+          "elapsedMs": 544,
+          "totalTokens": 723
+        }
+      }
+    },
+    {
+      "id": "ai2d-03",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 556,
+        "imageId": "2272.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "df88094cee94a08d1a44f31d88f1236e9712d390c815072f71cc7474ec34e17e"
+      },
+      "answers": [
+        "C"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 579,
+          "totalTokens": 639
+        },
+        "plugin": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 599,
+          "totalTokens": 807
+        }
+      }
+    },
+    {
+      "id": "chartqa-04",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 731,
+        "imageId": "two_col_3220.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "88e78581414366e4e4dc9da18ea382c7d1c415318565f23916a526533c16febd"
+      },
+      "answers": [
+        "0.19"
+      ],
+      "results": {
+        "native": {
+          "answer": "0.15%",
+          "correct": false,
+          "elapsedMs": 859,
+          "totalTokens": 624
+        },
+        "plugin": {
+          "answer": "0.3%",
+          "correct": false,
+          "elapsedMs": 859,
+          "totalTokens": 768
+        }
+      }
+    },
+    {
+      "id": "textvqa-04",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 37840,
+        "imageId": "09b6b0f5e77c1bde",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/09b6b0f5e77c1bde.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "27a7ce3de2db0ace73a3246f9c7d47fe806b5669eb726d19acf40df99cf47481"
+      },
+      "answers": [
+        "women",
+        "omen"
+      ],
+      "results": {
+        "native": {
+          "answer": "women",
+          "correct": true,
+          "elapsedMs": 542,
+          "totalTokens": 584
+        },
+        "plugin": {
+          "answer": "Women",
+          "correct": true,
+          "elapsedMs": 740,
+          "totalTokens": 710
+        }
+      }
+    },
+    {
+      "id": "ai2d-04",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 758,
+        "imageId": "254.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "73efc04b7815a77153dc14056ac28d1ea3df65d86dbfa51306b0b5f95df3a9ff"
+      },
+      "answers": [
+        "D"
+      ],
+      "results": {
+        "native": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 687,
+          "totalTokens": 473
+        },
+        "plugin": {
+          "answer": "A",
+          "correct": false,
+          "elapsedMs": 534,
+          "totalTokens": 646
+        }
+      }
+    },
+    {
+      "id": "chartqa-05",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 465,
+        "imageId": "3389.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "17e1067358b87bc56aa82fc51a11f2bce8e5e37dcdafb6fec1fb34fc0b7fda80"
+      },
+      "answers": [
+        "No"
+      ],
+      "results": {
+        "native": {
+          "answer": "No",
+          "correct": true,
+          "elapsedMs": 568,
+          "totalTokens": 475
+        },
+        "plugin": {
+          "answer": "No",
+          "correct": true,
+          "elapsedMs": 527,
+          "totalTokens": 610
+        }
+      }
+    },
+    {
+      "id": "textvqa-05",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36465,
+        "imageId": "ad2e785016c2152a",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/ad2e785016c2152a.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "90912c1b632b4c61b4e76a8db835e10761084916b4021a93eb5c2d8c5059e819"
+      },
+      "answers": [
+        "chimay"
+      ],
+      "results": {
+        "native": {
+          "answer": "CHIMAY",
+          "correct": true,
+          "elapsedMs": 689,
+          "totalTokens": 606
+        },
+        "plugin": {
+          "answer": "CHIMAY",
+          "correct": true,
+          "elapsedMs": 731,
+          "totalTokens": 738
+        }
+      }
+    },
+    {
+      "id": "ai2d-05",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 328,
+        "imageId": "3858.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "0d9e7f9112439b2e634d3517f96f0cb07cfb637b232594993aeee8757f2c82dc"
+      },
+      "answers": [
+        "D"
+      ],
+      "results": {
+        "native": {
+          "answer": "B",
+          "correct": false,
+          "elapsedMs": 582,
+          "totalTokens": 615
+        },
+        "plugin": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 614,
+          "totalTokens": 778
+        }
+      }
+    },
+    {
+      "id": "chartqa-06",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 796,
+        "imageId": "two_col_24338.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "baeed61cda7f44acc9f0ef4797ab17f37f025e8cc7666586fa975fef0d8f2bc3"
+      },
+      "answers": [
+        "20"
+      ],
+      "results": {
+        "native": {
+          "answer": "20",
+          "correct": true,
+          "elapsedMs": 493,
+          "totalTokens": 592
+        },
+        "plugin": {
+          "answer": "20 years",
+          "correct": false,
+          "elapsedMs": 592,
+          "totalTokens": 724
+        }
+      }
+    },
+    {
+      "id": "textvqa-06",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 35187,
+        "imageId": "6930c5140c3a50c3",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/6930c5140c3a50c3.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "9125ac14666d53488be1782dcf0837263f3ebb8d00a4a3b566b2c9d4339d9076"
+      },
+      "answers": [
+        "stop"
+      ],
+      "results": {
+        "native": {
+          "answer": "STOP",
+          "correct": true,
+          "elapsedMs": 571,
+          "totalTokens": 596
+        },
+        "plugin": {
+          "answer": "STOP",
+          "correct": true,
+          "elapsedMs": 704,
+          "totalTokens": 722
+        }
+      }
+    },
+    {
+      "id": "ai2d-06",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 256,
+        "imageId": "2922.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "a674eabe76ff388ab309a6eefcff533444bd73626427410ae7e590ef25ac2604"
+      },
+      "answers": [
+        "A"
+      ],
+      "results": {
+        "native": {
+          "answer": "A",
+          "correct": true,
+          "elapsedMs": 572,
+          "totalTokens": 528
+        },
+        "plugin": {
+          "answer": "B",
+          "correct": false,
+          "elapsedMs": 538,
+          "totalTokens": 690
+        }
+      }
+    },
+    {
+      "id": "chartqa-07",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1145,
+        "imageId": "two_col_62027.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "ae13194379170ce39b24d333e66823297624ebb6563f4ede7c50ddd22f651f87"
+      },
+      "answers": [
+        "585"
+      ],
+      "results": {
+        "native": {
+          "answer": "122",
+          "correct": false,
+          "elapsedMs": 907,
+          "totalTokens": 621
+        },
+        "plugin": {
+          "answer": "1,267",
+          "correct": false,
+          "elapsedMs": 927,
+          "totalTokens": 776
+        }
+      }
+    },
+    {
+      "id": "textvqa-07",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 35806,
+        "imageId": "481e3c4dda43cd7b",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/481e3c4dda43cd7b.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "308925fc7e025aa945d6d16dfa7eae97285d4a9f2dc32407a795fc4db9d1c42c"
+      },
+      "answers": [
+        "melissa keil"
+      ],
+      "results": {
+        "native": {
+          "answer": "melissa keil",
+          "correct": true,
+          "elapsedMs": 578,
+          "totalTokens": 595
+        },
+        "plugin": {
+          "answer": "Melissa Keil",
+          "correct": true,
+          "elapsedMs": 736,
+          "totalTokens": 729
+        }
+      }
+    },
+    {
+      "id": "ai2d-07",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 932,
+        "imageId": "702.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "2be525e558f56dd2173e9f36827c5fd9c4f6c767a0f16d956675e41f2e5b20ad"
+      },
+      "answers": [
+        "B"
+      ],
+      "results": {
+        "native": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 906,
+          "totalTokens": 636
+        },
+        "plugin": {
+          "answer": "D",
+          "correct": false,
+          "elapsedMs": 952,
+          "totalTokens": 792
+        }
+      }
+    },
+    {
+      "id": "chartqa-08",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 173,
+        "imageId": "12316.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "1dbddddc073c704fc8df9c5bdfbdc2c79c8dd6afffb62cb5d8ae94fc2882fba7"
+      },
+      "answers": [
+        "69"
+      ],
+      "results": {
+        "native": {
+          "answer": "69",
+          "correct": true,
+          "elapsedMs": 638,
+          "totalTokens": 445
+        },
+        "plugin": {
+          "answer": "69%",
+          "correct": false,
+          "elapsedMs": 860,
+          "totalTokens": 604
+        }
+      }
+    },
+    {
+      "id": "textvqa-08",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36818,
+        "imageId": "3bde17bb37d4e456",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/3bde17bb37d4e456.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "34f44c6dba34f7c7497fe00306262bfce02261cbd58534f372eebbb88e666cb0"
+      },
+      "answers": [
+        "wells fargo",
+        "xcel energy center",
+        "welsfargo",
+        "wells fago, xcel energy"
+      ],
+      "results": {
+        "native": {
+          "answer": "Wells Fargo",
+          "correct": true,
+          "elapsedMs": 637,
+          "totalTokens": 600
+        },
+        "plugin": {
+          "answer": "Wells Fargo",
+          "correct": true,
+          "elapsedMs": 768,
+          "totalTokens": 729
+        }
+      }
+    },
+    {
+      "id": "ai2d-08",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 690,
+        "imageId": "2634.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "95c57d68fb0232e0d979a56647b9d4c78759519b9e75b85afcf5f26a6b5bc677"
+      },
+      "answers": [
+        "D"
+      ],
+      "results": {
+        "native": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 621,
+          "totalTokens": 631
+        },
+        "plugin": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 637,
+          "totalTokens": 786
+        }
+      }
+    },
+    {
+      "id": "chartqa-09",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 821,
+        "imageId": "two_col_43126.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "e94d9583c76d01e0b583a09f6d69447a1a73f7b3097cada696b81f6d5f2ef373"
+      },
+      "answers": [
+        "2408.125"
+      ],
+      "results": {
+        "native": {
+          "answer": "2164.5",
+          "correct": false,
+          "elapsedMs": 584,
+          "totalTokens": 616
+        },
+        "plugin": {
+          "answer": "2865.5",
+          "correct": false,
+          "elapsedMs": 772,
+          "totalTokens": 753
+        }
+      }
+    },
+    {
+      "id": "textvqa-09",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 35912,
+        "imageId": "140b8645b5e41a8a",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/140b8645b5e41a8a.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "7c85220b3c5dcde11173296052d96025af1baa825fc266a0fc0364413b5403f5"
+      },
+      "answers": [
+        "ernest hemmingway",
+        "ernest heminway",
+        "hemingway",
+        "18:28",
+        "earnest hemingway",
+        "ernest hemingway"
+      ],
+      "results": {
+        "native": {
+          "answer": "Ernest Hemingway",
+          "correct": true,
+          "elapsedMs": 543,
+          "totalTokens": 601
+        },
+        "plugin": {
+          "answer": "Ernest Hemingway",
+          "correct": true,
+          "elapsedMs": 779,
+          "totalTokens": 734
+        }
+      }
+    },
+    {
+      "id": "ai2d-09",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 253,
+        "imageId": "537.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "8b955eec1d79de557d4c606faf04682445842cda0baa6d28ba3e56feac802e28"
+      },
+      "answers": [
+        "B"
+      ],
+      "results": {
+        "native": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 1990,
+          "totalTokens": 652
+        },
+        "plugin": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 2089,
+          "totalTokens": 819
+        }
+      }
+    },
+    {
+      "id": "chartqa-10",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1190,
+        "imageId": "multi_col_40349.png",
+        "annotation": "human",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "e585dad226edcf1695a25a6a85bf6babf6b616c3093e36e1cb3d3356875ecc50"
+      },
+      "answers": [
+        "Leave"
+      ],
+      "results": {
+        "native": {
+          "answer": "Keep",
+          "correct": false,
+          "elapsedMs": 490,
+          "totalTokens": 599
+        },
+        "plugin": {
+          "answer": "Keep",
+          "correct": false,
+          "elapsedMs": 580,
+          "totalTokens": 729
+        }
+      }
+    },
+    {
+      "id": "textvqa-10",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36687,
+        "imageId": "07e8b3f57c28c069",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/07e8b3f57c28c069.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "c3e3cd256f68470fbf0bfebf7e1cdba251ed343053718239891bedcaeebfb3af"
+      },
+      "answers": [
+        "rolex"
+      ],
+      "results": {
+        "native": {
+          "answer": "Rolex",
+          "correct": true,
+          "elapsedMs": 537,
+          "totalTokens": 580
+        },
+        "plugin": {
+          "answer": "Rolex",
+          "correct": true,
+          "elapsedMs": 689,
+          "totalTokens": 708
+        }
+      }
+    },
+    {
+      "id": "ai2d-10",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 734,
+        "imageId": "2086.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "fd8c26cbbdd9d45419b18895db6e191f6153b2d68b79bca0a93f179d816b36f9"
+      },
+      "answers": [
+        "C"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 1062,
+          "totalTokens": 641
+        },
+        "plugin": {
+          "answer": "B",
+          "correct": false,
+          "elapsedMs": 869,
+          "totalTokens": 807
+        }
+      }
+    },
+    {
+      "id": "chartqa-11",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1930,
+        "imageId": "two_col_82116.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "8d1acac2f693b950a7dddcd702d982b391eff96f36ac2a18aa607fbcd5db9211"
+      },
+      "answers": [
+        "31"
+      ],
+      "results": {
+        "native": {
+          "answer": "31%",
+          "correct": false,
+          "elapsedMs": 811,
+          "totalTokens": 606
+        },
+        "plugin": {
+          "answer": "31%",
+          "correct": false,
+          "elapsedMs": 659,
+          "totalTokens": 747
+        }
+      }
+    },
+    {
+      "id": "textvqa-11",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 34765,
+        "imageId": "50be703594e44150",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/50be703594e44150.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "032073a905d4c1f0e7127c37010043e582c66ed9ca075368eddd942716b46ba0"
+      },
+      "answers": [
+        "umd",
+        "yes"
+      ],
+      "results": {
+        "native": {
+          "answer": "yes",
+          "correct": true,
+          "elapsedMs": 1376,
+          "totalTokens": 613
+        },
+        "plugin": {
+          "answer": "Yes",
+          "correct": true,
+          "elapsedMs": 1479,
+          "totalTokens": 741
+        }
+      }
+    },
+    {
+      "id": "ai2d-11",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 719,
+        "imageId": "4093.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "0e809d5be77e910761020e01130d2b0770440fd805e5c8de9624d80557a58a13"
+      },
+      "answers": [
+        "D"
+      ],
+      "results": {
+        "native": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 487,
+          "totalTokens": 469
+        },
+        "plugin": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 712,
+          "totalTokens": 628
+        }
+      }
+    },
+    {
+      "id": "chartqa-12",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1814,
+        "imageId": "two_col_104427.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "8be762f1a10472182f485cf5548c4bfe45f476bf6577ede0b713616bfc52c3dd"
+      },
+      "answers": [
+        "273.21"
+      ],
+      "results": {
+        "native": {
+          "answer": "273.21 thousand kilograms",
+          "correct": false,
+          "elapsedMs": 905,
+          "totalTokens": 620
+        },
+        "plugin": {
+          "answer": "273.21",
+          "correct": true,
+          "elapsedMs": 912,
+          "totalTokens": 766
+        }
+      }
+    },
+    {
+      "id": "textvqa-12",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36431,
+        "imageId": "08ee5b07b308da8c",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/08ee5b07b308da8c.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "ad78f9e4fb76d866d5242aa567c0682722d3d5c3306c02936608c8f923b6d4b6"
+      },
+      "answers": [
+        "quartz",
+        "seiko"
+      ],
+      "results": {
+        "native": {
+          "answer": "SEIKO",
+          "correct": true,
+          "elapsedMs": 680,
+          "totalTokens": 626
+        },
+        "plugin": {
+          "answer": "Seiko",
+          "correct": true,
+          "elapsedMs": 750,
+          "totalTokens": 754
+        }
+      }
+    },
+    {
+      "id": "ai2d-12",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 1116,
+        "imageId": "4630.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "61854f6e2e1403aa9604ff9c202d4c365e15f39f88417e396e07312df0755c34"
+      },
+      "answers": [
+        "D"
+      ],
+      "results": {
+        "native": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 527,
+          "totalTokens": 655
+        },
+        "plugin": {
+          "answer": "D",
+          "correct": true,
+          "elapsedMs": 639,
+          "totalTokens": 815
+        }
+      }
+    },
+    {
+      "id": "chartqa-13",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1790,
+        "imageId": "two_col_100998.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "e768d3a960860d96a2d1ab7040161be45d10c97f760e4671eca718c2f6c97d29"
+      },
+      "answers": [
+        "77658792"
+      ],
+      "results": {
+        "native": {
+          "answer": "150105400",
+          "correct": false,
+          "elapsedMs": 715,
+          "totalTokens": 630
+        },
+        "plugin": {
+          "answer": "150105400",
+          "correct": false,
+          "elapsedMs": 1023,
+          "totalTokens": 786
+        }
+      }
+    },
+    {
+      "id": "textvqa-13",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 38112,
+        "imageId": "57d763c85157b92c",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/57d763c85157b92c.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "69bcb768f4c49747cb0e282a02104418f90f96ea00783b1a75fcc95e76df45f2"
+      },
+      "answers": [
+        "g",
+        "h"
+      ],
+      "results": {
+        "native": {
+          "answer": "g",
+          "correct": true,
+          "elapsedMs": 610,
+          "totalTokens": 608
+        },
+        "plugin": {
+          "answer": "H",
+          "correct": true,
+          "elapsedMs": 646,
+          "totalTokens": 738
+        }
+      }
+    },
+    {
+      "id": "ai2d-13",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 320,
+        "imageId": "127.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "8f497b12a3427a9a8fd47c5ac9a0ec7e554ff80d4dc73a8d54e6480d3beaf344"
+      },
+      "answers": [
+        "C"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 551,
+          "totalTokens": 532
+        },
+        "plugin": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 518,
+          "totalTokens": 692
+        }
+      }
+    },
+    {
+      "id": "chartqa-14",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 2284,
+        "imageId": "two_col_104372.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "94f34618974c7d3a75b4fe7a988fd6ea0a6a602d8c5b88f9650ed746c1af3ff5"
+      },
+      "answers": [
+        "282"
+      ],
+      "results": {
+        "native": {
+          "answer": "282",
+          "correct": true,
+          "elapsedMs": 685,
+          "totalTokens": 620
+        },
+        "plugin": {
+          "answer": "282",
+          "correct": true,
+          "elapsedMs": 664,
+          "totalTokens": 763
+        }
+      }
+    },
+    {
+      "id": "textvqa-14",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36563,
+        "imageId": "c425c8d6a0f7aff3",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/c425c8d6a0f7aff3.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "ba60028d171fd0c3c63eda49a4f45f84bdbc760aa469c4431e38344e8d34d36a"
+      },
+      "answers": [
+        "answering does not require reading text in the image",
+        "3",
+        "2",
+        "1"
+      ],
+      "results": {
+        "native": {
+          "answer": "1",
+          "correct": true,
+          "elapsedMs": 518,
+          "totalTokens": 591
+        },
+        "plugin": {
+          "answer": "1",
+          "correct": true,
+          "elapsedMs": 563,
+          "totalTokens": 717
+        }
+      }
+    },
+    {
+      "id": "ai2d-14",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 863,
+        "imageId": "3518.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "14495edfeffb270c3d251ab0111111bfead1464ecbdc1478849c188b996f18d7"
+      },
+      "answers": [
+        "C"
+      ],
+      "results": {
+        "native": {
+          "answer": "B",
+          "correct": false,
+          "elapsedMs": 774,
+          "totalTokens": 626
+        },
+        "plugin": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 870,
+          "totalTokens": 784
+        }
+      }
+    },
+    {
+      "id": "chartqa-15",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 2289,
+        "imageId": "two_col_102480.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "72492fd157c7cb83592ff82e2af4cb89d5572a06eb005cdbb8f47d25b5956c47"
+      },
+      "answers": [
+        "5.8"
+      ],
+      "results": {
+        "native": {
+          "answer": "5.8",
+          "correct": true,
+          "elapsedMs": 869,
+          "totalTokens": 618
+        },
+        "plugin": {
+          "answer": "5.8",
+          "correct": true,
+          "elapsedMs": 685,
+          "totalTokens": 763
+        }
+      }
+    },
+    {
+      "id": "textvqa-15",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 39196,
+        "imageId": "00e9ff4c6baa2ab6",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/00e9ff4c6baa2ab6.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "2125f4577cddb527ea6f68bdc6fc0cb14b9223f4b8d423e6b524cdc6dc6c51d8"
+      },
+      "answers": [
+        "$5",
+        "5 dollars",
+        "heineken",
+        "5",
+        "$4"
+      ],
+      "results": {
+        "native": {
+          "answer": "$5",
+          "correct": true,
+          "elapsedMs": 599,
+          "totalTokens": 606
+        },
+        "plugin": {
+          "answer": "$5.50",
+          "correct": false,
+          "elapsedMs": 856,
+          "totalTokens": 746
+        }
+      }
+    },
+    {
+      "id": "ai2d-15",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 1214,
+        "imageId": "2081.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "e89703453e2e3ab234d01bc5de0df8c9b0ec0547e6fabacc2563af7a5898c8ad"
+      },
+      "answers": [
+        "D"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": false,
+          "elapsedMs": 628,
+          "totalTokens": 639
+        },
+        "plugin": {
+          "answer": "A",
+          "correct": false,
+          "elapsedMs": 545,
+          "totalTokens": 816
+        }
+      }
+    },
+    {
+      "id": "chartqa-16",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1520,
+        "imageId": "two_col_102033.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "44a1cec49d1e5f7ff4dea32ce928134440ac432f6ffe15775fe1303701f0e26f"
+      },
+      "answers": [
+        "930"
+      ],
+      "results": {
+        "native": {
+          "answer": "930",
+          "correct": true,
+          "elapsedMs": 731,
+          "totalTokens": 611
+        },
+        "plugin": {
+          "answer": "930",
+          "correct": true,
+          "elapsedMs": 729,
+          "totalTokens": 753
+        }
+      }
+    },
+    {
+      "id": "textvqa-16",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 37456,
+        "imageId": "985de75e18bcd12c",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/985de75e18bcd12c.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "b2607d882fe5933044223627971de5b7bb3903d3c7cdeff85ab1e1ed12905cc0"
+      },
+      "answers": [
+        "twitter"
+      ],
+      "results": {
+        "native": {
+          "answer": "Twitter",
+          "correct": true,
+          "elapsedMs": 586,
+          "totalTokens": 596
+        },
+        "plugin": {
+          "answer": "Publish to Twitter - settings",
+          "correct": false,
+          "elapsedMs": 800,
+          "totalTokens": 741
+        }
+      }
+    },
+    {
+      "id": "ai2d-16",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 725,
+        "imageId": "2213.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "927ad5f32c99ad210df10e231745931fbec505efffb49f40eeba1b4caa7ce880"
+      },
+      "answers": [
+        "A"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": false,
+          "elapsedMs": 541,
+          "totalTokens": 608
+        },
+        "plugin": {
+          "answer": "C",
+          "correct": false,
+          "elapsedMs": 534,
+          "totalTokens": 762
+        }
+      }
+    },
+    {
+      "id": "chartqa-17",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 2032,
+        "imageId": "two_col_20825.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "6ae252ef45b285db302f57bebee1097b909c2150674a27491bdc134851a80328"
+      },
+      "answers": [
+        "10.1"
+      ],
+      "results": {
+        "native": {
+          "answer": "10.1%",
+          "correct": false,
+          "elapsedMs": 720,
+          "totalTokens": 612
+        },
+        "plugin": {
+          "answer": "30.1%",
+          "correct": false,
+          "elapsedMs": 777,
+          "totalTokens": 758
+        }
+      }
+    },
+    {
+      "id": "textvqa-17",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 36332,
+        "imageId": "ef0289acb724706c",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/ef0289acb724706c.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "1a149d0a32fe889ef8fbca4d5af7ed432a77433873134a47472a4b064ee2cd87"
+      },
+      "answers": [
+        "dodge"
+      ],
+      "results": {
+        "native": {
+          "answer": "dodge",
+          "correct": true,
+          "elapsedMs": 702,
+          "totalTokens": 614
+        },
+        "plugin": {
+          "answer": "Dodge",
+          "correct": true,
+          "elapsedMs": 557,
+          "totalTokens": 744
+        }
+      }
+    },
+    {
+      "id": "ai2d-17",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 193,
+        "imageId": "607.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "06d0fc52c238f8354e2c02e764d6106e11c0a0c583ab7766496d3fa0c5c45994"
+      },
+      "answers": [
+        "A"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": false,
+          "elapsedMs": 629,
+          "totalTokens": 646
+        },
+        "plugin": {
+          "answer": "D",
+          "correct": false,
+          "elapsedMs": 948,
+          "totalTokens": 812
+        }
+      }
+    },
+    {
+      "id": "chartqa-18",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 2310,
+        "imageId": "multi_col_100757.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "7f8cb53bccbd523e8ad381661f2d76be9b0831e50a4ab902042594584767837a"
+      },
+      "answers": [
+        "Medicaid"
+      ],
+      "results": {
+        "native": {
+          "answer": "Medicaid",
+          "correct": true,
+          "elapsedMs": 544,
+          "totalTokens": 610
+        },
+        "plugin": {
+          "answer": "Medicaid",
+          "correct": true,
+          "elapsedMs": 630,
+          "totalTokens": 744
+        }
+      }
+    },
+    {
+      "id": "textvqa-18",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 38847,
+        "imageId": "ad1caa38f58eafe9",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/ad1caa38f58eafe9.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "5029c97fd413304df5ed4afa7f7dd7617c2524900319d2c8c03a9eaa92209d58"
+      },
+      "answers": [
+        "11:37",
+        "7:55",
+        "11:38",
+        "11:33"
+      ],
+      "results": {
+        "native": {
+          "answer": "10:10",
+          "correct": false,
+          "elapsedMs": 623,
+          "totalTokens": 611
+        },
+        "plugin": {
+          "answer": "10:23",
+          "correct": false,
+          "elapsedMs": 1110,
+          "totalTokens": 747
+        }
+      }
+    },
+    {
+      "id": "ai2d-18",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 350,
+        "imageId": "1225.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00001-of-00002.parquet",
+        "sha256": "54ec3795d04dc0dc35f9d64f48a142b6e83346ee4f89e8553fef648e9293196d"
+      },
+      "answers": [
+        "B"
+      ],
+      "results": {
+        "native": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 550,
+          "totalTokens": 598
+        },
+        "plugin": {
+          "answer": "B",
+          "correct": true,
+          "elapsedMs": 523,
+          "totalTokens": 764
+        }
+      }
+    },
+    {
+      "id": "chartqa-19",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1495,
+        "imageId": "two_col_6264.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "f0c4b9298aa82eb8bdc971e4a9fff434f624baee7fe9b93d66883eeffb408876"
+      },
+      "answers": [
+        "1251.8"
+      ],
+      "results": {
+        "native": {
+          "answer": "1251.8 million GBP",
+          "correct": false,
+          "elapsedMs": 866,
+          "totalTokens": 610
+        },
+        "plugin": {
+          "answer": "1251.8",
+          "correct": true,
+          "elapsedMs": 1308,
+          "totalTokens": 753
+        }
+      }
+    },
+    {
+      "id": "textvqa-19",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 35195,
+        "imageId": "2d51ec1f9aaf81e6",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/2d51ec1f9aaf81e6.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "92cc5699be618a126b34285abcf0c8e716224e996feb0cbcc7a145f134c945d4"
+      },
+      "answers": [
+        "bigup!",
+        "gunosy lite",
+        "batallando ",
+        "bigup",
+        "se",
+        "big up",
+        "r4u",
+        "answering does not require reading text in the image"
+      ],
+      "results": {
+        "native": {
+          "answer": "BIGUP!",
+          "correct": true,
+          "elapsedMs": 596,
+          "totalTokens": 621
+        },
+        "plugin": {
+          "answer": "Batejando con Teflon",
+          "correct": false,
+          "elapsedMs": 960,
+          "totalTokens": 770
+        }
+      }
+    },
+    {
+      "id": "ai2d-19",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 817,
+        "imageId": "2499.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "da1a5e49586d33f3389e4211515f9e395e7cd166e8ce637e8a56cf0935c211c9"
+      },
+      "answers": [
+        "A"
+      ],
+      "results": {
+        "native": {
+          "answer": "A",
+          "correct": true,
+          "elapsedMs": 526,
+          "totalTokens": 648
+        },
+        "plugin": {
+          "answer": "A",
+          "correct": true,
+          "elapsedMs": 568,
+          "totalTokens": 821
+        }
+      }
+    },
+    {
+      "id": "chartqa-20",
+      "source": {
+        "dataset": "chartqa",
+        "split": "test",
+        "row": 1416,
+        "imageId": "two_col_959.png",
+        "annotation": "augmented",
+        "url": "https://huggingface.co/datasets/ahmed-masry/ChartQA/resolve/af8b6f5c08c95085271561c2a3f9d15f2b5a9031/data/test-00000-of-00001.parquet",
+        "sha256": "5db2a85f3c5f3ef33a9ae864ae8a3cdca468cbfa80632d559b370104dbe3fcbf"
+      },
+      "answers": [
+        "22920"
+      ],
+      "results": {
+        "native": {
+          "answer": "22920 billion U.S. dollars",
+          "correct": false,
+          "elapsedMs": 755,
+          "totalTokens": 602
+        },
+        "plugin": {
+          "answer": "22920",
+          "correct": true,
+          "elapsedMs": 823,
+          "totalTokens": 736
+        }
+      }
+    },
+    {
+      "id": "textvqa-20",
+      "source": {
+        "dataset": "textvqa",
+        "split": "validation v0.5.1",
+        "questionId": 35604,
+        "imageId": "b058a294238c5e08",
+        "url": "https://open-images-dataset.s3.amazonaws.com/train/b058a294238c5e08.jpg",
+        "annotations": "https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json",
+        "sha256": "52b040b607052f2741a0c6bb6164b7b39078c3a308c045c0e27d90f1633f0c46"
+      },
+      "answers": [
+        "welcome to washington dc"
+      ],
+      "results": {
+        "native": {
+          "answer": "WELCOME TO WASHINGTON DC",
+          "correct": true,
+          "elapsedMs": 733,
+          "totalTokens": 607
+        },
+        "plugin": {
+          "answer": "WELCOME TO WASHINGTON DC",
+          "correct": true,
+          "elapsedMs": 883,
+          "totalTokens": 742
+        }
+      }
+    },
+    {
+      "id": "ai2d-20",
+      "source": {
+        "dataset": "ai2d",
+        "split": "test (LMMs-Lab packaging)",
+        "row": 333,
+        "imageId": "28.png",
+        "url": "https://huggingface.co/datasets/lmms-lab-encoder/ai2d/resolve/c83a9b9692933aff8349157c88a413df9d02c4e5/data/test-00000-of-00002.parquet",
+        "sha256": "b8be34dbc5848ec78ec5d9f3b5f4937820d74ae8173b17a4181401702c8588ea"
+      },
+      "answers": [
+        "C"
+      ],
+      "results": {
+        "native": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 521,
+          "totalTokens": 630
+        },
+        "plugin": {
+          "answer": "C",
+          "correct": true,
+          "elapsedMs": 535,
+          "totalTokens": 790
+        }
+      }
+    }
+  ]
+}

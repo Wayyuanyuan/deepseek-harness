@@ -1,6 +1,6 @@
 # A、B1、B2 测评
 
-从仓库根目录运行。先执行 `pnpm install` 和 `pnpm run build`，使用 Node.js 24.9 或更新版本。自动检查和评测命令均使用 JavaScript。B1 的 15 张合成图和清单随仓库提供。
+从仓库根目录运行。先执行 `pnpm install` 和 `pnpm run build`，使用 Node.js 24.9 或更新版本。自动检查和评测命令均使用 JavaScript。B1 的原始 15 图和分层挑战 30 图均随仓库提供。
 
 ## 无密钥检查
 
@@ -20,17 +20,25 @@ node custom-search-plugin/verify-turn.js ./turn-log.txt ./session.v4.jsonl.zstd 
 
 脚本核验七类事件的顺序，关联成功的搜索调用和持久化结果，检查三条结果的字段及最终回答中的来源链接。报告包含所用的 Query、结果、回答和事件序列。
 
-## B1：15 图对照
+## B1 图像对照
 
 按[浏览器评测说明](../image-preprocess-plugin/README.zh.md#在浏览器中跑对照实验)准备主模型、视觉模型和浏览器。
 
 ```sh
 node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/cases/cases.json ./b1-web-report
+node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/challenge-cases/cases.json ./b1-challenge-report
 ```
 
-每组跑相同的 15 张图。查看 `b1-web-report/report.json` 的请求路径、准确率、p50/p90 和用量。`--limit 1` 可用于检查单题路径，提交的实验报告应使用全量结果。也可用[同一清单跑 SDK 对照](../image-preprocess-plugin/README.zh.md#对比原生组和插件组)。
+每轮的两组使用同一套图片。查看各自输出目录的 `report.json`，检查请求路径、准确率、p50/p90 和用量。30 图挑战集的三个难度各有 10 题，报告按难度给出同样的指标。`--limit 1` 可用于检查单题路径。也可用[同一清单跑 SDK 对照](../image-preprocess-plugin/README.zh.md#对比原生组和插件组)。
 
-## B2：14 任务对照
+公开 60 图对照从三个数据集各取 20 张。用安装了 `pyarrow`、`requests` 和 Pillow 的 Python 环境运行准备脚本，再用同一 Web 评测器运行两组。
+
+```powershell
+python image-preprocess-plugin/prepare-public-cases.py ./.dsh-report/b1-public-cases --cache ./.dsh-report/b1-public-cache
+node image-preprocess-plugin/evaluate-web.js ./.dsh-report/b1-public-cases/cases.json ./.dsh-report/b1-public-report
+```
+
+## B2 上下文压缩对照
 
 按[压缩评测说明](../context-compression-plugin/README.zh.md#运行-ab-评测)配置支持工具调用并返回缓存用量的 SDK 模型路由。
 
@@ -41,6 +49,22 @@ node context-compression-plugin/evaluate.js ./b2-report.json
 ```
 
 用本机 SDK 注册的实际 Provider ID 和模型 ID 替换示例值。报告包括 14 个固定任务、8 组策略的路径和成功率、全关与全开的输入和缓存数据，以及至少两个通过核验的信息损失案例。
+
+公开对照使用 LongBench 的英文段落检索测试集。下载官方 `data.zip` 后解压 `data/passage_retrieval_en.jsonl`，在同一模型配置下运行三组对照和公开样本的恢复测试。 [LongBench 数据集](https://huggingface.co/datasets/zai-org/LongBench)
+
+```powershell
+$env:DSH_EVAL_LONGBENCH_JSONL = (Resolve-Path ./data/passage_retrieval_en.jsonl).Path
+node context-compression-plugin/evaluate.js ./b2-longbench-report.json
+node --test --test-name-pattern '^B2:' assignment/tests/acceptance.test.js
+$env:DSH_EVAL_LONGBENCH_MATRIX = 'full'
+node context-compression-plugin/evaluate.js ./b2-longbench-matrix.json
+Remove-Item Env:DSH_EVAL_LONGBENCH_MATRIX
+Remove-Item Env:DSH_EVAL_LONGBENCH_JSONL
+```
+
+12 道公开题按目标段落位置分三档。三组均关闭自动压缩和工具结果外置，脚本接着运行同一会话的追问。全开组调用摘要模型时，摘要输入计入总量。报告记录实际可见的目标段落与答案变化。
+
+完整矩阵在同一个空白工作目录中运行全关、三项分别单开、三种两两组合和全开。每档原文最短的一题由评测插件在同一批次中发出两次相同的读取调用，其余九题各读一次。读取工具仅对初次读取开放。各组使用相同题目和读取次数，测量真实模型作答、追问和摘要的用量，并逐组核验策略触发。
 
 ## 结果判读
 

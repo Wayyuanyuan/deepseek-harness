@@ -90,11 +90,15 @@ async function initializeProfile() {
   const preset = loadOverlayPatches('B1 evaluator', minimalPatch).flatMap(layer => layer.insert ?? [])
     .find(entry => entry.id === 'preset-minimal')
   const imageTool = preset?.config.plugins.find(entry => entry.id === 'tool-fs')
+  const shell = preset?.config.plugins.find(entry => entry.id === 'persistent-shell')
   if (!imageTool) throw new Error('The B1 evaluator could not find the filesystem tools in the minimal preset.')
+  if (!shell) throw new Error('The B1 evaluator could not find the shell tools in the minimal preset.')
   // Reopening the upload adds another image to the model request on single-image endpoints.
   imageTool.config.readImage = false
+  shell.disabled = true
   const patch = [
     { id: 'locale', config: { preference: 'zh-CN' } },
+    { id: 'tool-working-directory', disabled: true },
     { id: 'agent-preset-registry', config: { default: 'minimal' } },
     { id: preset.id, config: preset.config },
     { id: 'agent-default-model', config: { provider: main.provider, model: main.model } },
@@ -130,7 +134,9 @@ async function openBenchmarkWorkspace(page) {
   await picker.getByRole('button', { name: '编辑路径', exact: true }).click()
   const pathInput = picker.getByRole('textbox', { name: '编辑路径', exact: true })
   await pathInput.fill(workspace)
-  await pathInput.press('Enter')
+  await page.keyboard.press('Enter')
+  await pathInput.waitFor({ state: 'detached' })
+  await picker.getByRole('navigation').getByRole('button', { name: basename(workspace), exact: true }).waitFor()
   await picker.getByRole('button', { name: '打开', exact: true }).click()
   await picker.waitFor({ state: 'hidden' })
 }
@@ -207,7 +213,7 @@ try {
     await setPreprocessing(page, variant.name === 'plugin')
     for (const test of cases) {
       stop.signal.throwIfAborted()
-      const row = { id: test.id, image: test.imagePath, question: test.prompt, answers: test.answers }
+      const row = { id: test.id, difficulty: test.difficulty, image: test.imagePath, question: test.prompt, answers: test.answers }
       try {
         await workspaceRow.hover()
         await newSession.click()
@@ -232,9 +238,6 @@ try {
       } catch (error) {
         row.finish = 'error'
         row.error = diagnosticText(error.message)
-        await page.screenshot({ path: join(outputPath, 'failure.png') }).catch(screenshotError => {
-          console.error(diagnosticText(screenshotError.message))
-        })
         throw error
       } finally {
         variant.rows.push(row)
@@ -245,6 +248,9 @@ try {
   await setPreprocessing(page, false)
 } catch (error) {
   failure = diagnosticText(error.message)
+  await page?.screenshot({ path: join(outputPath, 'failure.png') }).catch(screenshotError => {
+    console.error(diagnosticText(screenshotError.message))
+  })
   process.exitCode = 1
 } finally {
   process.removeListener('SIGINT', interrupt)

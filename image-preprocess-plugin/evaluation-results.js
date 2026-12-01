@@ -5,25 +5,29 @@ import { dirname, extname, resolve } from 'node:path'
 const mimeTypes = new Map([
   ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'], ['.gif', 'image/gif'],
 ])
+const difficulties = ['basic', 'intermediate', 'advanced']
 
-/** Load the manifest and resolve every image relative to it. */
+/** Load 10–60 raster cases and resolve their images relative to the manifest. */
 export async function readImageCases(manifestPath) {
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
-  if (!Array.isArray(manifest) || manifest.length < 10 || manifest.length > 20) {
-    throw new Error('The manifest must contain 10–20 image cases.')
+  if (!Array.isArray(manifest) || manifest.length < 10 || manifest.length > 60) {
+    throw new Error('The manifest must contain 10–60 image cases.')
   }
   const ids = new Set()
-  return Promise.all(manifest.map(async ({ id, image, question, answers }) => {
+  return Promise.all(manifest.map(async ({ id, image, question, answers, difficulty }) => {
     const mimeType = typeof image === 'string' ? mimeTypes.get(extname(image).toLowerCase()) : undefined
     if (typeof id !== 'string' || !id.trim() || ids.has(id) || !mimeType || typeof question !== 'string'
       || !question.trim() || !Array.isArray(answers) || !answers.length
       || answers.some(answer => typeof answer !== 'string' || !answer.trim())) {
       throw new Error('Each case requires a unique id, raster image path, question, and non-empty list of accepted answers.')
     }
+    if (difficulty !== undefined && !difficulties.includes(difficulty)) {
+      throw new Error(`Invalid difficulty for ${id}. Use basic, intermediate, or advanced.`)
+    }
     ids.add(id)
     const imagePath = resolve(dirname(manifestPath), image)
     await access(imagePath)
-    return { id, imagePath, mimeType, answers, prompt: question + '\nReply with the shortest exact answer only.' }
+    return { id, imagePath, mimeType, answers, difficulty, prompt: question + '\nReply with the shortest exact answer only.' }
   }))
 }
 
@@ -60,15 +64,26 @@ export function summarizeVariant(name, results, records) {
       visionElapsedMs: matches.find(record => record.event === 'settled' && record.stage === 'vision')?.elapsedMs ?? null,
     }
   })
+  const byDifficulty = {}
+  for (const difficulty of difficulties) {
+    const selected = rows.filter(row => row.difficulty === difficulty)
+    if (!selected.length) continue
+    const sessions = new Set(selected.map(row => row.sessionId))
+    byDifficulty[difficulty] = summarizeRows(selected, records.filter(record => sessions.has(record.sessionId)))
+  }
+  return { name, ...summarizeRows(rows, records), ...(Object.keys(byDifficulty).length ? { byDifficulty } : {}), rows }
+}
+
+function summarizeRows(rows, records) {
   const successful = rows.filter(row => row.finish === 'completed')
   const times = successful.map(row => row.elapsedMs).sort((a, b) => a - b)
   const percentile = fraction => times[Math.ceil(times.length * fraction) - 1] ?? null
   return {
-    name, cases: rows.length, failures: rows.length - successful.length,
+    cases: rows.length, failures: rows.length - successful.length,
     accuracy: rows.length === 0 ? null : rows.filter(row => row.correct).length / rows.length,
     verifiedPaths: rows.filter(row => row.pathVerified).length,
     p50Ms: percentile(0.5), p90Ms: percentile(0.9),
-    mainUsage: usageFor(records, 'main'), visionUsage: usageFor(records, 'vision'), combinedUsage: usageFor(records), rows,
+    mainUsage: usageFor(records, 'main'), visionUsage: usageFor(records, 'vision'), combinedUsage: usageFor(records),
   }
 }
 

@@ -1,0 +1,272 @@
+[
+  {
+    "id": "basic-01",
+    "image": "basic-01.png",
+    "question": "What is the route ref for the Birch card?",
+    "answers": [
+      "RX-3808"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "basic-02",
+    "image": "basic-02.png",
+    "question": "Which station has the most items in its queue?",
+    "answers": [
+      "BL"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "intermediate-01",
+    "image": "intermediate-01.png",
+    "question": "Multiply quantity by unit price for Clamp and Hub only, then subtract the order credit once. What is the net amount?",
+    "answers": [
+      "252"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "intermediate-02",
+    "image": "intermediate-02.png",
+    "question": "For Tue and Thu combined, how many units apart are the actual total and the target total?",
+    "answers": [
+      "22"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "advanced-01",
+    "image": "advanced-01.png",
+    "question": "Only for open P2 tickets in East or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?",
+    "answers": [
+      "54"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "advanced-02",
+    "image": "advanced-02.png",
+    "question": "Depart Pine at or after 08:13 and allow at least 8 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.",
+    "answers": [
+      "09:02"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "basic-03",
+    "image": "basic-03.png",
+    "question": "What is the route ref for the Cedar card?",
+    "answers": [
+      "RX-3192"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "basic-04",
+    "image": "basic-04.png",
+    "question": "Which station has the fewest items in its queue?",
+    "answers": [
+      "EV"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "intermediate-03",
+    "image": "intermediate-03.png",
+    "question": "Multiply quantity by unit price for Tray and Pad only, then subtract the order credit once. What is the net amount?",
+    "answers": [
+      "325"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "intermediate-04",
+    "image": "intermediate-04.png",
+    "question": "For Mon and Wed combined, how many units apart are the actual total and the target total?",
+    "answers": [
+      "1"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "advanced-03",
+    "image": "advanced-03.png",
+    "question": "Only for open P2 tickets in East or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?",
+    "answers": [
+      "30"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "advanced-04",
+    "image": "advanced-04.png",
+    "question": "Depart Pine at or after 08:15 and allow at least 8 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.",
+    "answers": [
+      "09:00"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "basic-05",
+    "image": "basic-05.png",
+    "question": "What is the route ref for the Grove card?",
+    "answers": [
+      "RX-9949"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "basic-06",
+    "image": "basic-06.png",
+    "question": "Which station has the most items in its queue?",
+    "answers": [
+      "GL"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "intermediate-05",
+    "image": "intermediate-05.png",
+    "question": "Multiply quantity by unit price for Hub and Roll only, then subtract the order credit once. What is the net amount?",
+    "answers": [
+      "239"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "intermediate-06",
+    "image": "intermediate-06.png",
+    "question": "For Mon and Wed combined, how many units apart are the actual total and the target total?",
+    "answers": [
+      "9"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "advanced-05",
+    "image": "advanced-05.png",
+    "question": "Only for open P2 tickets in South or West, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?",
+    "answers": [
+      "72"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "advanced-06",
+    "image": "advanced-06.png",
+    "question": "Depart Pine at or after 08:29 and allow at least 11 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.",
+    "answers": [
+      "09:25"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "basic-07",
+    "image": "basic-07.png",
+    "question": "What is the route ref for the Cedar card?",
+    "answers": [
+      "RX-5128"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "basic-08",
+    "image": "basic-08.png",
+    "question": "Which station has the fewest items in its queue?",
+    "answers": [
+      "EV"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "intermediate-07",
+    "image": "intermediate-07.png",
+    "question": "Multiply quantity by unit price for Cable and Filter only, then subtract the order credit once. What is the net amount?",
+    "answers": [
+      "156"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "intermediate-08",
+    "image": "intermediate-08.png",
+    "question": "For Mon and Thu combined, how many units apart are the actual total and the target total?",
+    "answers": [
+      "5"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "advanced-07",
+    "image": "advanced-07.png",
+    "question": "Only for open P2 tickets in West or South, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?",
+    "answers": [
+      "47"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "advanced-08",
+    "image": "advanced-08.png",
+    "question": "Depart Pine at or after 08:19 and allow at least 12 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.",
+    "answers": [
+      "09:17"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "basic-09",
+    "image": "basic-09.png",
+    "question": "What is the route ref for the Dune card?",
+    "answers": [
+      "RX-7654"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "basic-10",
+    "image": "basic-10.png",
+    "question": "Which station has the most items in its queue?",
+    "answers": [
+      "BL"
+    ],
+    "difficulty": "basic"
+  },
+  {
+    "id": "intermediate-09",
+    "image": "intermediate-09.png",
+    "question": "Multiply quantity by unit price for Filter and Hub only, then subtract the order credit once. What is the net amount?",
+    "answers": [
+      "259"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "intermediate-10",
+    "image": "intermediate-10.png",
+    "question": "For Mon and Thu combined, how many units apart are the actual total and the target total?",
+    "answers": [
+      "5"
+    ],
+    "difficulty": "intermediate"
+  },
+  {
+    "id": "advanced-09",
+    "image": "advanced-09.png",
+    "question": "Only for open P2 tickets in East or West, count minutes above target. Ignore tickets at or below target. What is the sum of the excess minutes?",
+    "answers": [
+      "41"
+    ],
+    "difficulty": "advanced"
+  },
+  {
+    "id": "advanced-10",
+    "image": "advanced-10.png",
+    "question": "Depart Pine at or after 08:16 and allow at least 7 minutes to change at Central. What is the earliest possible arrival time at Coast? Use HH:MM.",
+    "answers": [
+      "09:05"
+    ],
+    "difficulty": "advanced"
+  }
+]

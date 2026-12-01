@@ -17,7 +17,6 @@ const definitions = [
 ]
 
 export const cases = definitions.map(([id, placement, field, answer, calls = 1]) => ({ id, placement, field, answer, calls }))
-export const casesById = new Map(cases.map(test => [test.id, test]))
 
 export function fixtureText({ placement, field, answer, id }) {
   const evidence = `Authoritative ${field}: ${answer}`

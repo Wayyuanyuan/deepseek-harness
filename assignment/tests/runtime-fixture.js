@@ -16,9 +16,9 @@ export const summary = 'Earlier diagnostic work completed with verified evidence
 
 /** Mount local model and search providers and capture a durable checkpoint.
  * @param {object} ctx - Cordis context for the isolated SDK profile.
- * @param {{trace: string, checkpointTurn?: number, fork?: boolean}} config - Request trace and optional session checkpoint.
+ * @param {{trace: string, checkpointTurn?: number, fork?: boolean, compressionCaseId?: string}} config - Request trace, optional session checkpoint and compression case.
  */
-export function apply(ctx, { trace, checkpointTurn, fork }) {
+export function apply(ctx, { trace, checkpointTurn, fork, compressionCaseId }) {
   function record(value) {
     appendFileSync(trace, JSON.stringify(value) + '\n')
   }
@@ -42,8 +42,8 @@ export function apply(ctx, { trace, checkpointTurn, fork }) {
       record({ type: 'model', sessionId, purpose, model, messages, system, tools })
       const calls = {
         'Search for recent releases.': ['custom_search_tool', { query: 'recent releases' }, 1],
-        'Load the diagnostic log.': ['read_compression_fixture', { id: 'build-id' }, 1],
-        'Load both copies of the diagnostic log.': ['read_compression_fixture', { id: 'repeat-build' }, 2],
+        'Load the diagnostic log.': ['read_compression_fixture', { id: compressionCaseId ?? 'build-id' }, 1],
+        'Load both copies of the diagnostic log.': ['read_compression_fixture', { id: compressionCaseId ?? 'repeat-build' }, 2],
       }
       const promptIndex = messages.findLastIndex(message => message.role === 'user'
         && message.content.some(block => block.type === 'text' && Object.hasOwn(calls, block.text)))

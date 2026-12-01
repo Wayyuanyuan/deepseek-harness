@@ -13,9 +13,9 @@ if (!manifestPath || !outputPath || !provider || !model) {
   throw new Error('Set DSH_EVAL_MAIN_PROVIDER and DSH_EVAL_MAIN_MODEL, then pass the case manifest and report path.')
 }
 
-const cases = await Promise.all((await readImageCases(manifestPath)).map(async ({ id, imagePath, mimeType, prompt, answers }) => {
+const cases = await Promise.all((await readImageCases(manifestPath)).map(async ({ id, imagePath, mimeType, prompt, answers, difficulty }) => {
   const data = await readFile(imagePath, 'base64')
-  return { id, answers, input: [
+  return { id, answers, difficulty, input: [
     { type: 'text', text: prompt },
     { type: 'image', data, mimeType },
   ] }
@@ -43,15 +43,14 @@ try {
     for (const variant of index % 2 === 0 ? variants : [...variants].reverse()) {
       const session = variant.harness.session()
       const started = performance.now()
+      const row = { id: test.id, sessionId: session.id, answers: test.answers, difficulty: test.difficulty }
       try {
         const result = await session.run(test.input)
         variant.rows.push({
-          id: test.id, sessionId: session.id, elapsedMs: Math.round(performance.now() - started),
-          finish: result.finishReason, answer: result.finalResponse, answers: test.answers,
+          ...row, elapsedMs: Math.round(performance.now() - started), finish: result.finishReason, answer: result.finalResponse,
         })
       } catch (error) {
-        variant.rows.push({ id: test.id, sessionId: session.id, elapsedMs: Math.round(performance.now() - started),
-          finish: 'error', error: error.name, answers: test.answers })
+        variant.rows.push({ ...row, elapsedMs: Math.round(performance.now() - started), finish: 'error', error: error.name })
       }
       console.error(`Completed ${variant.name} case ${test.id}`)
     }

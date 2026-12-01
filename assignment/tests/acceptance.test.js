@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { DeepSeekHarness } from '../../packages/sdk/client/lib/index.js'
+import { loadBenchmarkCases } from '../../context-compression-plugin/benchmark-cases.js'
 import { duplicatePrefix, strategyNames } from '../../context-compression-plugin/strategies.js'
 import { caption, sources, summary } from './runtime-fixture.js'
 
@@ -15,7 +16,7 @@ const local = path => fileURLToPath(new URL(path, import.meta.url))
 async function scenario(t) {
   const root = await realpath(await mkdtemp(join(tmpdir(), 'dsh-assignment-')))
   t.after(() => rm(root, { recursive: true, force: true, maxRetries: 3 }))
-  const start = async (home, entries, { patches = [], env = {}, checkpointTurn, fork, traceName = home } = {}) => {
+  const start = async (home, entries, { patches = [], env = {}, checkpointTurn, fork, compressionCaseId, traceName = home } = {}) => {
     const trace = join(root, `${traceName}-requests.jsonl`)
     const patchPath = join(root, `${home}.patch.yml`)
     await writeFile(patchPath, JSON.stringify([
@@ -23,7 +24,8 @@ async function scenario(t) {
       { id: 'time-context', disabled: true },
       { id: 'session-persistence-jsonl', config: { root: join(root, home, 'sessions'), compression: 'none' } },
       { id: 'web', config: { searchProvider: 'assignment-fixture' } },
-      { insert: [{ id: 'assignment-acceptance-fixture', name: local('./runtime-fixture.js'), config: { trace, checkpointTurn, fork } }, ...entries] },
+      { insert: [{ id: 'assignment-acceptance-fixture', name: local('./runtime-fixture.js'),
+        config: { trace, checkpointTurn, fork, compressionCaseId } }, ...entries] },
     ]))
     const harness = new DeepSeekHarness({
       dshBin: local('../../apps/cli/lib/bin.js'), profile: 'sdk', dshHome: join(root, home), cwd: root, processCwd: root,
@@ -125,18 +127,23 @@ test('B1: the first turn stores the caption and both resume and fork reuse it', 
   }
 })
 
+const resumeCase = process.env.DSH_EVAL_LONGBENCH_JSONL
+  ? loadBenchmarkCases().cases.find(test => test.placement === 'middle')
+  : undefined
 for (const strategy of strategyNames) {
   test(`B2: ${strategy} preserves the model request after resume`, { timeout: 90_000 }, async t => {
     const { root, start } = await scenario(t)
     const patches = [local('../../context-compression-plugin/benchmark.patch.yml'), local('../../context-compression-plugin/cordis.patch.yml')]
+    if (resumeCase) patches.push(local('../../context-compression-plugin/longbench.patch.yml'))
     const env = { DSH_CONTEXT_COMPRESSION: 'true', DSH_CONTEXT_STRATEGIES: strategy, DSH_CONTEXT_SUMMARY_THRESHOLD: '700' }
-    const live = await start('live', [], { patches, env, checkpointTurn: strategy === 'summarize-history' ? 2 : 1 })
+    const compressionCaseId = resumeCase?.id
+    const live = await start('live', [], { patches, env, compressionCaseId, checkpointTurn: strategy === 'summarize-history' ? 2 : 1 })
     await using liveRuntime = live.harness
     const session = liveRuntime.session()
     const input = strategy === 'deduplicate' ? 'Load both copies of the diagnostic log.' : 'Load the diagnostic log.'
     const seed = await completed(session, input)
     const toolResults = seed.events.filter(event => event.type === 'tool/result')
-    assert.ok(toolResults.some(event => event.data.message.content.some(block => block.text?.includes('Authoritative'))))
+    assert.ok(toolResults.some(event => event.data.message.content.some(block => block.text?.includes(resumeCase?.evidence ?? 'Authoritative'))))
     if (strategy === 'summarize-history') {
       const compacted = await completed(session, 'Use the diagnostic history.')
       assert.ok(compacted.events.some(event => event.type === 'compaction/summary'), 'No summary was persisted before the checkpoint')
@@ -146,7 +153,7 @@ for (const strategy of strategyNames) {
     const followup = 'Respond using the diagnostic history that is still available.'
     await completed(session, followup)
     const before = (await records(live.trace)).filter(row => row.type === 'model' && row.purpose === undefined).at(-1)
-    const restarted = await start('restart', [], { patches, env })
+    const restarted = await start('restart', [], { patches, env, compressionCaseId })
     await using resumedRuntime = restarted.harness
     await completed(await resumedRuntime.resumeSession(session.id), followup)
     const replayedRequests = await records(restarted.trace)
@@ -160,7 +167,7 @@ for (const strategy of strategyNames) {
       'summarize-history': summary,
     }[strategy]
     assert.ok(requestText.includes(marker), `${strategy} was not present in the live model request`)
-    const fullLogs = before.messages.filter(message => message.content.some(block => block.text?.includes('trace 190')))
+    const fullLogs = before.messages.filter(message => message.content.some(block => block.text?.includes(resumeCase?.evidence ?? 'trace 190')))
     assert.equal(fullLogs.length, strategy === 'deduplicate' ? 1 : 0)
     // Two independent admissions mint different message ids for identical model input.
     const modelInput = request => ({ ...request, messages: request.messages.map(({ id, ...message }) => message) })
