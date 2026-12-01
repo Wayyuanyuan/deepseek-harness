@@ -1212,6 +1212,22 @@ importers:
         specifier: 4.6.6
         version: 4.6.6
 
+  custom-search-plugin:
+    devDependencies:
+      '@deepseek-ai/dsh-tools':
+        specifier: workspace:*
+        version: link:../packages/core/tools
+
+  image-preprocess-plugin:
+    dependencies:
+      '@deepseek-ai/schemastery':
+        specifier: link:../vendor/schemastery
+        version: link:../vendor/schemastery
+    devDependencies:
+      playwright:
+        specifier: ^1.49.0
+        version: 1.61.1
+
   native/system:
     devDependencies:
       '@deepseek-ai/node-addon-system':

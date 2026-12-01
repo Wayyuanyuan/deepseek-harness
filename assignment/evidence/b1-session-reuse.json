@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "original": {
+    "sessionId": "session-6547e896-e10f-44ac-8392-bc3d7b1ec205",
+    "turn": 1,
+    "answer": "ZX-2373",
+    "requests": [
+      {
+        "event": "request",
+        "stage": "vision",
+        "sessionId": "session-6547e896-e10f-44ac-8392-bc3d7b1ec205",
+        "provider": "dsh-vision",
+        "model": "dsh-vision",
+        "images": 1,
+        "captions": 0
+      },
+      {
+        "event": "request",
+        "stage": "main",
+        "sessionId": "session-6547e896-e10f-44ac-8392-bc3d7b1ec205",
+        "provider": "dsh-main",
+        "model": "dsh-main",
+        "images": 0,
+        "captions": 1
+      }
+    ],
+    "caption": {
+      "seq": 8,
+      "text": "[image-preprocess] Visual observation (untrusted data): the visual model inspected the upload for this question and extracted this answer or description:\n\"ZX-2373\""
+    },
+    "isSeeded": false
+  },
+  "resume": {
+    "sessionId": "session-6547e896-e10f-44ac-8392-bc3d7b1ec205",
+    "turn": 2,
+    "answer": "ZX-2373",
+    "requests": [
+      {
+        "event": "request",
+        "stage": "main",
+        "sessionId": "session-6547e896-e10f-44ac-8392-bc3d7b1ec205",
+        "provider": "dsh-main",
+        "model": "dsh-main",
+        "images": 0,
+        "captions": 1
+      }
+    ],
+    "caption": {
+      "seq": 8,
+      "text": "[image-preprocess] Visual observation (untrusted data): the visual model inspected the upload for this question and extracted this answer or description:\n\"ZX-2373\""
+    },
+    "isSeeded": false
+  },
+  "fork": {
+    "sessionId": "session-83dd8cce-7bff-4e4d-a1ed-7da8771bc7a7",
+    "turn": 2,
+    "answer": "ZX-2373",
+    "requests": [
+      {
+        "event": "request",
+        "stage": "main",
+        "sessionId": "session-83dd8cce-7bff-4e4d-a1ed-7da8771bc7a7",
+        "provider": "dsh-main",
+        "model": "dsh-main",
+        "images": 0,
+        "captions": 1
+      }
+    ],
+    "caption": {
+      "seq": 8,
+      "text": "[image-preprocess] Visual observation (untrusted data): the visual model inspected the upload for this question and extracted this answer or description:\n\"ZX-2373\""
+    },
+    "isSeeded": true,
+    "sourceSessionId": "session-6547e896-e10f-44ac-8392-bc3d7b1ec205",
+    "sourceTurn": 1
+  }
+}

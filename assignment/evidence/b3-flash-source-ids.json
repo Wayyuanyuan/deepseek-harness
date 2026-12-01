@@ -1,0 +1,267 @@
+{
+  "format": "metrics-and-selected-events",
+  "date": "2026-12-01",
+  "profile": "custom-search",
+  "model": {
+    "provider": "deepseek-official",
+    "id": "deepseek-flash"
+  },
+  "question": "Compare etcd and Consul. Use exactly these three section headings verbatim: Replication, Consistency, Recovery. Each heading must be just that one word. For each section, verify one distinction using etcd.io/docs or developer.hashicorp.com/consul/docs. Return short Markdown with numbered citations and reference links.",
+  "comparable": true,
+  "summaryPromptTarget": 1800,
+  "summaryValidationLimit": 2500,
+  "variants": [
+    {
+      "name": "single",
+      "elapsedMs": 55521,
+      "finish": {
+        "kind": "completed"
+      },
+      "pathVerified": true,
+      "checks": null,
+      "toolCalls": [
+        {
+          "name": "custom_search_tool",
+          "ok": true
+        },
+        {
+          "name": "custom_search_tool",
+          "ok": true
+        },
+        {
+          "name": "custom_search_tool",
+          "ok": true
+        },
+        {
+          "name": "custom_search_tool",
+          "ok": true
+        },
+        {
+          "name": "custom_search_tool",
+          "ok": true
+        },
+        {
+          "name": "custom_search_tool",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": true
+        },
+        {
+          "name": "web_fetch",
+          "ok": false,
+          "error": "Error: The benchmark has reached this tool’s call budget. Finish with the available sources."
+        },
+        {
+          "name": "web_fetch",
+          "ok": false,
+          "error": "Error: The benchmark has reached this tool’s call budget. Finish with the available sources."
+        },
+        {
+          "name": "web_fetch",
+          "ok": false,
+          "error": "Error: The benchmark has reached this tool’s call budget. Finish with the available sources."
+        }
+      ],
+      "usage": {
+        "calls": 4,
+        "meteredCalls": 4,
+        "inputTokens": 87354,
+        "outputTokens": 6451,
+        "totalTokens": 93805
+      },
+      "citations": [
+        {
+          "url": "https://etcd.io/docs/v3.8/op-guide/recovery/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/api-docs/features/consistency",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/concept",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://etcd.io/docs/v3.8/learning/api_guarantees/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/validated-designs/consul/installation-guide/disaster-recovery-initial-setup",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/manage/disaster-recovery/restore/primary",
+          "reachability": "reachable",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "parallel",
+      "elapsedMs": 93469,
+      "finish": {
+        "kind": "completed"
+      },
+      "pathVerified": false,
+      "checks": {
+        "headings": [
+          "Replication",
+          "Consistency",
+          "Recovery"
+        ],
+        "workers": 3,
+        "searchedWorkers": 3,
+        "readingWorkers": 2,
+        "distinctWorkers": true,
+        "overlapped": true,
+        "allResearched": false,
+        "writerAfterResearch": true,
+        "complete": true
+      },
+      "toolCalls": [
+        {
+          "name": "deep_research",
+          "ok": true
+        }
+      ],
+      "usage": {
+        "calls": 16,
+        "meteredCalls": 15,
+        "inputTokens": 37191,
+        "outputTokens": 15629,
+        "totalTokens": 52820
+      },
+      "citations": [
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/concept/consensus",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://etcd.io/docs/v3.7/learning/api_guarantees/",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://etcd.io/docs/v3.4/learning/api_guarantees/",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://docs.hashicorp.com/consul/api-docs/v1.22.x/features/consistency",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/api-docs/v1.18.x/features/consistency",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/api-docs/v1.9.x/features/consistency",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://etcd.io/docs/v3.8/op-guide/recovery/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/v1.22.x/manage/disaster-recovery/backup-restore",
+          "reachability": "reachable",
+          "status": 200
+        }
+      ]
+    }
+  ],
+  "workers": [
+    {
+      "section": "Replication",
+      "childId": "76a87a09-b6bf-4f92-92ba-721196aaf158",
+      "summaryChars": 1182,
+      "sourceIds": [
+        "R1S5",
+        "R1S4",
+        "R1S2",
+        "R1S6"
+      ],
+      "successfulReads": 1
+    },
+    {
+      "section": "Consistency",
+      "childId": "f3c2ea83-4c7b-49e6-a245-a0df0af4c821",
+      "summaryChars": 2424,
+      "sourceIds": [
+        "R2S1",
+        "R2S2",
+        "R2S4",
+        "R2S5",
+        "R2S6"
+      ],
+      "successfulReads": 0
+    },
+    {
+      "section": "Recovery",
+      "childId": "a70168e7-4e20-46e5-acd8-a7dade5fd5cb",
+      "summaryChars": 2355,
+      "sourceIds": [
+        "R3S1",
+        "R3S4",
+        "R3S5"
+      ],
+      "successfulReads": 2
+    }
+  ],
+  "writer": {
+    "attempts": 1,
+    "retries": 0,
+    "submittedSections": 3,
+    "failedSections": 0
+  },
+  "findings": {
+    "rejectedFetch": {
+      "section": "Consistency",
+      "requestedUrl": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+      "observedEtcdUrls": [
+        "https://etcd.io/docs/v3.7/learning/api_guarantees/",
+        "https://etcd.io/docs/v3.4/learning/api_guarantees/"
+      ],
+      "code": "DEEP_RESEARCH_TOOL_DENIED"
+    },
+    "citationMismatch": {
+      "section": "Recovery",
+      "reportedCommand": "etcdctl snapshot restore",
+      "documentedCommand": "etcdutl snapshot restore",
+      "source": "https://etcd.io/docs/v3.8/op-guide/recovery/#restoring-from-snapshot"
+    }
+  }
+}

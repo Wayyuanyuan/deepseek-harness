@@ -1,0 +1,96 @@
+{
+  "check": "B2-02",
+  "verifiedAt": "2026-11-28T06:56:00.395Z",
+  "profile": "sdk",
+  "provider": "dsh-main",
+  "model": "dsh-main",
+  "backend": "http://127.0.0.1:8000/v1",
+  "contextWindow": 49152,
+  "maxOutputTokens": 512,
+  "summaryThresholdTokens": 700,
+  "method": "Save completed session log, replay the same follow-up with the original runtime and a restarted SDK restored from that exact log, and compare the OpenAI Chat Completions request messages and tools.",
+  "rawEvidenceDirectory": "C:\\Users\\ziyuan\\AppData\\Local\\Temp\\dsh-b2-resume-sDWiAd",
+  "passed": true,
+  "results": [
+    {
+      "strategy": "truncate-tool-results",
+      "sessionId": "session-1ae45bd2c4aa4526a6d553dc0996ddb6",
+      "checkpointSHA256": "6f1ad82c4ea1672d9466b0e9be75ebea6ff038a543bb6144087625827c8a74c9",
+      "checkpointEventCount": 26,
+      "persistedSummaries": 0,
+      "resumedUsing": "DeepSeekHarness.resumeSession(sessionId) in a new SDK process",
+      "before": {
+        "requestCount": 1,
+        "messageCount": 9,
+        "messageSHA256": "407236c860ab3e4a9bb694b3fc92fcbde4dac314675e038a6d27eff5a745528c",
+        "answer": "BLD-7N23"
+      },
+      "after": {
+        "requestCount": 1,
+        "messageCount": 9,
+        "messageSHA256": "407236c860ab3e4a9bb694b3fc92fcbde4dac314675e038a6d27eff5a745528c",
+        "answer": "BLD-7N23"
+      },
+      "identicalMessages": true,
+      "identicalTools": true,
+      "checks": {
+        "truncationMarkerProjected": true,
+        "middleTracePresent": false,
+        "retainedAnswerEvidence": "BLD-7N23"
+      }
+    },
+    {
+      "strategy": "deduplicate",
+      "sessionId": "session-5141fd1f4fc64f329a24a9c340a4c1bf",
+      "checkpointSHA256": "84ae3669c324c5e13c185c12c5a5cd3af79ecaf7d332139f0658772dd6ade6a6",
+      "checkpointEventCount": 31,
+      "persistedSummaries": 0,
+      "resumedUsing": "DeepSeekHarness.resumeSession(sessionId) in a new SDK process",
+      "before": {
+        "requestCount": 1,
+        "messageCount": 11,
+        "messageSHA256": "69ec195c491c28011a57f5370fd42e7eba2a31da689b002c5f8311f0b47fa563",
+        "answer": "DUP-224"
+      },
+      "after": {
+        "requestCount": 1,
+        "messageCount": 11,
+        "messageSHA256": "69ec195c491c28011a57f5370fd42e7eba2a31da689b002c5f8311f0b47fa563",
+        "answer": "DUP-224"
+      },
+      "identicalMessages": true,
+      "identicalTools": true,
+      "checks": {
+        "duplicateMarkerProjected": true,
+        "fullCopiesProjected": 1,
+        "retainedAnswerEvidence": "DUP-224"
+      }
+    },
+    {
+      "strategy": "summarize-history",
+      "sessionId": "session-23c9f6d8686c46a7a3d154f26192e8aa",
+      "checkpointSHA256": "6fe3000173315a0f43e39d6e0192150198defa5a0cb0c64d1568461fa48dc821",
+      "checkpointEventCount": 37,
+      "persistedSummaries": 1,
+      "resumedUsing": "DeepSeekHarness.resumeSession(sessionId) in a new SDK process",
+      "before": {
+        "requestCount": 1,
+        "messageCount": 7,
+        "messageSHA256": "085869980456b4322be543e4fb2475583ff21f6be87f44ee362a5cb03ee0bf1c",
+        "answer": "BLD-7N23"
+      },
+      "after": {
+        "requestCount": 1,
+        "messageCount": 7,
+        "messageSHA256": "085869980456b4322be543e4fb2475583ff21f6be87f44ee362a5cb03ee0bf1c",
+        "answer": "BLD-7N23"
+      },
+      "identicalMessages": true,
+      "identicalTools": true,
+      "checks": {
+        "summaryProjected": true,
+        "fullFixturePresent": false
+      }
+    }
+  ]
+}

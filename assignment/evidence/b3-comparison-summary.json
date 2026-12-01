@@ -1,0 +1,441 @@
+{
+  "format": "metrics-and-selected-events",
+  "date": "2026-12-01",
+  "model": {
+    "provider": "deepseek-official",
+    "id": "deepseek-flash"
+  },
+  "question": "Compare etcd and Consul. Use exactly these three section headings verbatim: Replication, Consistency, Recovery. Each heading must be just that one word. For each section, verify one distinction using etcd.io/docs or developer.hashicorp.com/consul/docs. Return short Markdown with numbered citations and reference links.",
+  "comparable": true,
+  "summaryPromptTarget": 2500,
+  "summaryValidationLimit": 2500,
+  "variants": [
+    {
+      "name": "single",
+      "elapsedMs": 68306,
+      "pathVerified": true,
+      "finish": "completed",
+      "usage": {
+        "calls": 6,
+        "meteredCalls": 6,
+        "inputTokens": 138440,
+        "outputTokens": 7444,
+        "totalTokens": 145884
+      },
+      "citations": [
+        {
+          "url": "https://etcd.io/docs/v3.6/op-guide/recovery/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://etcd.io/docs/v3.6/learning/api_guarantees/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/concept/consensus",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/api-docs/features/consistency",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/manage/disaster-recovery/restore/primary",
+          "reachability": "unchecked",
+          "status": null
+        }
+      ],
+      "checks": null
+    },
+    {
+      "name": "parallel",
+      "elapsedMs": 56632,
+      "pathVerified": false,
+      "finish": "completed",
+      "usage": {
+        "calls": 16,
+        "meteredCalls": 16,
+        "inputTokens": 38896,
+        "outputTokens": 13788,
+        "totalTokens": 52684
+      },
+      "citations": [
+        {
+          "url": "https://etcd.io/docs/v3.7/learning/api_guarantees/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/api-docs/v1.16.x/features/consistency",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://docs.hashicorp.com/consul/api-docs/v1.22.x/features/consistency",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://etcd.io/docs/v3.8/op-guide/recovery/",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://etcd.io/docs/v3.1/op-guide/recovery/",
+          "reachability": "unchecked",
+          "status": null
+        },
+        {
+          "url": "https://developer.hashicorp.com/consul/docs/v2.0.x/manage/disaster-recovery/backup-restore",
+          "reachability": "reachable",
+          "status": 200
+        },
+        {
+          "url": "https://etcd.io/docs/v3.7/op-guide/data_corruption/",
+          "reachability": "unchecked",
+          "status": null
+        }
+      ],
+      "checks": {
+        "headings": [
+          "Replication",
+          "Consistency",
+          "Recovery"
+        ],
+        "workers": 3,
+        "searchedWorkers": 3,
+        "readingWorkers": 3,
+        "distinctWorkers": true,
+        "overlapped": true,
+        "allResearched": true,
+        "writerAfterResearch": true,
+        "complete": false
+      }
+    }
+  ],
+  "findings": {
+    "omittedSection": "Replication",
+    "submittedSummaryLength": 2769,
+    "citationMismatch": {
+      "claimSubject": "Consul recovery",
+      "reference": 5,
+      "source": "https://etcd.io/docs/v3.1/op-guide/recovery/"
+    }
+  },
+  "parallelEvents": [
+    {
+      "event": "child-start",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "planner",
+      "childId": "aba2bf1e-24ca-4569-a436-4d0d4ea416ec"
+    },
+    {
+      "event": "child-end",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "planner",
+      "childId": "aba2bf1e-24ca-4569-a436-4d0d4ea416ec",
+      "stopReason": "completed",
+      "elapsedMs": 1721,
+      "calls": 1,
+      "meteredCalls": 1,
+      "inputTokens": 658,
+      "outputTokens": 190
+    },
+    {
+      "event": "plan",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "sections": [
+        "Replication",
+        "Consistency",
+        "Recovery"
+      ]
+    },
+    {
+      "event": "child-start",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "research",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication"
+    },
+    {
+      "event": "child-start",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "research",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency"
+    },
+    {
+      "event": "child-start",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "research",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery"
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "tool": "custom_search_tool",
+      "succeeded": true,
+      "sourceCount": 3
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "tool": "custom_search_tool",
+      "succeeded": true,
+      "sourceCount": 3
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery",
+      "tool": "custom_search_tool",
+      "succeeded": true,
+      "sourceCount": 3
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "custom_search_tool",
+      "succeeded": true,
+      "sourceCount": 3
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "custom_search_tool",
+      "succeeded": true,
+      "sourceCount": 3
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery",
+      "tool": "custom_search_tool",
+      "succeeded": true,
+      "sourceCount": 3
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "web_fetch",
+      "errorCode": "DEEP_RESEARCH_TOOL_DENIED"
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "tool": "web_fetch",
+      "status": 200
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "web_fetch",
+      "status": 200
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery",
+      "tool": "web_fetch",
+      "status": 200
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "tool": "web_fetch",
+      "status": 200
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "web_fetch",
+      "errorCode": "RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "web_fetch",
+      "errorCode": "RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery",
+      "tool": "web_fetch",
+      "status": 200
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery",
+      "tool": "web_fetch",
+      "errorCode": "RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "tool": "web_fetch",
+      "errorCode": "RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"
+    },
+    {
+      "event": "read",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "tool": "web_fetch",
+      "errorCode": "RESEARCH_BENCHMARK_BUDGET_EXHAUSTED"
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "custom_search_tool",
+      "succeeded": false,
+      "sourceCount": 0
+    },
+    {
+      "event": "search",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "tool": "custom_search_tool",
+      "succeeded": false,
+      "sourceCount": 0
+    },
+    {
+      "event": "child-end",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "research",
+      "childId": "dc4127c5-80c3-485f-80ad-0b65b8a1305c",
+      "section": "Consistency",
+      "stopReason": "completed",
+      "elapsedMs": 23307,
+      "calls": 4,
+      "meteredCalls": 4,
+      "inputTokens": 8372,
+      "outputTokens": 2395
+    },
+    {
+      "event": "child-end",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "research",
+      "childId": "ea51dcea-dad2-4a38-a846-bb222d5ebe70",
+      "section": "Replication",
+      "stopReason": "completed",
+      "elapsedMs": 26653,
+      "calls": 5,
+      "meteredCalls": 5,
+      "inputTokens": 9665,
+      "outputTokens": 3172
+    },
+    {
+      "event": "child-end",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "research",
+      "childId": "25de55e8-421e-4618-8d1a-03f7b5401b7b",
+      "section": "Recovery",
+      "stopReason": "completed",
+      "elapsedMs": 35019,
+      "calls": 3,
+      "meteredCalls": 3,
+      "inputTokens": 5810,
+      "outputTokens": 4609
+    },
+    {
+      "event": "coverage-gap",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "section": "Replication"
+    },
+    {
+      "event": "child-start",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "writer",
+      "childId": "bd64b387-0590-439f-9a70-2f82bb00c48b"
+    },
+    {
+      "event": "child-end",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "phase": "writer",
+      "childId": "bd64b387-0590-439f-9a70-2f82bb00c48b",
+      "stopReason": "completed",
+      "elapsedMs": 9427,
+      "calls": 1,
+      "meteredCalls": 1,
+      "inputTokens": 1524,
+      "outputTokens": 1628
+    },
+    {
+      "event": "report",
+      "sessionId": "session-00d74e09-4bf3-4b62-ab2a-640dbeb9b03c",
+      "runId": "85babd0c-4b31-4256-95c8-4be5ac5a0d72",
+      "sections": 3,
+      "sources": 7,
+      "elapsedMs": 46170,
+      "failedSections": 1
+    }
+  ]
+}

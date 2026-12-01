@@ -10,6 +10,9 @@
   "peerDependencies": {
     "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5 <0.3.0"
   },
+  "devDependencies": {
+    "@deepseek-ai/dsh-tools": "workspace:*"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

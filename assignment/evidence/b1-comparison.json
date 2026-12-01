@@ -1,0 +1,1357 @@
+{
+  "main": {
+    "provider": "dsh-main",
+    "model": "dsh-main",
+    "baseURL": "http://127.0.0.1:8000/v1"
+  },
+  "vision": {
+    "provider": "dsh-vision",
+    "model": "dsh-vision",
+    "baseURL": "http://127.0.0.1:8001/v1"
+  },
+  "contextWindow": 16384,
+  "maxTokens": 2048,
+  "preset": "minimal",
+  "readImage": false,
+  "manifest": "image-preprocess-plugin/cases/cases.json",
+  "plannedCases": 15,
+  "failure": null,
+  "variants": [
+    {
+      "name": "native",
+      "cases": 15,
+      "failures": 0,
+      "accuracy": 1,
+      "verifiedPaths": 15,
+      "p50Ms": 660,
+      "p90Ms": 759,
+      "mainUsage": {
+        "calls": 15,
+        "reported": 15,
+        "inputTokens": 8343,
+        "outputTokens": 55,
+        "cacheReadTokens": 5392,
+        "cacheWriteTokens": 0,
+        "totalTokens": 13790
+      },
+      "visionUsage": {
+        "calls": 0,
+        "reported": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "totalTokens": 0
+      },
+      "combinedUsage": {
+        "calls": 15,
+        "reported": 15,
+        "inputTokens": 8343,
+        "outputTokens": 55,
+        "cacheReadTokens": 5392,
+        "cacheWriteTokens": 0,
+        "totalTokens": 13790
+      },
+      "rows": [
+        {
+          "id": "case-01",
+          "image": "image-preprocess-plugin/cases/case-01.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-2373"
+          ],
+          "sessionId": "session-3360acb3-6fb6-4233-b07a-a626b22ee8ec",
+          "finish": "completed",
+          "answer": "ZX-2373",
+          "elapsedMs": 707,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 673,
+            "outputTokens": 7,
+            "cacheReadTokens": 240,
+            "cacheWriteTokens": 0,
+            "totalTokens": 920
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 673,
+            "outputTokens": 7,
+            "cacheReadTokens": 240,
+            "cacheWriteTokens": 0,
+            "totalTokens": 920
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-02",
+          "image": "image-preprocess-plugin/cases/case-02.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-3164"
+          ],
+          "sessionId": "session-98b0acd8-8dc9-4ec5-9eb0-47335594b010",
+          "finish": "completed",
+          "answer": "ZX-3164",
+          "elapsedMs": 759,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 553,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 928
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 553,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 928
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-03",
+          "image": "image-preprocess-plugin/cases/case-03.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-3955"
+          ],
+          "sessionId": "session-255cbe53-a279-435d-ae6b-bfef01f687dd",
+          "finish": "completed",
+          "answer": "ZX-3955",
+          "elapsedMs": 623,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 546,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 921
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 546,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 921
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-04",
+          "image": "image-preprocess-plugin/cases/case-04.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-4746"
+          ],
+          "sessionId": "session-fe05dad6-a15a-4326-849e-ac9d31745b68",
+          "finish": "completed",
+          "answer": "ZX-4746",
+          "elapsedMs": 687,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 544,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 919
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 544,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 919
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-05",
+          "image": "image-preprocess-plugin/cases/case-05.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-5537"
+          ],
+          "sessionId": "session-0d2169e2-99ff-45b0-bdae-05e21763d580",
+          "finish": "completed",
+          "answer": "ZX-5537",
+          "elapsedMs": 666,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 543,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 918
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 543,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 918
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-06",
+          "image": "image-preprocess-plugin/cases/case-06.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "A"
+          ],
+          "sessionId": "session-112e4d3f-f3f1-486d-b736-9a41b4ba7b6d",
+          "finish": "completed",
+          "answer": "A",
+          "elapsedMs": 613,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 551,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 921
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 551,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 921
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-07",
+          "image": "image-preprocess-plugin/cases/case-07.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "B"
+          ],
+          "sessionId": "session-8cc48f86-b893-4b95-ac48-fa1130f4eab0",
+          "finish": "completed",
+          "answer": "B",
+          "elapsedMs": 596,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 553,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 923
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 553,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 923
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-08",
+          "image": "image-preprocess-plugin/cases/case-08.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "C"
+          ],
+          "sessionId": "session-0a452ea3-a469-41e6-be99-e4e6c939c91d",
+          "finish": "completed",
+          "answer": "C",
+          "elapsedMs": 574,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 551,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 921
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 551,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 921
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-09",
+          "image": "image-preprocess-plugin/cases/case-09.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "D"
+          ],
+          "sessionId": "session-cb4142a5-6713-435a-a2a9-ccf92d910ee6",
+          "finish": "completed",
+          "answer": "D",
+          "elapsedMs": 602,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 549,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 919
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 549,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 919
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-10",
+          "image": "image-preprocess-plugin/cases/case-10.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "E"
+          ],
+          "sessionId": "session-81851ef1-c6d6-421b-9254-cfa9d6127583",
+          "finish": "completed",
+          "answer": "E",
+          "elapsedMs": 643,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 549,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 919
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 549,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 919
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-11",
+          "image": "image-preprocess-plugin/cases/case-11.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "red"
+          ],
+          "sessionId": "session-972c8b89-ccfa-4223-a81d-55166a4c3903",
+          "finish": "completed",
+          "answer": "red",
+          "elapsedMs": 706,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 539,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 909
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 539,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 909
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-12",
+          "image": "image-preprocess-plugin/cases/case-12.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "green"
+          ],
+          "sessionId": "session-b685ff39-6ab1-42f5-98b9-6ee5c86d1574",
+          "finish": "completed",
+          "answer": "green",
+          "elapsedMs": 599,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 542,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 912
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 542,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 912
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-13",
+          "image": "image-preprocess-plugin/cases/case-13.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "blue"
+          ],
+          "sessionId": "session-599403ba-6d35-4864-ac42-b5badc9d9f3d",
+          "finish": "completed",
+          "answer": "blue",
+          "elapsedMs": 660,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 552,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 922
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 552,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 922
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-14",
+          "image": "image-preprocess-plugin/cases/case-14.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "purple"
+          ],
+          "sessionId": "session-6cfda95d-a86d-49e6-b93e-c90dd5d862ec",
+          "finish": "completed",
+          "answer": "purple",
+          "elapsedMs": 814,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 550,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 920
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 550,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 920
+          },
+          "visionElapsedMs": null
+        },
+        {
+          "id": "case-15",
+          "image": "image-preprocess-plugin/cases/case-15.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "orange"
+          ],
+          "sessionId": "session-f4fa88de-78d0-486a-b060-a7f2fcfc9fd7",
+          "finish": "completed",
+          "answer": "orange",
+          "elapsedMs": 672,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 548,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 918
+          },
+          "visionUsage": {
+            "calls": 0,
+            "reported": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "totalTokens": 0
+          },
+          "combinedUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 548,
+            "outputTokens": 2,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 918
+          },
+          "visionElapsedMs": null
+        }
+      ]
+    },
+    {
+      "name": "plugin",
+      "cases": 15,
+      "failures": 0,
+      "accuracy": 1,
+      "verifiedPaths": 15,
+      "p50Ms": 971,
+      "p90Ms": 1257,
+      "mainUsage": {
+        "calls": 15,
+        "reported": 15,
+        "inputTokens": 1612,
+        "outputTokens": 55,
+        "cacheReadTokens": 5968,
+        "cacheWriteTokens": 0,
+        "totalTokens": 7635
+      },
+      "visionUsage": {
+        "calls": 15,
+        "reported": 15,
+        "inputTokens": 5411,
+        "outputTokens": 55,
+        "cacheReadTokens": 2624,
+        "cacheWriteTokens": 0,
+        "totalTokens": 8090
+      },
+      "combinedUsage": {
+        "calls": 30,
+        "reported": 30,
+        "inputTokens": 7023,
+        "outputTokens": 110,
+        "cacheReadTokens": 8592,
+        "cacheWriteTokens": 0,
+        "totalTokens": 15725
+      },
+      "rows": [
+        {
+          "id": "case-01",
+          "image": "image-preprocess-plugin/cases/case-01.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-2373"
+          ],
+          "sessionId": "session-585e6afe-e044-4e02-a44e-ea735ffb123f",
+          "finish": "completed",
+          "answer": "ZX-2373",
+          "elapsedMs": 971,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 141,
+            "outputTokens": 7,
+            "cacheReadTokens": 368,
+            "cacheWriteTokens": 0,
+            "totalTokens": 516
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 357,
+            "outputTokens": 7,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 540
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 498,
+            "outputTokens": 14,
+            "cacheReadTokens": 544,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1056
+          },
+          "visionElapsedMs": 394
+        },
+        {
+          "id": "case-02",
+          "image": "image-preprocess-plugin/cases/case-02.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-3164"
+          ],
+          "sessionId": "session-0639f0c5-9f4a-4bbb-a9ca-92ef4db8752d",
+          "finish": "completed",
+          "answer": "ZX-3164",
+          "elapsedMs": 1253,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 109,
+            "outputTokens": 7,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 516
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 365,
+            "outputTokens": 7,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 548
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 474,
+            "outputTokens": 14,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1064
+          },
+          "visionElapsedMs": 354
+        },
+        {
+          "id": "case-03",
+          "image": "image-preprocess-plugin/cases/case-03.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-3955"
+          ],
+          "sessionId": "session-16069f0a-031a-4400-9e66-bda78dcf07d5",
+          "finish": "completed",
+          "answer": "ZX-3955",
+          "elapsedMs": 957,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 109,
+            "outputTokens": 7,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 516
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 358,
+            "outputTokens": 7,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 541
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 467,
+            "outputTokens": 14,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1057
+          },
+          "visionElapsedMs": 328
+        },
+        {
+          "id": "case-04",
+          "image": "image-preprocess-plugin/cases/case-04.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-4746"
+          ],
+          "sessionId": "session-dfb38ab5-d75e-443b-94f9-2570166a55b9",
+          "finish": "completed",
+          "answer": "ZX-4746",
+          "elapsedMs": 1119,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 109,
+            "outputTokens": 7,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 516
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 356,
+            "outputTokens": 7,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 539
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 465,
+            "outputTokens": 14,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1055
+          },
+          "visionElapsedMs": 304
+        },
+        {
+          "id": "case-05",
+          "image": "image-preprocess-plugin/cases/case-05.png",
+          "question": "What is the order reference shown?\nReply with the shortest exact answer only.",
+          "answers": [
+            "ZX-5537"
+          ],
+          "sessionId": "session-964bf9cd-402a-475c-8a3c-0e3ec7465daf",
+          "finish": "completed",
+          "answer": "ZX-5537",
+          "elapsedMs": 1349,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 109,
+            "outputTokens": 7,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 516
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 355,
+            "outputTokens": 7,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 538
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 464,
+            "outputTokens": 14,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1054
+          },
+          "visionElapsedMs": 289
+        },
+        {
+          "id": "case-06",
+          "image": "image-preprocess-plugin/cases/case-06.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "A"
+          ],
+          "sessionId": "session-a6655e27-af8e-4032-b193-4e106ff007e5",
+          "finish": "completed",
+          "answer": "A",
+          "elapsedMs": 1051,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 104,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 506
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 363,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 541
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 467,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1047
+          },
+          "visionElapsedMs": 158
+        },
+        {
+          "id": "case-07",
+          "image": "image-preprocess-plugin/cases/case-07.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "B"
+          ],
+          "sessionId": "session-8cdf8d6b-1dfa-4bdd-8b94-150772f5d8b9",
+          "finish": "completed",
+          "answer": "B",
+          "elapsedMs": 760,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 104,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 506
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 365,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 543
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 469,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1049
+          },
+          "visionElapsedMs": 164
+        },
+        {
+          "id": "case-08",
+          "image": "image-preprocess-plugin/cases/case-08.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "C"
+          ],
+          "sessionId": "session-830d7ca5-7af0-4fc8-9a30-9cb32a376590",
+          "finish": "completed",
+          "answer": "C",
+          "elapsedMs": 655,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 104,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 506
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 363,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 541
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 467,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1047
+          },
+          "visionElapsedMs": 156
+        },
+        {
+          "id": "case-09",
+          "image": "image-preprocess-plugin/cases/case-09.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "D"
+          ],
+          "sessionId": "session-3fe55189-ef5c-446e-b382-e79ccbb3f07d",
+          "finish": "completed",
+          "answer": "D",
+          "elapsedMs": 1167,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 104,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 506
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 361,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 539
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 465,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1045
+          },
+          "visionElapsedMs": 165
+        },
+        {
+          "id": "case-10",
+          "image": "image-preprocess-plugin/cases/case-10.png",
+          "question": "Which letter labels the tallest bar?\nReply with the shortest exact answer only.",
+          "answers": [
+            "E"
+          ],
+          "sessionId": "session-f951a47f-b8a2-42e3-b064-1acf758c551e",
+          "finish": "completed",
+          "answer": "E",
+          "elapsedMs": 1257,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 104,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 506
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 361,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 539
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 465,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1045
+          },
+          "visionElapsedMs": 165
+        },
+        {
+          "id": "case-11",
+          "image": "image-preprocess-plugin/cases/case-11.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "red"
+          ],
+          "sessionId": "session-731dbb08-77eb-46cf-a83b-27f592efd89b",
+          "finish": "completed",
+          "answer": "red",
+          "elapsedMs": 719,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 103,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 505
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 367,
+            "outputTokens": 2,
+            "cacheReadTokens": 160,
+            "cacheWriteTokens": 0,
+            "totalTokens": 529
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 470,
+            "outputTokens": 4,
+            "cacheReadTokens": 560,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1034
+          },
+          "visionElapsedMs": 169
+        },
+        {
+          "id": "case-12",
+          "image": "image-preprocess-plugin/cases/case-12.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "green"
+          ],
+          "sessionId": "session-085dd12c-5a9d-4836-806e-14f9afa88fa8",
+          "finish": "completed",
+          "answer": "green",
+          "elapsedMs": 951,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 103,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 505
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 354,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 532
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 457,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1037
+          },
+          "visionElapsedMs": 162
+        },
+        {
+          "id": "case-13",
+          "image": "image-preprocess-plugin/cases/case-13.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "blue"
+          ],
+          "sessionId": "session-aceaebbb-f032-414c-92d8-d09155c57ea4",
+          "finish": "completed",
+          "answer": "blue",
+          "elapsedMs": 750,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 103,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 505
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 364,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 542
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 467,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1047
+          },
+          "visionElapsedMs": 167
+        },
+        {
+          "id": "case-14",
+          "image": "image-preprocess-plugin/cases/case-14.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "purple"
+          ],
+          "sessionId": "session-bd5a8627-731b-45a9-9c4f-e3762aad3248",
+          "finish": "completed",
+          "answer": "Purple",
+          "elapsedMs": 804,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 103,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 505
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 362,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 540
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 465,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1045
+          },
+          "visionElapsedMs": 169
+        },
+        {
+          "id": "case-15",
+          "image": "image-preprocess-plugin/cases/case-15.png",
+          "question": "What color is the circle?\nReply with the shortest exact answer only.",
+          "answers": [
+            "orange"
+          ],
+          "sessionId": "session-ac203d40-b919-4a8e-9da5-5ecfecfc6349",
+          "finish": "completed",
+          "answer": "orange",
+          "elapsedMs": 1093,
+          "pathVerified": true,
+          "correct": true,
+          "mainUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 103,
+            "outputTokens": 2,
+            "cacheReadTokens": 400,
+            "cacheWriteTokens": 0,
+            "totalTokens": 505
+          },
+          "visionUsage": {
+            "calls": 1,
+            "reported": 1,
+            "inputTokens": 360,
+            "outputTokens": 2,
+            "cacheReadTokens": 176,
+            "cacheWriteTokens": 0,
+            "totalTokens": 538
+          },
+          "combinedUsage": {
+            "calls": 2,
+            "reported": 2,
+            "inputTokens": 463,
+            "outputTokens": 4,
+            "cacheReadTokens": 576,
+            "cacheWriteTokens": 0,
+            "totalTokens": 1043
+          },
+          "visionElapsedMs": 166
+        }
+      ]
+    }
+  ]
+}

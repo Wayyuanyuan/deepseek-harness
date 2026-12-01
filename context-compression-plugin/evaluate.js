@@ -189,6 +189,13 @@ const contributions = Object.fromEntries(strategyNames.map(name => [name, {
 }]))
 await writeFile(output, JSON.stringify({ provider, model, variants: summaries, contributions, informationLoss }, null, 2) + '\n', { flag: 'wx' })
 console.log(`Wrote ${output}`)
+const missingUsage = [baseline, byName.get('all')].filter(({ total }) => total.requests === 0
+  || total.usageReported !== total.requests || total.cacheReadReported !== total.requests)
+if (missingUsage.length) {
+  console.error(`Incomplete input or cache-read token usage in ${missingUsage.map(({ name }) => name).join(', ')}. Check the model provider and rerun the comparison.`)
+  process.exitCode = 1
+}
 if (summaries.some(summary => summary.failures || summary.verifiedPaths !== cases.length)
   || summaries.some(summary => summary.rows.some(row => !row.warmPathVerified))
-  || strategyNames.some(name => byName.get(name).triggers[name] === 0)) process.exitCode = 1
+  || strategyNames.some(name => byName.get(name).triggers[name] === 0)
+  || informationLoss.filter(row => row.verified).length < 2) process.exitCode = 1

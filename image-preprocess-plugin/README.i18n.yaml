@@ -3,11 +3,14 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write image-preprocess-plugin/README.md
 /image-preprocessing-plugin:
-  en: 9c9ddc0923b83b07
-  zh: 08ea5d084b981eb1
+  en: e4088b133d1f5ed2
+  zh: 7248c096bbd62e6b
 /image-preprocessing-plugin/run-in-web:
-  en: c19321e1f8a04f39
-  zh: 2cf0cf0d41852adb
+  en: c38986089136f98b
+  zh: d4a2159c282927f7
+/image-preprocessing-plugin/compare-runs-in-the-browser:
+  en: 1effdf47329f10ca
+  zh: 1ad356ee13cbef91
 /image-preprocessing-plugin/compare-native-and-plugin-runs:
-  en: ad7190440bb539a5
-  zh: 09f3751ccf32d5f9
+  en: 26da0d4ec6303691
+  zh: 894e6853642eefb3

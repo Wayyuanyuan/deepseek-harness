@@ -44,6 +44,8 @@ pnpm dsh --profile custom-search --patch ./custom-search-plugin/turn-logger.patc
 
 在服务终端查看带 `[turn-log]` 前缀的日志。补丁会打印加载期间开始的每一轮，包括该轮的全部会话事件，以及实际触发的 `agent/pre-step` 和 `tools/execute` 钩子。并行会话的日志可能交错。用 `sessionId` 和 `turn` 定位某一轮，`line` 表示日志顺序，`seq` 表示会话事件顺序，`callId` 用于关联调用和结果。工具入参和返回内容可在 Web 工具卡片中查看。
 
+在仓库根目录执行 `node custom-search-plugin/verify-turn.js <terminal-log> <session-log> [new-report.json]` 核验实跑记录。使用同一会话的 JSONL 文件，支持 Zstandard 压缩。检查要求事件顺序完整，三条结果均有标题、链接和摘要，最终回答引用其中的来源。
+
 <a id="results"></a>
 ## 结果字段
 

@@ -2,15 +2,18 @@
 
 [English](README.md) | 中文
 
-补丁使用指定视觉模型处理新提交的用户图片。主模型收到原问题和每张图片的文字描述。Agent Loop 将转换后的消息写成 `user/message` 事件，因此恢复或分叉包含该事件的历史时，会复用同一份描述。
+插件使用指定视觉模型处理新提交的用户图片。主模型收到原问题、每张图片的文字描述及一条指令，要求它根据描述直接回答，避免重新打开上传的图片。Agent Loop 将转换后的消息写成 `user/message` 事件，因此恢复或分叉包含该事件的历史时，会复用同一份描述。
 
 ## 在 Web 中运行
 
-补丁指定 `qwen-token-plan-individual` 下的 `qwen3.7-plus` 负责识图。请在加载补丁的 profile 中注册该模型、启用图片输入并保存凭据。从仓库根目录启动该 profile，下面以 `custom-search` 为例。
+从仓库根目录将插件链接到 Web profile 一次。两条命令使用同一个 profile 名称。
 
 ```powershell
-pnpm dsh --profile custom-search --patch ./image-preprocess-plugin/cordis.patch.yml
+pnpm dsh plugin --profile web add link:./image-preprocess-plugin
+pnpm dsh --profile web
 ```
+
+在**设置 → 模型**注册视觉模型并勾选图片输入。打开**设置 → 通用设置 → 图片预处理**，开启开关，填写视觉提供商和模型 ID，再保存。下次提交图片时使用已保存的路由。关闭并保存后，新图片直接交给支持图片输入的主模型。已开始处理的图片沿用当时的路由。
 
 开启新聊天，用一张图提问。在终端查找同一 `sessionId` 下带 `[image-preprocess]` 前缀的记录。视觉请求显示 `stage: "vision"` 和 `images: 1`。新聊天中的主模型请求显示 `stage: "main"`、`images: 0`，以及大于零的 `captions`。计数来自 Harness 模型路由钩子。诊断写到标准错误，SDK 可继续使用标准输出传输 JSON-RPC。
 
@@ -18,17 +21,32 @@ pnpm dsh --profile custom-search --patch ./image-preprocess-plugin/cordis.patch.
 
 要验证复用，重启并重新打开会话，再发送纯文字追问。也可以从图片回答之后的节点分叉，在分支中发送同样的追问。分别检查主模型请求仍有原描述，并确认追问没有产生新的视觉请求。
 
+构建后在仓库根目录运行 `node --test --test-name-pattern '^B1:' assignment/tests/acceptance.test.js`，用固定模型响应自动检查分叉和恢复。
+
+## 在浏览器中跑对照实验
+
+保持两个 SSH 转发开启。浏览器评测通过 `http://127.0.0.1:8000/v1` 使用 `dsh-main`，通过 `http://127.0.0.1:8001/v1` 使用 `dsh-vision`。两条路由均使用提供方报告的较小上下文窗口。在 Windows 上使用已构建的工作区和 Microsoft Edge，从仓库根目录运行[浏览器评测脚本](evaluate-web.js)。
+
+```powershell
+node image-preprocess-plugin/evaluate-web.js image-preprocess-plugin/cases/cases.json ./b1-web-report
+```
+
+脚本启动独立的 Web profile，为每张图新建极简模式会话、上传图片并发送问题。它先关闭图片预处理跑完一组，再在通用设置打开开关并保存，然后重复同一批题。加 `--limit 1` 可先跑每组一题，加 `--show-browser` 可观看操作过程。
+
+两组均在评测 profile 中关闭 `read_image` 工具。通过该工具再次读取上传文件可能在同一请求里加入第二张图片，单图模型端点会拒绝该请求。
+
+`report.json` 包含答案、精确匹配准确率、请求路径、从点击发送到记录轮次结束的 p50/p90 延迟，以及模型用量。`results.jsonl` 随运行逐题写入完成或失败的结果。`request-metrics.jsonl` 和 `harness-home/sessions/` 保留请求与会话证据。延迟包含 SSH 转发时间。评测期间可以继续使用自己的桌面 profile。
+
 ## 对比原生组和插件组
 
-需要已构建的工作区、Node.js 和装有 Pillow 的 Python。在 SDK profile 中注册补丁指定的视觉路由，并为两组配置同一个支持图片输入的主模型和提供方。SDK 使用其他命名 profile 时，将名称设为 `DSH_EVAL_SDK_PROFILE`。
+需要已构建的工作区和 Node.js。在[评测补丁](cordis.patch.yml)中设置视觉提供商和模型，并在 SDK profile 中注册该路由。为两组配置同一个支持图片输入的主模型和提供方。SDK 使用其他命名 profile 时，将名称设为 `DSH_EVAL_SDK_PROFILE`。
 
 ```powershell
 $env:DSH_EVAL_MAIN_PROVIDER = 'your-main-provider-id'
 $env:DSH_EVAL_MAIN_MODEL = 'your-main-model-id'
-python image-preprocess-plugin/generate-cases.py ./image-cases
-node image-preprocess-plugin/evaluate.js ./image-cases/cases.json ./image-report.json
+node image-preprocess-plugin/evaluate.js image-preprocess-plugin/cases/cases.json ./image-report.json
 ```
 
-生成器创建 15 张合成图，覆盖文字识别、图表标签和颜色识别。若使用自备的 10–20 张图片，清单沿用 `id`、`image`（相对图片路径）、`question` 和 `answers`（可接受的简短答案）字段。每题每组使用新会话，交替运行顺序。
+随仓库提供的清单包含 15 张合成图，覆盖文字识别、图表标签和颜色识别。可选的[样本生成器](generate-cases.py)需要 Python 和 Pillow。若使用自备的 10–20 张图片，清单沿用 `id`、`image`（相对图片路径）、`question` 和 `answers`（可接受的简短答案）字段。每题每组使用新会话，交替运行顺序。
 
-报告包含归一化空白和大小写后的精确匹配准确率、失败数、路径验证、成功轮次的端到端 p50 和 p90，以及主模型、视觉模型和合计用量。Token 字段仅汇总提供方返回过用量的调用，解读时请对照 `reported` 和 `calls`。若有用例失败或实际路径不同，脚本会以非零状态退出。每次运行使用新的报告路径。
+报告包含归一化空白和大小写后的精确匹配准确率、失败数、路径验证、成功轮次的端到端 p50 和 p90，以及主模型、视觉模型和合计用量。Token 字段仅汇总提供方返回过用量的调用。用例失败、实际路径不同或 token 计量不全时，两套脚本均保留报告并返回非零退出码。每次运行使用新的报告路径。

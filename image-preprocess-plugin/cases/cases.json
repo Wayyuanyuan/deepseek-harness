@@ -1,0 +1,122 @@
+[
+  {
+    "id": "case-01",
+    "image": "case-01.png",
+    "question": "What is the order reference shown?",
+    "answers": [
+      "ZX-2373"
+    ]
+  },
+  {
+    "id": "case-02",
+    "image": "case-02.png",
+    "question": "What is the order reference shown?",
+    "answers": [
+      "ZX-3164"
+    ]
+  },
+  {
+    "id": "case-03",
+    "image": "case-03.png",
+    "question": "What is the order reference shown?",
+    "answers": [
+      "ZX-3955"
+    ]
+  },
+  {
+    "id": "case-04",
+    "image": "case-04.png",
+    "question": "What is the order reference shown?",
+    "answers": [
+      "ZX-4746"
+    ]
+  },
+  {
+    "id": "case-05",
+    "image": "case-05.png",
+    "question": "What is the order reference shown?",
+    "answers": [
+      "ZX-5537"
+    ]
+  },
+  {
+    "id": "case-06",
+    "image": "case-06.png",
+    "question": "Which letter labels the tallest bar?",
+    "answers": [
+      "A"
+    ]
+  },
+  {
+    "id": "case-07",
+    "image": "case-07.png",
+    "question": "Which letter labels the tallest bar?",
+    "answers": [
+      "B"
+    ]
+  },
+  {
+    "id": "case-08",
+    "image": "case-08.png",
+    "question": "Which letter labels the tallest bar?",
+    "answers": [
+      "C"
+    ]
+  },
+  {
+    "id": "case-09",
+    "image": "case-09.png",
+    "question": "Which letter labels the tallest bar?",
+    "answers": [
+      "D"
+    ]
+  },
+  {
+    "id": "case-10",
+    "image": "case-10.png",
+    "question": "Which letter labels the tallest bar?",
+    "answers": [
+      "E"
+    ]
+  },
+  {
+    "id": "case-11",
+    "image": "case-11.png",
+    "question": "What color is the circle?",
+    "answers": [
+      "red"
+    ]
+  },
+  {
+    "id": "case-12",
+    "image": "case-12.png",
+    "question": "What color is the circle?",
+    "answers": [
+      "green"
+    ]
+  },
+  {
+    "id": "case-13",
+    "image": "case-13.png",
+    "question": "What color is the circle?",
+    "answers": [
+      "blue"
+    ]
+  },
+  {
+    "id": "case-14",
+    "image": "case-14.png",
+    "question": "What color is the circle?",
+    "answers": [
+      "purple"
+    ]
+  },
+  {
+    "id": "case-15",
+    "image": "case-15.png",
+    "question": "What color is the circle?",
+    "answers": [
+      "orange"
+    ]
+  }
+]

@@ -44,6 +44,8 @@ pnpm dsh --profile custom-search --patch ./custom-search-plugin/turn-logger.patc
 
 Look for `[turn-log]` lines in the server terminal. The overlay prints each turn that starts while it is loaded, including all of its session events and any `agent/pre-step` and `tools/execute` hooks it reaches. Concurrent sessions can interleave. Use `sessionId` and `turn` to select a turn, `line` for log order, `seq` for session event order, and `callId` to match calls with results. Tool arguments and results are available in the Web tool card.
 
+Verify a recorded run with `node custom-search-plugin/verify-turn.js <terminal-log> <session-log> [new-report.json]` from the repository root. Use the JSONL file for the same session, with or without Zstandard compression. The check requires the full event sequence, three results with title, link, and summary, and a final answer citing a returned source.
+
 <a id="results"></a>
 ## Result fields
 
